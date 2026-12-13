@@ -1,0 +1,38 @@
+name: Android APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Preparar arquivos do app
+        run: |
+          [ -f icon-192.png ] || base64 -d icon-192.png.b64 > icon-192.png
+          [ -f icon-512.png ] || base64 -d icon-512.png.b64 > icon-512.png
+          mkdir -p www
+          cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png www/
+      - name: Instalar Capacitor e criar projeto Android
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+      - name: Compilar APK
+        working-directory: android
+        run: ./gradlew assembleDebug
+      - name: Guardar APK para baixar
+        uses: actions/upload-artifact@v4
+        with:
+          name: pulsora-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
