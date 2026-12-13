@@ -22,7 +22,7 @@ jobs:
           [ -f icon-192.png ] || base64 -d icon-192.png.b64 > icon-192.png
           [ -f icon-512.png ] || base64 -d icon-512.png.b64 > icon-512.png
           mkdir -p www
-          cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png www/
+          cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png sora-512.webp www/
       - name: Instalar Capacitor e criar projeto Android
         run: |
           npm install
