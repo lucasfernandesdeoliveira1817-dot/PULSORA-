@@ -1,0 +1,13 @@
+{
+  "name": "pulsora",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PULSORA \u2014 jogo de ritmo com o Sora, o Cassette Cat",
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}
