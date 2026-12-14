@@ -4004,6 +4004,154 @@
     text-shadow: 0 1px 0 rgba(255,255,255,.35), 0 -1px 0 rgba(0,0,0,.18);
     letter-spacing: .04em;
   }
+
+  /* imersão retrô leve: sem travar o jogo */
+  body.retro-on .screen.active { filter: none; }
+  #retroOverlay {
+    will-change: opacity;
+    contain: strict;
+    box-shadow:
+      inset 0 0 0 4px rgba(24,20,16,.97),
+      inset 0 0 0 5px rgba(255,255,255,.12),
+      inset 0 0 0 6px rgba(24,20,16,.55),
+      inset 0 0 46px rgba(0,0,0,.40),
+      inset 14px 0 18px rgba(255,70,70,.05),
+      inset -14px 0 18px rgba(70,130,255,.05);
+  }
+  body.retro-thin #retroOverlay {
+    box-shadow:
+      inset 0 0 0 2px rgba(24,20,16,.97),
+      inset 0 0 0 3px rgba(255,255,255,.12),
+      inset 0 0 0 4px rgba(24,20,16,.5),
+      inset 0 0 46px rgba(0,0,0,.40),
+      inset 14px 0 18px rgba(255,70,70,.05),
+      inset -14px 0 18px rgba(70,130,255,.05);
+  }
+  body.retro-on #retroOverlay { animation: retro-flicker-light 4.2s ease-in-out infinite; }
+  @keyframes retro-flicker-light {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .965; }
+  }
+  #retroOverlay::before {
+    top: 0; height: 16%;
+    transform: translateY(-110%);
+    will-change: transform;
+  }
+  body.retro-on #retroOverlay::before { animation: retro-roll-light 9s linear infinite; }
+  @keyframes retro-roll-light {
+    from { transform: translateY(-110%); }
+    to { transform: translateY(720%); }
+  }
+  #retroOverlay::after { opacity: .035; }
+  body.retro-on #retroOverlay::after { animation: retro-noise .8s steps(2) infinite; }
+  /* durante a partida, efeitos animados do retrô descansam */
+  body.retro-game #retroOverlay::before,
+  body.retro-game #retroOverlay::after { animation: none; }
+  body.retro-game #retroOverlay { animation: none; }
+
+  /* botões do menu tipo VHS: teclas com profundidade */
+  #menuScreen .nav-entry,
+  #menuScreen .big-btn,
+  #menuScreen .menu-player-mini {
+    border-radius: 12px;
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.55),
+      inset 0 -3px 0 rgba(0,0,0,.22),
+      inset 2px 0 0 rgba(255,255,255,.22),
+      inset -2px 0 0 rgba(0,0,0,.14),
+      0 6px 0 rgba(40,30,20,.55),
+      0 10px 16px rgba(60,40,25,.30);
+    transition: transform .07s ease, box-shadow .07s ease, filter .12s ease;
+  }
+  #menuScreen .nav-entry:active,
+  #menuScreen .big-btn:active,
+  #menuScreen .menu-player-mini:active {
+    transform: translateY(5px);
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.4),
+      inset 0 -2px 0 rgba(0,0,0,.28),
+      inset 2px 0 0 rgba(255,255,255,.16),
+      inset -2px 0 0 rgba(0,0,0,.18),
+      0 1px 0 rgba(40,30,20,.55),
+      0 3px 7px rgba(60,40,25,.30);
+  }
+  #menuScreen .nav-title {
+    text-shadow: 0 1px 0 rgba(255,255,255,.35), 0 -1px 0 rgba(0,0,0,.18);
+    letter-spacing: .04em;
+  }
+  #menuScreen .nav-icon {
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.5),
+      inset 0 -2px 0 rgba(0,0,0,.25),
+      0 3px 0 rgba(40,30,20,.45);
+  }
+
+  /* ícones analógicos do menu */
+  .analog-icon svg { width: 26px; height: 26px; display: block; }
+  #menuScreen .pe-icon.analog-icon svg { width: 30px; height: 30px; }
+  #menuScreen .nav-icon.analog-icon { color: #5b4a38; }
+
+
+  /* álbum de figurinhas colecionáveis */
+  .sticker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 12px; }
+  .sticker {
+    aspect-ratio: 3/4; border-radius: 10px; position: relative; overflow: hidden;
+    background: linear-gradient(160deg, #fffdf6, #f3e7cf);
+    border: 2.5px solid #4a3826;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 4px 0 rgba(40,30,20,.45);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    padding: 4px 2px;
+  }
+  .sticker img { width: 82%; aspect-ratio: 1; object-fit: contain; }
+  .sticker .st-name { font-size: 10px; font-weight: 800; color: #4a3826; text-align: center; line-height: 1.1; }
+  .sticker .st-qty {
+    position: absolute; top: 3px; right: 3px; font-size: 10px; font-weight: 800;
+    background: #ffd34d; border: 1.5px solid #4a3826; border-radius: 999px; padding: 0 5px;
+  }
+  .sticker.missing { background: repeating-linear-gradient(45deg, #e8ddc8 0 8px, #dfd2b8 8px 16px); }
+  .sticker.missing .st-q { font-family: Anton, sans-serif; font-size: 30px; color: rgba(74,56,38,.45); }
+  .sticker.rara { border-color: #b8860b; background: linear-gradient(160deg, #fff8dc, #ffe9a8); }
+  .sticker.lendaria {
+    border-color: #7b4fd0;
+    background: linear-gradient(160deg, #f3e8ff, #ffd6f2 55%, #fff3c4);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.7), 0 4px 0 rgba(60,40,90,.5), 0 0 14px rgba(180,120,255,.55);
+  }
+  .sticker-reveal {
+    margin-top: 12px; text-align: center; padding: 14px;
+    background: linear-gradient(160deg, #fffdf6, #f7ecd4);
+    border: 2.5px dashed #b8860b; border-radius: 14px;
+    animation: sticker-pop .5s cubic-bezier(.2,1.6,.4,1);
+  }
+  .sticker-reveal img { width: 120px; aspect-ratio: 1; object-fit: contain; }
+  .sticker-reveal .sr-title { font-family: Anton, sans-serif; font-size: 19px; color: #4a3826; }
+  .sticker-reveal .sr-sub { font-size: 13px; font-weight: 700; opacity: .75; }
+  @keyframes sticker-pop { from { transform: scale(.6) rotate(-6deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .sticker-reveal { animation: none; } }
+
+  /* barra em forma de onda do player */
+  #playerWave {
+    width: 100%; height: 36px; display: block; margin-top: 8px;
+    border-radius: 8px; cursor: pointer; touch-action: manipulation;
+    background: rgba(60,45,30,.10);
+  }
+
+  /* forma de onda v2: painel de deck, barras grossas com brilho */
+  #playerWave {
+    height: 54px; margin-top: 10px; border-radius: 12px;
+    background: linear-gradient(180deg, rgba(0,0,0,.42), rgba(0,0,0,.26));
+    box-shadow: inset 0 2px 6px rgba(0,0,0,.55), inset 0 -1px 0 rgba(255,255,255,.14);
+  }
+
+  /* onda é a barra de tempo: tempos nas laterais, sem slider duplicado */
+  .player-waverow {
+    display: flex; align-items: center; gap: 10px; margin-top: 10px;
+  }
+  .player-waverow span {
+    font-weight: 800; font-size: 14px; min-width: 36px; text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .player-waverow #playerWave { flex: 1; width: auto; min-width: 0; margin-top: 0; touch-action: none; }
+  #playerWave:focus-visible { outline: 3px solid #2c7a40; outline-offset: 2px; }
 </style>
 
 <link rel="manifest" href="manifest.webmanifest" />
@@ -4055,7 +4203,7 @@
 
     <div class="player-entry" id="miniPlayer">
       <button class="pe-main" id="openPlayerBtn" aria-label="Abrir a página do music player e a fila de músicas">
-        <span class="pe-icon" aria-hidden="true">♪</span>
+        <span class="pe-icon analog-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/><path d="M12 3.8v3M12 17.2v3M3.8 12h3M17.2 12h3M6.2 6.2l2.1 2.1M15.7 15.7l2.1 2.1M17.8 6.2l-2.1 2.1M8.3 15.7l-2.1 2.1"/></svg></span>
         <span class="pe-texts">
           <span class="pe-title">MUSIC PLAYER</span>
           <span class="pe-sub" id="playerEntrySub">Ouça a música e veja o vídeo</span>
@@ -4074,7 +4222,7 @@
 
     <nav class="home-nav" aria-label="Páginas do PULSORA">
       <button class="nav-entry" id="openMascotBtn" aria-label="Abrir o cantinho do Sora: cuide dele e jogue minigames">
-        <span class="nav-icon" aria-hidden="true">♥</span>
+        <span class="nav-icon analog-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="15.6" rx="4.6" ry="3.8" fill="currentColor" stroke="none"/><circle cx="5.4" cy="11.4" r="2" fill="currentColor" stroke="none"/><circle cx="9" cy="7.6" r="2.2" fill="currentColor" stroke="none"/><circle cx="15" cy="7.6" r="2.2" fill="currentColor" stroke="none"/><circle cx="18.6" cy="11.4" r="2" fill="currentColor" stroke="none"/></svg></span>
         <span class="nav-texts">
           <span class="nav-title">CANTINHO DO SORA</span>
           <span class="nav-sub" id="mascotEntrySub">Cuide dele, alimente e jogue minigames</span>
@@ -4083,7 +4231,7 @@
         <span class="nav-arrow" aria-hidden="true">›</span>
       </button>
       <button class="nav-entry" id="openPlayBtn" aria-label="Abrir a hora de brincar: minigames e comidinha com o Sora">
-        <span class="nav-icon" aria-hidden="true">🎮</span>
+        <span class="nav-icon analog-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11V5.4"/><circle cx="12" cy="4" r="2.3" fill="currentColor" stroke="none"/><path d="M4 20.5h16l-2.2-5.6a3.4 3.4 0 0 0-3.2-2.2h-5.2a3.4 3.4 0 0 0-3.2 2.2z"/><circle cx="9.4" cy="17.4" r="1" fill="currentColor" stroke="none"/><circle cx="14.6" cy="17.4" r="1" fill="currentColor" stroke="none"/></svg></span>
         <span class="nav-texts">
           <span class="nav-title">HORA DE BRINCAR</span>
           <span class="nav-sub">Minigames e comidinha com o Sora</span>
@@ -4091,7 +4239,7 @@
         <span class="nav-arrow" aria-hidden="true">›</span>
       </button>
       <button class="nav-entry" id="settingsBtn" aria-label="Abrir a página de configurações">
-        <span class="nav-icon" aria-hidden="true">⚙</span>
+        <span class="nav-icon analog-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.4"/><path d="M12 12l3.4-3.4"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><path d="M12 2.8v2M4.6 5.6l1.5 1.5M19.4 5.6l-1.5 1.5M2.8 12h2M19.2 12h2"/></svg></span>
         <span class="nav-texts">
           <span class="nav-title">CONFIGURAÇÕES</span>
           <span class="nav-sub">Sons, vídeo, calibragem e temas da fita</span>
@@ -4099,7 +4247,7 @@
         <span class="nav-arrow" aria-hidden="true">›</span>
       </button>
       <button class="nav-entry" id="helpBtn" aria-label="Abrir como jogar">
-        <span class="nav-icon" aria-hidden="true">?</span>
+        <span class="nav-icon analog-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 18V4.5"/><path d="M9 8h6M9 11.5h4"/></svg></span>
         <span class="nav-texts">
           <span class="nav-title">COMO JOGAR</span>
           <span class="nav-sub">Notas, modos e ranks, rapidinho</span>
@@ -4239,7 +4387,7 @@
 
     <div class="menu-label"><span>MEMÓRIA</span></div>
     <div class="page-card">
-      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes, o Sora e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>PULSORA v1.1.1</b> · Tamagotchi do Sora, Hora de Brincar e imersão retrô.</p>
+      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes, o Sora e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>PULSORA v1.1.2</b> · Tela cheia, figurinhas e onda no player.</p>
       <button class="big-btn" id="wipeSaveBtn" style="width:100%;margin-top:12px">APAGAR MEMÓRIA</button>
     </div>
 
@@ -4248,47 +4396,35 @@
 
     <div class="help-overlay" id="helpOverlay" hidden>
       <h2>COMO JOGAR</h2>
-      <p>Escolha um <b>mp3</b> ou <b>mp4</b>, a dificuldade e aperte <b>JOGAR</b>. As notas seguem a melodia: quanto mais aguda, mais à direita ela cai.</p>
+      <p>Escolha um <b>mp3</b> ou <b>mp4</b> e aperte <b>JOGAR</b>. As notas seguem a melodia: grave à esquerda, aguda à direita.</p>
       <div class="legend">
         <div class="lrow">
           <span class="note-demo"><span class="ring"></span><span class="dot" style="background:#3fd07c"></span></span>
-          <span><b>Nota comum</b> — toque na coluna quando ela chegar ao anel. No teclado: <b>D F J K</b>.</span>
+          <span><b>Nota comum</b> — toque na coluna ao chegar no anel. Teclado: <b>D F J K</b>.</span>
         </div>
         <div class="lrow">
           <span class="note-demo"><span class="tail" style="background:#5b9bd5"></span><span class="dot" style="background:#5b9bd5"></span></span>
-          <span><b>Nota longa</b> — aperte e <b>segure</b> até a cauda acabar para ganhar o bônus.</span>
+          <span><b>Nota longa</b> — aperte e <b>segure</b> até a cauda acabar.</span>
         </div>
         <div class="lrow">
           <span class="note-demo"><span class="dot" style="background:#ffd34d"></span></span>
-          <span><b>Nota dourada</b> — rara e vale o <b>triplo</b> de pontos.</span>
+          <span><b>Nota dourada</b> — rara, vale o <b>triplo</b>.</span>
         </div>
         <div class="lrow">
           <span class="note-demo"><span class="dot" style="background:#ff6a4d"></span></span>
-          <span><b>Combo + FEVER</b> — acerte sem errar para multiplicar os pontos e encher a barra FEVER.</span>
+          <span><b>Combo + FEVER</b> — acerte sem errar pra multiplicar os pontos.</span>
         </div>
         <div class="lrow">
           <span class="note-demo"><span class="dot" style="background:#2bb3a3"></span></span>
-          <span><b>Modo Zen</b> — notas calmas e <b>errar não quebra o combo</b>. Sem rank nem recorde: só curtir a música até o fim.</span>
-        </div>
-        <div class="lrow">
-          <span class="note-demo"><span class="dot" style="background:#ff6a4d"></span></span>
-          <span><b>Modo Desafio</b> — notas <b>bem mais rápidas</b>, janela de acerto menor, mas os pontos valem <b>×1,5</b> e o recorde é separado.</span>
-        </div>
-        <div class="lrow">
-          <span class="note-demo"><span class="dot" style="background:#b388ff"></span></span>
-          <span><b>Temas da fita</b> — são <b>10 fitas</b> para colecionar na página de <b>TEMAS</b>: termine músicas, relaxe no <b>Zen</b>, pegue rank <b>B</b> e <b>A</b>, encare o <b>Desafio</b>, conquiste um <b>S</b> e complete a coleção para liberar a <b>Retrô 84</b>.</span>
+          <span><b>Zen</b> pra relaxar sem quebrar combo · <b>Desafio</b> pra notas rápidas valendo <b>×1,5</b>.</span>
         </div>
         <div class="lrow">
           <span class="note-demo"><span class="ring"></span><span class="dot" style="background:#ffb03a"></span></span>
-          <span><b>Calibragem</b> — na página própria, ajuste a <b>velocidade de queda</b> das notas sem mudar a dificuldade (a janela de acerto e o recorde não mudam) e toque em <b>CALIBRAR</b> para sincronizar o toque com o atraso do seu celular ou fone.</span>
-        </div>
-        <div class="lrow">
-          <span class="note-demo"><span class="ring"></span><span class="dot" style="background:#ffd34d"></span></span>
-          <span><b>Rank no resultado</b> — sua precisão vira <b>S</b> (92%+), <b>A</b> (82%+), <b>B</b> (68%+), <b>C</b> (50%+) ou <b>D</b>. Cada música e dificuldade tem seu próprio recorde para bater.</span>
+          <span><b>Rank S/A/B/C/D</b> pela precisão, recorde por música — e <b>10 fitas</b> pra colecionar jogando.</span>
         </div>
       </div>
-      <p>Na página do <b>MUSIC PLAYER</b> você monta uma <b>fila</b>: adicione várias músicas de uma vez, toque numa da lista para ouvir, use <b>anterior/próxima</b>, <b>aleatório</b> e <b>repetir</b> (a fila toda ou só uma). A tecla <b>CRT</b> transforma a tela do player numa <b>TV antiga de tubo</b>, com moldura e cantos curvos: sem música ela fica em <b>SEM SINAL</b> com barras coloridas, e ao trocar de faixa ou dar play dá um chiado rápido de sintonia. A <b>TELA CHEIA</b> mantém o mesmo visual, e na página de <b>TEMAS</b> dá para trocar a moldura da TV: Clássica, Madeira 70, Bege retrô, Preta 90 e Fósforo verde. As músicas da fila <b>ficam salvas neste aparelho</b> e voltam ao reabrir o PULSORA; remover uma música ou limpar a fila apaga a cópia salva. Ao terminar uma, a próxima entra sozinha — e o botão <b>JOGAR</b> joga a música atual. No menu, o mini-player continua tocando enquanto você navega.</p>
-      <p>Com <b>mp4</b>, o vídeo passa no fundo da tela do jogo. Se os acertos saírem sempre cedo ou tarde, faça a <b>calibração</b> na página de CALIBRAGEM — e a <b>velocidade das notas</b> também dá para mudar no pause, no meio da música.</p>
+      <p>No <b>MUSIC PLAYER</b> você monta a fila (fica <b>salva no aparelho</b>), ouve em segundo plano e liga a tecla <b>CRT</b> pra virar TV de tubo. Nas <b>Configurações</b> tem a <b>imersão retrô</b> pra todas as páginas, temas e calibragem do toque.</p>
+      <p>E não esquece do <b>Sora</b> 🐾 — cuide dele no cantinho e brinque nos minigames pra ganhar moedas.</p>
       <button class="big-btn green" id="helpClose">ENTENDI</button>
     </div>
 
@@ -4323,12 +4459,13 @@
         <button class="player-full-exit" id="playerFullExit" aria-label="Sair da tela cheia" title="Sair da tela cheia">×</button>
       </div>
       <div class="player-title" id="playerTitle">Nenhuma música escolhida</div>
-      <div class="player-seekrow">
+      <div class="player-waverow">
         <span id="playerCur">0:00</span>
-        <input type="range" id="playerSeek" min="0" max="1000" value="0" step="1" disabled
-               aria-label="Posição da música no player">
+        <canvas id="playerWave" width="640" height="108" tabindex="0" role="slider" aria-label="Forma de onda da música: toque ou arraste para pular" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
         <span id="playerDur">0:00</span>
       </div>
+      <input type="range" id="playerSeek" min="0" max="1000" value="0" step="1" disabled hidden
+             aria-label="Posição da música no player">
       <div class="player-controls">
         <button id="playerShuffle" disabled aria-pressed="false" aria-label="Aleatório: tocar a fila embaralhada" title="Aleatório"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg><span class="btn-lbl">MIX</span></button>
         <button id="playerPrev" disabled aria-label="Música anterior da fila" title="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2.2v12H6zM19 6.2v11.6L9.8 12z"/></svg><span class="btn-lbl">ANT.</span></button>
@@ -4773,6 +4910,10 @@
     <p class="player-page-sub">Minigames com o Sora · ganhe moedas ♪ e XP</p>
     <div class="play-coins" aria-label="Moedas do Sora">🪙 <b id="playCoins">30</b> moedas ♪</div>
     <div id="playBody"></div>
+    <div class="menu-label" style="margin-top:18px"><span>ÁLBUM DE FIGURINHAS</span><span class="diff-hint" id="stickerCount">0 de 12</span></div>
+    <button class="big-btn" id="stickerPackBtn" style="width:100%">✨ ABRIR PACOTINHO · 🪙 15</button>
+    <div class="sticker-reveal" id="stickerReveal" hidden></div>
+    <div class="sticker-grid" id="stickerGrid"></div>
     <button class="big-btn green page-done" id="playToMascotBtn" style="margin-top:14px">♥ IR PRO CANTINHO DO SORA</button>
     <button class="big-btn page-done" id="playPageDone" style="margin-top:9px">VOLTAR AO MENU</button>
   </section>
@@ -6021,13 +6162,141 @@
     playerMuteBtn.classList.toggle("on", previewMuted);
     playerMuteBtn.setAttribute("aria-pressed", String(previewMuted));
   }
+
+  // forma de onda: barras a partir da análise da música
+  var wavePeaks = null, waveKey = "", waveDrawnAt = -1;
+  var waveScrubFrac = null; // enquanto arrasta na onda, a agulha segue o dedo
+  function buildWavePeaks() {
+    var dur = previewDuration();
+    var key = (currentName || "") + "|" + Math.round(dur) + "|" + (onsets ? onsets.length : 0);
+    if (key === waveKey) return;
+    waveKey = key; waveDrawnAt = -1;
+    var N = 72;
+    wavePeaks = new Array(N).fill(0.08);
+    if (dur > 0 && onsets && onsets.length) {
+      onsets.forEach(function (o) {
+        var i = Math.min(N - 1, Math.floor((o.time / dur) * N));
+        wavePeaks[i] = Math.max(wavePeaks[i], 0.18 + (o.strength || 0.5) * 0.82);
+      });
+      // suaviza vizinhos pra onda ficar contínua
+      for (var i = 1; i < N - 1; i++) {
+        wavePeaks[i] = Math.max(wavePeaks[i], (wavePeaks[i - 1] + wavePeaks[i + 1]) / 2 * 0.85);
+      }
+    }
+  }
+  function drawWave() {
+    var cv = document.getElementById("playerWave");
+    if (!cv) return;
+    buildWavePeaks();
+    var dur = previewDuration(), cur = previewCurrent();
+    var frac = waveScrubFrac !== null ? waveScrubFrac
+      : dur > 0 ? Math.min(1, cur / dur) : 0;
+    var step = Math.round(frac * 240);
+    if (step === waveDrawnAt) return;
+    waveDrawnAt = step;
+    var ctx = cv.getContext("2d");
+    var W = cv.width, H = cv.height, mid = H / 2;
+    ctx.clearRect(0, 0, W, H);
+    // linha central do deck
+    ctx.fillStyle = "rgba(255,240,210,.14)";
+    ctx.fillRect(10, mid - 1, W - 20, 2);
+    var N = 48, bw = (W - 20) / N;
+    for (var i = 0; i < N; i++) {
+      var peak = 0;
+      for (var k = 0; k < 2; k++) peak = Math.max(peak, wavePeaks[Math.floor(i * 72 / N) + k] || 0.08);
+      var h = Math.max(7, peak * (H - 22));
+      var played = (i + 0.5) / N <= frac;
+      var x = 10 + i * bw + 2;
+      if (played) {
+        var g = ctx.createLinearGradient(0, mid - h / 2, 0, mid + h / 2);
+        g.addColorStop(0, peak > 0.78 ? "#ffb03a" : "#7ee787");
+        g.addColorStop(0.5, peak > 0.78 ? "#ff8a2e" : "#3fae5a");
+        g.addColorStop(1, peak > 0.78 ? "#e06a1e" : "#2c7a40");
+        ctx.fillStyle = g;
+        ctx.shadowColor = peak > 0.78 ? "rgba(255,150,50,.65)" : "rgba(80,220,120,.5)";
+        ctx.shadowBlur = 7;
+      } else {
+        ctx.fillStyle = "rgba(245,230,200,.34)";
+        ctx.shadowBlur = 0;
+      }
+      ctx.beginPath();
+      ctx.roundRect(x, mid - h / 2, bw - 4, h, 5);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+    // agulha do playhead
+    if (dur > 0) {
+      var px = 10 + frac * (W - 20);
+      ctx.fillStyle = "rgba(255,255,255,.92)";
+      ctx.fillRect(px - 1.5, 7, 3, H - 14);
+      ctx.beginPath();
+      ctx.arc(px, mid, 6, 0, Math.PI * 2);
+      ctx.fillStyle = "#fff7e0";
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "#b8860b";
+      ctx.stroke();
+    }
+  }
+  // tocar pula direto; arrastar move a agulha e o tempo, e só pula ao soltar
+  // (igual à barrinha antiga, sem ficar cortando o áudio/vídeo no caminho)
+  (function () {
+    var cv = document.getElementById("playerWave");
+    function fracFromEvent(e) {
+      var r = cv.getBoundingClientRect();
+      var pad = r.width * 10 / 640; // mesmo respiro das barras desenhadas
+      return Math.max(0, Math.min(1, (e.clientX - r.left - pad) / Math.max(1, r.width - pad * 2)));
+    }
+    function showScrub() {
+      var dur = previewDuration();
+      if (dur > 0 && waveScrubFrac !== null) playerCur.textContent = fmtTime(waveScrubFrac * dur);
+      waveDrawnAt = -1;
+      drawWave();
+    }
+    cv.addEventListener("pointerdown", function (e) {
+      if (!previewDuration()) return;
+      e.preventDefault();
+      try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+      previewScrubbing = true;
+      waveScrubFrac = fracFromEvent(e);
+      showScrub();
+    });
+    cv.addEventListener("pointermove", function (e) {
+      if (waveScrubFrac === null) return;
+      waveScrubFrac = fracFromEvent(e);
+      showScrub();
+    });
+    function endScrub(e, jump) {
+      if (waveScrubFrac === null) return;
+      var dur = previewDuration(), frac = waveScrubFrac;
+      waveScrubFrac = null;
+      previewScrubbing = false;
+      waveDrawnAt = -1;
+      if (jump && dur > 0) seekPreview(frac * dur);
+      else updatePlayerProgress();
+    }
+    cv.addEventListener("pointerup", function (e) { endScrub(e, true); });
+    cv.addEventListener("pointercancel", function (e) { endScrub(e, false); });
+    cv.addEventListener("keydown", function (e) {
+      var dur = previewDuration();
+      if (!dur) return;
+      var step = e.key === "ArrowRight" ? 5 : e.key === "ArrowLeft" ? -5 : 0;
+      if (!step) return;
+      e.preventDefault();
+      seekPreview(previewCurrent() + step);
+    });
+  })();
   function updatePlayerProgress() {
     var dur = previewDuration(), cur = previewCurrent();
-    playerCur.textContent = fmtTime(cur);
+    if (waveScrubFrac === null) playerCur.textContent = fmtTime(cur);
     playerDur.textContent = fmtTime(dur);
+    var waveEl = document.getElementById("playerWave");
+    if (waveEl) waveEl.setAttribute("aria-valuenow",
+      String(Math.round((waveScrubFrac !== null ? waveScrubFrac : dur > 0 ? cur / dur : 0) * 100)));
     if (!previewScrubbing) {
       playerSeek.value = dur > 0 ? Math.round((cur / dur) * 1000) : 0;
     }
+    if (screen === "player") drawWave();
     if (miniProgress) miniProgress.style.width = dur > 0 ? Math.min(100, (cur / dur) * 100) + "%" : "0%";
   }
   function updatePlayerUI() {
@@ -6882,6 +7151,7 @@
     mascotPageScreen.classList.toggle("active", name === "mascot");
     playPageScreen.classList.toggle("active", name === "play");
     document.body.classList.toggle("retro-thin", name === "mascot" || name === "play");
+    document.body.classList.toggle("retro-game", name === "game");
     setupPageScreen.classList.toggle("active", name === "setup");
     settingsPageScreen.classList.toggle("active", name === "settings");
     gameScreen.classList.toggle("active", name === "game");
@@ -8619,7 +8889,7 @@
     petSora(true);
   });
   // ----- estado do Sora (fica salvo no aparelho) -----
-  var tama = { food: 70, happy: 75, energy: 80, clean: 85, coins: 30, level: 1, xp: 0, sleeping: false };
+  var tama = { food: 70, happy: 75, energy: 80, clean: 85, coins: 30, level: 1, xp: 0, sleeping: false, owned: [], equipped: "", stickers: {} };
   var tamaTick = 0;
   function clampStat(v) { return Math.max(0, Math.min(100, Math.round(v))); }
   function xpNeed() { return 60 + tama.level * 40; }
@@ -8651,6 +8921,7 @@
     $("tamaXpBar").style.width = Math.min(100, tama.xp / xpNeed() * 100) + "%";
     $("tamaCoins").textContent = tama.coins;
     var pc = $("playCoins"); if (pc) pc.textContent = tama.coins;
+    if (typeof renderStickers === "function") renderStickers();
     var mood = tamaMood();
     var pill = $("tamaMood");
     pill.textContent = mood.label;
@@ -8807,6 +9078,94 @@
         $("careBathBtn").click();
       }
     });
+  });
+
+
+  // tela cheia completa: no app instalado, o primeiro toque esconde as barras do celular
+  (function () {
+    var installed = window.matchMedia("(display-mode: standalone)").matches ||
+      window.matchMedia("(display-mode: fullscreen)").matches ||
+      (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+    if (!installed) return;
+    function goFull() {
+      var el = document.documentElement;
+      var req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req && !document.fullscreenElement) {
+        try { var r = req.call(el); if (r && r.catch) r.catch(function () {}); } catch (e) {}
+      }
+      if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock("portrait").catch(function () {});
+      }
+    }
+    document.addEventListener("pointerdown", goFull, { once: true });
+    document.addEventListener("fullscreenchange", function () {
+      if (!document.fullscreenElement) {
+        document.addEventListener("pointerdown", goFull, { once: true });
+      }
+    });
+  })();
+  // figurinhas colecionáveis: pacotinho com moedas, álbum do Sora
+  var STICKERS = [
+    { id: "pulando", name: "Sora pulando", rarity: "comum" },
+    { id: "andando", name: "Sora andando", rarity: "comum" },
+    { id: "comendo", name: "Sora comendo", rarity: "comum" },
+    { id: "banho", name: "Sora no banho", rarity: "comum" },
+    { id: "surpreso", name: "Sora surpreso", rarity: "comum" },
+    { id: "correndo", name: "Sora correndo", rarity: "rara" },
+    { id: "dormindo", name: "Sora dormindo", rarity: "rara" },
+    { id: "tonto", name: "Sora tonto", rarity: "rara" },
+    { id: "bravo", name: "Sora bravo", rarity: "rara" },
+    { id: "chorando", name: "Sora chorando", rarity: "rara" },
+    { id: "apaixonado", name: "Sora apaixonado", rarity: "lendaria" },
+    { id: "cassete", name: "Sora cassete", rarity: "lendaria", src: "sora-512.webp" }
+  ];
+  function stickerSrc(st) { return st.src || SORA_SPRITES[st.id].src; }
+  function renderStickers() {
+    var grid = $("stickerGrid");
+    if (!grid) return;
+    var have = 0;
+    grid.innerHTML = "";
+    STICKERS.forEach(function (st) {
+      var qty = tama.stickers[st.id] || 0;
+      if (qty > 0) have++;
+      var cell = document.createElement("div");
+      cell.className = "sticker " + (qty > 0 ? st.rarity : "missing");
+      cell.innerHTML = qty > 0
+        ? (qty > 1 ? '<span class="st-qty">×' + qty + '</span>' : "") +
+          '<img src="' + stickerSrc(st) + '" alt="' + st.name + '" loading="lazy">' +
+          '<span class="st-name">' + st.name + '</span>'
+        : '<span class="st-q">?</span><span class="st-name">' +
+          (st.rarity === "lendaria" ? "lendária" : st.rarity) + '</span>';
+      grid.appendChild(cell);
+    });
+    $("stickerCount").textContent = have + " de " + STICKERS.length;
+    $("stickerPackBtn").disabled = tama.coins < 15;
+  }
+  $("stickerPackBtn").addEventListener("click", function () {
+    if (tama.coins < 15) { toast("Faltam moedas ♪ — jogue os minigames!"); return; }
+    ensureCtx();
+    tama.coins -= 15;
+    var roll = Math.random();
+    var pool = STICKERS.filter(function (st) {
+      return roll < 0.08 ? st.rarity === "lendaria" : roll < 0.38 ? st.rarity === "rara" : st.rarity === "comum";
+    });
+    var st = pool[Math.floor(Math.random() * pool.length)];
+    var isNew = !tama.stickers[st.id];
+    tama.stickers[st.id] = (tama.stickers[st.id] || 0) + 1;
+    if (!isNew) tama.coins += 5; // repetida troca por 5 moedas de volta
+    var complete = STICKERS.every(function (x) { return tama.stickers[x.id] > 0; });
+    var rev = $("stickerReveal");
+    rev.hidden = false;
+    rev.innerHTML = '<div class="sr-title">' + (isNew ? "FIGURINHA NOVA! ✨" : "Repetida ♪") + '</div>' +
+      '<img src="' + stickerSrc(st) + '" alt="' + st.name + '">' +
+      '<div class="sr-sub">' + st.name + " · " + st.rarity +
+      (complete && isNew ? " · ÁLBUM COMPLETO! 🏆" : !isNew ? " · +5 moedas de volta 🪙" : "") + '</div>';
+    rev.style.animation = "none"; void rev.offsetWidth; rev.style.animation = "";
+    tone(st.rarity === "lendaria" ? 1568 : 1174.66, 0.16, "square", 0.05);
+    buzz(st.rarity === "lendaria" ? [30, 40, 30] : 16);
+    if (isNew) { tama.happy = clampStat(tama.happy + 4); soraSay("Figurinha minha! Cola no álbum ♪", "bounce"); }
+    bumpCoins();
+    renderTama(); renderStickers(); saveGame();
   });
   // relógio do LCD, igual ao aparelhinho de verdade
   function tickLcdClock() {
@@ -9927,6 +10286,9 @@
             if (isFinite(d.tama.level)) tama.level = Math.max(1, Math.round(d.tama.level));
             if (isFinite(d.tama.xp)) tama.xp = Math.max(0, Math.round(d.tama.xp));
             tama.sleeping = !!d.tama.sleeping;
+            if (Array.isArray(d.tama.owned)) tama.owned = d.tama.owned.filter(function (x) { return typeof x === "string"; });
+            if (typeof d.tama.equipped === "string") tama.equipped = d.tama.equipped;
+            if (d.tama.stickers && typeof d.tama.stickers === "object") tama.stickers = d.tama.stickers;
             // o tempo longe do jogo conta, mas sem castigar: teto no desgaste
             var awayH = isFinite(d.savedAt) ? Math.min(24, Math.max(0, (Date.now() - d.savedAt) / 3600000)) : 0;
             if (awayH > 0.05) {
