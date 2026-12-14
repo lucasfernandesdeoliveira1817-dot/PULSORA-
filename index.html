@@ -336,6 +336,102 @@
     background-size: 20px 20px, 100% 100%;
   }
   .player-visual[hidden] { display: none; }
+  .player-visual { overflow: hidden; }
+
+  /* sem sinal: barras coloridas + chiado quando não há música e o CRT
+     está ligado. A instrução continua numa plaquinha embaixo. */
+  .no-signal {
+    position: absolute; inset: 0; display: none; overflow: hidden;
+    border-radius: inherit;
+    background: linear-gradient(90deg,
+      #c0c0c0 0 14.28%, #c0c000 14.28% 28.57%, #00c0c0 28.57% 42.85%,
+      #00c000 42.85% 57.14%, #c000c0 57.14% 71.42%, #c00000 71.42% 85.71%,
+      #0000c0 85.71% 100%);
+  }
+  .no-signal::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 28%;
+    background: linear-gradient(90deg,
+      #0000c0 0 14.28%, #131313 14.28% 28.57%, #c000c0 28.57% 42.85%,
+      #131313 42.85% 57.14%, #00c0c0 57.14% 71.42%, #131313 71.42% 85.71%,
+      #c0c0c0 85.71% 100%);
+  }
+  .no-signal::after {
+    content: ""; position: absolute; inset: -24px; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
+    background-size: 150px 150px;
+    mix-blend-mode: overlay;
+    animation: static-jump .18s steps(2, end) infinite;
+  }
+  .no-signal span {
+    position: absolute; left: 50%; top: 46%; z-index: 1;
+    transform: translate(-50%, -50%);
+    padding: 7px 15px 8px; border-radius: 7px;
+    background: rgba(0,0,0,.58); color: #fff;
+    font-family: Anton, sans-serif; font-size: clamp(19px, 5.4vw, 29px);
+    letter-spacing: 3px; line-height: 1; white-space: nowrap;
+    text-shadow: 2px 0 rgba(255,45,85,.55), -2px 0 rgba(45,170,255,.55);
+    box-shadow: 0 8px 24px rgba(0,0,0,.42), inset 0 0 0 1px rgba(255,255,255,.22);
+  }
+  @keyframes static-jump {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(-9px, 6px); }
+    100% { transform: translate(7px, -8px); }
+  }
+  .player-screen.sem-sinal .no-signal { display: block; }
+  .player-screen.sem-sinal .eq-bars { display: none; }
+  .player-screen.sem-sinal .player-visual {
+    justify-content: flex-end; padding-bottom: 16px; background: #000;
+  }
+  .player-screen.sem-sinal #playerVisualText {
+    position: relative; z-index: 2; padding: 6px 11px; border-radius: 999px;
+    background: rgba(0,0,0,.56); color: #fff; font-size: 14px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);
+  }
+
+  /* chiado rápido de sintonia ao trocar de música / dar play */
+  .tuning-static {
+    position: absolute; z-index: 4; pointer-events: none; overflow: hidden;
+    top: clamp(8px, 2.4vmin, 14px); right: clamp(8px, 2.4vmin, 14px);
+    bottom: clamp(8px, 2.4vmin, 14px); left: clamp(8px, 2.4vmin, 14px);
+    border-radius: clamp(20px, 5.2vmin, 36px) / clamp(26px, 6.8vmin, 46px);
+    opacity: 0; transition: opacity .12s ease;
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, rgba(255,255,255,.05) 1px 3px),
+      rgba(255,255,255,.07);
+    mix-blend-mode: screen;
+  }
+  .tuning-static::before {
+    content: ""; position: absolute; inset: -30px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.72'/%3E%3C/svg%3E");
+    background-size: 145px 145px;
+    animation: static-jump .09s steps(2, end) infinite;
+  }
+  .tuning-static::after {
+    content: ""; position: absolute; left: 0; right: 0; top: -22%; height: 20%;
+    background: linear-gradient(transparent, rgba(255,255,255,.34), rgba(0,0,0,.28), transparent);
+  }
+  .player-screen.tuning .tuning-static { opacity: 1; }
+  .player-screen.tuning .tuning-static::after { animation: tuning-bar .54s linear; }
+  .player-screen.tuning video,
+  .player-screen.tuning .player-visual { animation: tuning-roll-image .54s steps(1, end); }
+  @keyframes tuning-bar { to { transform: translateY(640%); } }
+  @keyframes tuning-roll-image {
+    0% { transform: translateY(-3%) scale(1.012); }
+    35% { transform: translateY(2%) scale(1.01); }
+    70% { transform: translateY(-1%) scale(1.009); }
+    100% { transform: translateY(0) scale(1.008); }
+  }
+  .player-screen.tube-fullscreen .tuning-static {
+    top: clamp(14px, 3.2vmin, 34px); right: clamp(14px, 3.2vmin, 34px);
+    bottom: clamp(14px, 3.2vmin, 34px); left: clamp(14px, 3.2vmin, 34px);
+    border-radius: clamp(26px, 6vmin, 68px) / clamp(34px, 8vmin, 88px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .no-signal::after, .tuning-static::before,
+    .player-screen.tuning .tuning-static::after,
+    .player-screen.tuning video,
+    .player-screen.tuning .player-visual { animation: none; }
+  }
   .eq-bars { display: flex; align-items: flex-end; gap: 5px; height: 46px; }
   .eq-bars i {
     width: 8px; height: 46px; border-radius: 4px; transform: scaleY(.28);
@@ -360,6 +456,335 @@
   }
   .player-bigplay[hidden] { display: none; }
   .player-bigplay svg { width: 30px; height: 30px; fill: currentColor; margin-left: 3px; }
+  .player-bigplay { z-index: 4; }
+
+  /* filtro CRT bem fraquinho: cara de TV antiga, sem OSD e sem aviso
+     escrito sobre o vídeo. Só linhas finas, grade RGB quase invisível,
+     vinheta leve, brilho de vidro e uma faixa rolando bem devagar. */
+  .player-screen video,
+  .player-screen .player-visual {
+    transition: top .25s ease, right .25s ease, bottom .25s ease, left .25s ease,
+                width .25s ease, height .25s ease, border-radius .25s ease,
+                filter .25s ease;
+  }
+  .crt-overlay {
+    position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    border-radius: inherit; opacity: 0;
+    transition: opacity .18s ease, top .25s ease, right .25s ease,
+                bottom .25s ease, left .25s ease, border-radius .25s ease;
+    background:
+      linear-gradient(112deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,0) 34%),
+      radial-gradient(ellipse at center, rgba(0,0,0,0) 58%, rgba(0,0,0,.215) 100%);
+    box-shadow:
+      inset 0 0 24px rgba(0,0,0,.24),
+      inset 0 0 3px rgba(0,0,0,.34);
+  }
+  .crt-overlay::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.11) 0 1px, rgba(0,0,0,0) 1px 3px),
+      repeating-linear-gradient(90deg,
+        rgba(255,70,90,.016) 0 1px,
+        rgba(80,255,170,.011) 1px 2px,
+        rgba(80,140,255,.016) 2px 3px,
+        rgba(0,0,0,0) 3px 4px);
+  }
+  .crt-overlay::after {
+    content: ""; position: absolute; left: 0; right: 0; top: -18%; height: 16%;
+    background: linear-gradient(transparent, rgba(255,255,255,.034), transparent);
+    opacity: 0;
+  }
+  .player-screen.crt .crt-overlay { opacity: 1; }
+  .player-screen.crt .crt-overlay::after { opacity: 1; animation: crt-roll 9s linear infinite; }
+  @keyframes crt-roll { to { transform: translateY(760%); } }
+  .player-screen.crt video,
+  .player-screen.crt .player-visual {
+    filter: saturate(1.06) contrast(1.03) brightness(1.012) sepia(.06);
+  }
+  .player-screen.crt video { transform: scale(1.008); }
+  @media (prefers-reduced-motion: reduce) {
+    .player-screen.crt .crt-overlay::after { animation: none; opacity: 0; }
+  }
+
+  /* TV antiga de tubo também na tela normal do music player: mesma
+     moldura/cantos curvos da tela cheia, em escala menor. Com o CRT
+     desligado, a tela do player volta limpa e retangular. */
+  .player-screen {
+    --tv-border: rgba(0,0,0,.68);
+    --tv-frame-line: rgba(255,255,255,.07);
+    --tv-bezel-bg: radial-gradient(ellipse at center, #23231e 0%, #121210 58%, #030303 100%);
+    transition: border-radius .25s ease, border-color .25s ease,
+                background .25s ease, box-shadow .25s ease;
+  }
+  /* temas da TV de tubo: mudam a moldura do player e da tela cheia.
+     Todos liberados por enquanto, para testar o visual. */
+  .player-screen.tv-madeira {
+    --tv-border: #3a2113;
+    --tv-frame-line: rgba(255,214,170,.2);
+    --tv-bezel-bg:
+      repeating-linear-gradient(92deg, rgba(255,220,180,.1) 0 2px, rgba(255,220,180,0) 2px 7px),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, rgba(0,0,0,0) 1px 5px),
+      radial-gradient(ellipse at center, #a06a3a 0%, #6f4525 55%, #331d0f 100%);
+  }
+  .player-screen.tv-bege {
+    --tv-border: #8f8268;
+    --tv-frame-line: rgba(90,75,50,.24);
+    --tv-bezel-bg:
+      linear-gradient(160deg, rgba(255,255,255,.5), rgba(255,255,255,0) 42%),
+      radial-gradient(ellipse at center, #f3ead6 0%, #d9cbae 58%, #a99572 100%);
+  }
+  .player-screen.tv-preta90 {
+    --tv-border: #000;
+    --tv-frame-line: rgba(255,255,255,.15);
+    --tv-bezel-bg:
+      linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,0) 34%),
+      linear-gradient(145deg, #3a3d42 0%, #101114 48%, #000 100%);
+  }
+  .player-screen.tv-fosforo {
+    --tv-border: #062b18;
+    --tv-frame-line: rgba(120,255,170,.22);
+    --tv-bezel-bg:
+      radial-gradient(ellipse at center, #1a4a2f 0%, #0a2415 58%, #020805 100%);
+  }
+  /* anel externo de cada TV, para o tema aparecer mesmo com a moldura fina */
+  .player-screen.crt.tv-madeira {
+    box-shadow: inset 0 0 0 1px var(--tv-frame-line), inset 0 0 54px rgba(0,0,0,.72),
+                0 0 0 2px rgba(176,116,64,.68), 0 8px 22px rgba(0,0,0,.3);
+  }
+  .player-screen.crt.tv-bege {
+    box-shadow: inset 0 0 0 1px var(--tv-frame-line), inset 0 0 54px rgba(90,75,50,.42),
+                0 0 0 2px rgba(217,203,174,.78), 0 8px 22px rgba(0,0,0,.3);
+  }
+  .player-screen.crt.tv-preta90 {
+    box-shadow: inset 0 0 0 1px var(--tv-frame-line), inset 0 0 54px rgba(0,0,0,.88),
+                0 0 0 2px rgba(255,255,255,.2), 0 8px 22px rgba(0,0,0,.34);
+  }
+  .player-screen.crt.tv-fosforo {
+    box-shadow: inset 0 0 0 1px var(--tv-frame-line), inset 0 0 54px rgba(0,0,0,.82),
+                0 0 0 2px rgba(83,255,154,.38), 0 0 24px rgba(83,255,154,.16),
+                0 8px 22px rgba(0,0,0,.3);
+  }
+  .player-screen.crt.tv-fosforo video,
+  .player-screen.crt.tv-fosforo .player-visual {
+    filter: grayscale(1) sepia(1) hue-rotate(62deg) saturate(2.4)
+            contrast(1.06) brightness(1.03);
+  }
+  .player-screen.crt.tv-fosforo .crt-overlay {
+    box-shadow:
+      inset 0 0 52px rgba(20,255,120,.2),
+      inset 0 0 4px rgba(0,0,0,.6);
+  }
+  /* LED vermelho da TV preta anos 90, no cantinho da moldura */
+  .player-screen.crt.tv-preta90::after {
+    content: ""; position: absolute; z-index: 5; pointer-events: none;
+    right: 18px; bottom: 6px; width: 7px; height: 7px; border-radius: 50%;
+    background: #ff3b30; box-shadow: 0 0 9px rgba(255,59,48,.95);
+  }
+  .player-screen.tube-fullscreen.tv-preta90::after {
+    right: clamp(18px, 3vmin, 34px); bottom: clamp(10px, 2vmin, 22px);
+  }
+  .player-screen::before {
+    content: ""; position: absolute; z-index: 2; pointer-events: none;
+    inset: clamp(4px, 1.2vmin, 8px);
+    border-radius: clamp(24px, 6vmin, 42px) / clamp(30px, 7.5vmin, 52px);
+    background:
+      linear-gradient(112deg, rgba(255,255,255,.05), rgba(255,255,255,0) 28%,
+                      rgba(255,255,255,0) 72%, rgba(255,255,255,.028));
+    box-shadow:
+      inset 0 0 0 2px var(--tv-frame-line),
+      inset 0 0 26px rgba(0,0,0,.68),
+      0 0 0 1px rgba(0,0,0,.9),
+      0 12px 34px rgba(0,0,0,.55);
+    opacity: 0;
+    transition: opacity .25s ease, inset .25s ease, border-radius .25s ease;
+  }
+  .player-screen.crt {
+    border-color: var(--tv-border);
+    border-radius: 18px;
+    background: var(--tv-bezel-bg);
+    box-shadow:
+      inset 0 0 0 1px var(--tv-frame-line),
+      inset 0 0 54px rgba(0,0,0,.88),
+      0 8px 22px rgba(0,0,0,.28);
+  }
+  .player-screen.crt::before { opacity: 1; }
+  .player-screen.crt video,
+  .player-screen.crt .player-visual {
+    top: clamp(8px, 2.4vmin, 14px);
+    right: clamp(8px, 2.4vmin, 14px);
+    bottom: clamp(8px, 2.4vmin, 14px);
+    left: clamp(8px, 2.4vmin, 14px);
+    width: calc(100% - clamp(16px, 4.8vmin, 28px));
+    height: calc(100% - clamp(16px, 4.8vmin, 28px));
+    border-radius: clamp(20px, 5.2vmin, 36px) / clamp(26px, 6.8vmin, 46px);
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,.85),
+      0 0 30px rgba(0,0,0,.68);
+  }
+  .player-screen.crt .crt-overlay {
+    top: clamp(8px, 2.4vmin, 14px);
+    right: clamp(8px, 2.4vmin, 14px);
+    bottom: clamp(8px, 2.4vmin, 14px);
+    left: clamp(8px, 2.4vmin, 14px);
+    border-radius: clamp(20px, 5.2vmin, 36px) / clamp(26px, 6.8vmin, 46px);
+    background:
+      linear-gradient(112deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 32%),
+      radial-gradient(ellipse at center, rgba(0,0,0,0) 50%, rgba(0,0,0,.14) 74%, rgba(0,0,0,.36) 100%),
+      linear-gradient(90deg, rgba(0,0,0,.26), rgba(0,0,0,0) 12%, rgba(0,0,0,0) 88%, rgba(0,0,0,.26)),
+      linear-gradient(0deg, rgba(0,0,0,.23), rgba(0,0,0,0) 11%, rgba(0,0,0,0) 89%, rgba(0,0,0,.23));
+    box-shadow:
+      inset 3px 0 14px rgba(255,45,85,.08),
+      inset -3px 0 14px rgba(45,170,255,.08),
+      inset 0 0 52px rgba(0,0,0,.48),
+      inset 0 0 4px rgba(0,0,0,.6);
+  }
+  .player-screen.crt .crt-overlay::before {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E"),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, rgba(0,0,0,0) 1px 3px),
+      repeating-linear-gradient(90deg,
+        rgba(255,70,90,.02) 0 1px,
+        rgba(80,255,170,.014) 1px 2px,
+        rgba(80,140,255,.02) 2px 3px,
+        rgba(0,0,0,0) 3px 4px);
+    background-size: 160px 160px, auto, auto;
+    animation: tube-flicker 4.5s steps(1, end) infinite;
+  }
+  .player-screen.crt .crt-overlay::after {
+    background: linear-gradient(transparent, rgba(255,255,255,.045), transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .player-screen.crt .crt-overlay::before { animation: none; }
+  }
+
+  /* tela cheia de verdade no contêiner do player: assim o vídeo, o
+     visualizador do mp3/demo e o filtro CRT entram juntos. Se o aparelho
+     recusar a API, a classe fake-fullscreen ocupa o viewport do mesmo jeito. */
+  /* !important aqui é proposital: as regras de altura da página do player
+     usam ID e venceriam a tela cheia, principalmente no fallback */
+  .player-screen:fullscreen {
+    width: 100% !important; height: 100% !important;
+    min-height: 0 !important; max-height: none !important;
+    aspect-ratio: auto !important;
+    border: 0 !important; border-radius: 0 !important; background: #000;
+  }
+  .player-screen:-webkit-full-screen {
+    width: 100% !important; height: 100% !important;
+    min-height: 0 !important; max-height: none !important;
+    aspect-ratio: auto !important;
+    border: 0 !important; border-radius: 0 !important; background: #000;
+  }
+  .player-screen.fake-fullscreen {
+    position: fixed !important; inset: 0 !important; z-index: 999;
+    width: 100dvw !important; height: 100dvh !important;
+    min-height: 0 !important; max-height: none !important;
+    aspect-ratio: auto !important;
+    border: 0 !important; border-radius: 0 !important; background: #000;
+  }
+  .player-screen:fullscreen video { object-fit: contain; }
+  .player-screen:-webkit-full-screen video { object-fit: contain; }
+  .player-screen.fake-fullscreen video { object-fit: contain; }
+  .player-screen:fullscreen .eq-bars,
+  .player-screen.fake-fullscreen .eq-bars { height: min(18dvh, 140px); }
+  .player-screen:fullscreen .eq-bars i,
+  .player-screen.fake-fullscreen .eq-bars i { height: 100%; width: 14px; }
+  .player-full-exit {
+    position: absolute; z-index: 5;
+    top: max(14px, env(safe-area-inset-top, 0px));
+    right: max(14px, env(safe-area-inset-right, 0px));
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.45);
+    background: rgba(10,10,12,.52); color: #fff;
+    display: none; place-items: center;
+    font-size: 28px; line-height: 1; padding: 0 0 3px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.45);
+  }
+  .player-screen:fullscreen .player-full-exit { display: grid; }
+  .player-screen:-webkit-full-screen .player-full-exit { display: grid; }
+  .player-screen.fake-fullscreen .player-full-exit { display: grid; }
+
+  /* TV antiga de tubo na tela cheia: moldura escura, cantos bem curvos,
+     vidro abaulado, vinheta forte, linhas/grade mais presentes, ruído
+     fininho e um tremido quase imperceptível. Sem texto/OSD. Só aparece
+     com o CRT ligado; desligou o CRT, a tela cheia volta limpa. */
+  .player-screen.tube-fullscreen {
+    background: var(--tv-bezel-bg) !important;
+    box-shadow:
+      inset 0 0 0 1px var(--tv-frame-line),
+      inset 0 0 90px rgba(0,0,0,.92);
+  }
+  .player-screen.tube-fullscreen::before {
+    content: ""; position: absolute; z-index: 2; pointer-events: none;
+    inset: clamp(7px, 1.8vmin, 18px);
+    border-radius: clamp(30px, 7vmin, 76px) / clamp(38px, 9vmin, 96px);
+    background:
+      linear-gradient(112deg, rgba(255,255,255,.05), rgba(255,255,255,0) 28%,
+                      rgba(255,255,255,0) 72%, rgba(255,255,255,.028));
+    box-shadow:
+      inset 0 0 0 2px rgba(255,255,255,.07),
+      inset 0 0 34px rgba(0,0,0,.72),
+      0 0 0 1px rgba(0,0,0,.9),
+      0 18px 55px rgba(0,0,0,.65);
+  }
+  .player-screen.tube-fullscreen video,
+  .player-screen.tube-fullscreen .player-visual {
+    top: clamp(14px, 3.2vmin, 34px);
+    right: clamp(14px, 3.2vmin, 34px);
+    bottom: clamp(14px, 3.2vmin, 34px);
+    left: clamp(14px, 3.2vmin, 34px);
+    width: calc(100% - clamp(28px, 6.4vmin, 68px));
+    height: calc(100% - clamp(28px, 6.4vmin, 68px));
+    border-radius: clamp(26px, 6vmin, 68px) / clamp(34px, 8vmin, 88px);
+    filter: saturate(1.09) contrast(1.05) brightness(1.02) sepia(.08);
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,.85),
+      0 0 42px rgba(0,0,0,.75);
+  }
+  .player-screen.tube-fullscreen video { transform: scale(1.012); }
+  .player-screen.tube-fullscreen .crt-overlay {
+    top: clamp(14px, 3.2vmin, 34px);
+    right: clamp(14px, 3.2vmin, 34px);
+    bottom: clamp(14px, 3.2vmin, 34px);
+    left: clamp(14px, 3.2vmin, 34px);
+    border-radius: clamp(26px, 6vmin, 68px) / clamp(34px, 8vmin, 88px);
+    background:
+      linear-gradient(112deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,0) 32%),
+      radial-gradient(ellipse at center, rgba(0,0,0,0) 48%, rgba(0,0,0,.18) 72%, rgba(0,0,0,.46) 100%),
+      linear-gradient(90deg, rgba(0,0,0,.34), rgba(0,0,0,0) 12%, rgba(0,0,0,0) 88%, rgba(0,0,0,.34)),
+      linear-gradient(0deg, rgba(0,0,0,.30), rgba(0,0,0,0) 11%, rgba(0,0,0,0) 89%, rgba(0,0,0,.30));
+    box-shadow:
+      inset 4px 0 18px rgba(255,45,85,.10),
+      inset -4px 0 18px rgba(45,170,255,.10),
+      inset 0 0 72px rgba(0,0,0,.55),
+      inset 0 0 4px rgba(0,0,0,.65);
+  }
+  .player-screen.tube-fullscreen .crt-overlay::before {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.17) 0 1px, rgba(0,0,0,0) 1px 3px),
+      repeating-linear-gradient(90deg,
+        rgba(255,70,90,.026) 0 1px,
+        rgba(80,255,170,.018) 1px 2px,
+        rgba(80,140,255,.026) 2px 3px,
+        rgba(0,0,0,0) 3px 4px);
+    background-size: 160px 160px, auto, auto;
+    animation: tube-flicker 4.5s steps(1, end) infinite;
+  }
+  @keyframes tube-flicker {
+    0%, 100% { opacity: .96; }
+    48% { opacity: 1; }
+    49% { opacity: .93; }
+    50% { opacity: .99; }
+    82% { opacity: .97; }
+  }
+  .player-screen.tube-fullscreen .crt-overlay::after {
+    background: linear-gradient(transparent, rgba(255,255,255,.055), transparent);
+    animation-duration: 7s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .player-screen.tube-fullscreen .crt-overlay::before { animation: none; }
+    .player-screen.tube-fullscreen .crt-overlay::after { animation: none; opacity: 0; }
+  }
   .player-title {
     margin: 9px 2px 0; font-size: 16.5px; font-weight: 700; letter-spacing: .3px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -431,6 +856,7 @@
                 0 2px 0 #0d3d20, 0 4px 9px rgba(0,0,0,.45);
   }
   .player-controls button { position: relative; }
+  .player-controls button[hidden] { display: none; }
   .player-controls button .rep-one {
     position: absolute; top: 3px; right: 6px; min-width: 16px; height: 16px;
     padding: 0 3px; border-radius: 999px; background: #ffd34d; color: #4a2f00;
@@ -440,10 +866,7 @@
   /* segunda fileira: botões físicos da fita, ícone em cima e rótulo embaixo,
      em grade para nunca vazar da caixa em telas estreitas */
   .player-controls.secondary {
-    display: grid; grid-template-columns: .8fr 1.35fr 1.1fr; gap: 5px; margin-top: 6px;
-  }
-  .player-controls.secondary:has(#playerFull[hidden]) {
-    grid-template-columns: .8fr 1.35fr;
+    display: grid; grid-template-columns: .78fr 1.38fr .58fr 1.08fr; gap: 5px; margin-top: 6px;
   }
   .player-controls.secondary button {
     min-height: 56px; padding: 6px 4px 12px;
@@ -453,7 +876,7 @@
     display: block; margin: 0; width: 18px; height: 18px; flex: none;
   }
   .player-controls.secondary button .btn-lbl {
-    font-size: clamp(10px, 3vw, 11.5px); letter-spacing: .6px; color: #f4f2ea;
+    font-size: clamp(9.5px, 2.8vw, 11.5px); letter-spacing: .35px; color: #f4f2ea;
   }
   #playerPageScreen .player-controls.secondary button {
     min-height: 56px; font-size: clamp(10.5px, 3.1vw, 12px); letter-spacing: .5px;
@@ -686,6 +1109,17 @@
     box-shadow: 0 3px 0 var(--accent-deep);
   }
   .pl-empty button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--accent-deep); }
+  .pl-saved {
+    margin-top: 9px; padding: 8px 11px; border-radius: 11px;
+    background: rgba(63,208,124,.13); border: 1px solid rgba(63,208,124,.32);
+    color: rgba(220,250,232,.92); font-size: 12.5px; font-weight: 700;
+    line-height: 1.35; text-align: center;
+  }
+  .pl-saved.error {
+    background: rgba(255,106,77,.14); border-color: rgba(255,106,77,.42);
+    color: rgba(255,226,218,.95);
+  }
+  .pl-saved[hidden] { display: none; }
   @media (prefers-reduced-motion: reduce) { .pl-eq.playing i { animation: none; transform: scaleY(.7); } }
 
   .status {
@@ -1085,6 +1519,80 @@
   }
   .theme-hint b { color: var(--accent-text); }
 
+  /* temas da TV de tubo, na mesma página dos temas da fita */
+  .tv-theme-label { margin-top: 26px; }
+  .tv-theme-sub {
+    margin: 2px 4px 11px; font-size: 13.5px; font-weight: 600;
+    line-height: 1.35; color: var(--muted); text-align: center;
+  }
+  .tv-theme-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .tv-theme-btn {
+    position: relative; border: 2px solid transparent; border-radius: 15px;
+    padding: 10px; background: var(--card); color: var(--muted);
+    display: flex; flex-direction: column; align-items: stretch; gap: 7px;
+    text-align: left; width: 100%;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 2px 7px rgba(60,55,40,.14);
+  }
+  .tv-theme-btn:active { filter: brightness(.97); }
+  .tv-theme-btn.sel {
+    border-color: var(--accent-text); color: var(--ink);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent),
+                0 3px 9px rgba(60,55,40,.25);
+  }
+  .tv-swatch {
+    display: block; height: 66px; border-radius: 12px; padding: 7px;
+    border: 2px solid rgba(20,18,12,.42);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 3px 8px rgba(0,0,0,.24);
+  }
+  .tv-swatch i {
+    display: block; width: 100%; height: 100%;
+    border-radius: 14px / 18px;
+    background: linear-gradient(90deg,
+      #c0c0c0 0 14.28%, #c0c000 14.28% 28.57%, #00c0c0 28.57% 42.85%,
+      #00c000 42.85% 57.14%, #c000c0 57.14% 71.42%, #c00000 71.42% 85.71%,
+      #0000c0 85.71% 100%);
+    box-shadow: inset 0 0 18px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.75);
+  }
+  .tv-theme-btn[data-tv-theme="classica"] .tv-swatch {
+    background: radial-gradient(ellipse at center, #2b2b25, #121210 62%, #030303);
+  }
+  .tv-theme-btn[data-tv-theme="madeira"] .tv-swatch {
+    background:
+      repeating-linear-gradient(92deg, rgba(255,220,180,.07) 0 2px, rgba(255,220,180,0) 2px 7px),
+      radial-gradient(ellipse at center, #8a5a33, #5f3a1e 58%, #2e1a0d);
+  }
+  .tv-theme-btn[data-tv-theme="bege"] .tv-swatch {
+    background: radial-gradient(ellipse at center, #f3ead6, #d9cbae 60%, #a99572);
+  }
+  .tv-theme-btn[data-tv-theme="preta90"] .tv-swatch {
+    background: linear-gradient(145deg, #3a3d42, #101114 50%, #000);
+  }
+  .tv-theme-btn[data-tv-theme="fosforo"] .tv-swatch {
+    background: radial-gradient(ellipse at center, #123524, #081a10 62%, #020805);
+  }
+  .tv-theme-btn[data-tv-theme="fosforo"] .tv-swatch i {
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, rgba(0,0,0,0) 1px 3px),
+      radial-gradient(ellipse at center, #53ff9a, #0d5c2e 68%, #03240f);
+  }
+  .tv-theme-btn .tv-name {
+    display: block; font-family: Anton, sans-serif; font-weight: 400;
+    font-size: 17px; letter-spacing: 1.1px; line-height: 1.1; color: var(--ink);
+    white-space: nowrap;
+  }
+  .tv-theme-btn .tv-desc {
+    display: block; font-size: 12.5px; font-weight: 600; line-height: 1.3;
+    color: var(--muted); min-height: 32px;
+  }
+  .tv-theme-btn .tstatus {
+    align-self: flex-start; padding: 5px 11px; border-radius: 999px;
+    white-space: nowrap; font-size: 11.5px; font-weight: 800; letter-spacing: 1.2px;
+    background: color-mix(in srgb, var(--ink) 14%, transparent); color: var(--muted);
+  }
+  .tv-theme-btn.sel .tstatus {
+    background: linear-gradient(var(--accent), var(--accent-dark)); color: #f4f2ea;
+  }
+
   /* ============================================================
      PÁGINA DO MASCOTE — Sora, o gato tocador de fita
      ============================================================ */
@@ -1129,16 +1637,76 @@
     color: #33302a;
   }
   .mascot-photo-btn {
-    display: block; margin: 0 auto; padding: 0; border: none; background: none;
-    width: min(62%, 238px);
+    position: relative; display: block; margin: 0 auto; padding: 0;
+    border: none; background: none; width: min(74%, 278px);
+  }
+  .mascot-photo-btn::after {
+    content: ""; position: absolute; left: 18%; right: 18%; bottom: 1%;
+    height: 18px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(ellipse, rgba(60,55,40,.34), rgba(60,55,40,0) 68%);
+    animation: sora-shadow 2.6s ease-in-out infinite;
   }
   @media (prefers-reduced-motion: reduce) {
     .mascot-photo-btn.wiggle .mascot-photo { animation: none; }
   }
   .mascot-photo {
-    display: block; width: 100%; height: auto; border-radius: 16px;
-    border: 3px solid #33302a;
-    box-shadow: 0 12px 30px rgba(60,55,40,.4);
+    position: relative; z-index: 1;
+    display: block; width: 100%; height: auto;
+    filter: drop-shadow(0 12px 16px rgba(60,55,40,.28));
+    animation: sora-idle 2.6s ease-in-out infinite;
+    transform-origin: 50% 92%;
+    user-select: none; -webkit-user-drag: none;
+  }
+  @keyframes sora-idle {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    50% { transform: translateY(-7px) scale(.995, 1.012); }
+  }
+  @keyframes sora-shadow {
+    0%, 100% { transform: scaleX(1); opacity: .85; }
+    50% { transform: scaleX(.88); opacity: .6; }
+  }
+  .mascot-photo[data-sprite="dormindo"] { animation: sora-sleep 3.6s ease-in-out infinite; }
+  @keyframes sora-sleep {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    50% { transform: translateY(2px) scale(1.008, .992); }
+  }
+  .mascot-photo[data-sprite="apaixonado"],
+  .mascot-photo[data-sprite="pulando"] { animation: sora-hop 1.05s ease-in-out infinite; }
+  @keyframes sora-hop {
+    0%, 100% { transform: translateY(0) scale(1.01, .985); }
+    45% { transform: translateY(-15px) scale(.99, 1.015); }
+    70% { transform: translateY(2px) scale(1.015, .975); }
+  }
+  .mascot-photo[data-sprite="comendo"],
+  .mascot-photo[data-sprite="banho"] { animation: sora-nibble .72s ease-in-out infinite; }
+  @keyframes sora-nibble {
+    0%, 100% { transform: rotate(-1.1deg) translateY(0); }
+    50% { transform: rotate(1.1deg) translateY(3px); }
+  }
+  .mascot-photo[data-sprite="andando"] { animation: sora-walk .62s ease-in-out infinite; }
+  @keyframes sora-walk {
+    0%, 100% { transform: translateX(-7px) rotate(-1.4deg); }
+    50% { transform: translateX(7px) rotate(1.4deg) translateY(-4px); }
+  }
+  .mascot-photo[data-sprite="correndo"] { animation: sora-run .42s ease-in-out infinite; }
+  @keyframes sora-run {
+    0%, 100% { transform: translateX(-11px) rotate(-2deg); }
+    50% { transform: translateX(11px) rotate(2deg) translateY(-7px); }
+  }
+  .mascot-photo[data-sprite="tonto"] { animation: sora-dizzy 1.5s ease-in-out infinite; }
+  @keyframes sora-dizzy {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg) translateY(2px); }
+  }
+  .mascot-photo[data-sprite="chorando"] { animation: sora-sob 1.15s ease-in-out infinite; }
+  @keyframes sora-sob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px) scale(.995, .99); }
+  }
+  .mascot-photo[data-sprite="bravo"] { animation: sora-angry .5s ease-in-out infinite; }
+  @keyframes sora-angry {
+    0%, 100% { transform: translateX(-2px) rotate(-.7deg); }
+    50% { transform: translateX(2px) rotate(.7deg); }
   }
   .mascot-photo-btn.wiggle .mascot-photo { animation: sora-wiggle .55s ease; }
   @keyframes sora-wiggle {
@@ -1215,14 +1783,13 @@
     position: absolute; top: 56px; right: 12%; z-index: 5; pointer-events: none;
     font-family: Anton, sans-serif; color: #3a449e; opacity: 0;
   }
-  .mascot-sheet.sleeping .zzz { opacity: 1; }
+  .mascot-sheet.sleeping .zzz { opacity: 0; } /* o sprite dormindo já traz os Zzz */
   .mascot-sheet .zzz i { display: block; font-style: normal; line-height: 1; animation: zzz-rise 2.4s ease-in-out infinite; }
   .mascot-sheet .zzz i:nth-child(1) { font-size: 20px; animation-delay: 0s; }
   .mascot-sheet .zzz i:nth-child(2) { font-size: 28px; margin-left: 16px; animation-delay: .5s; }
   .mascot-sheet .zzz i:nth-child(3) { font-size: 38px; margin-left: 36px; animation-delay: 1s; }
   @keyframes zzz-rise { 0%, 100% { transform: translateY(4px); opacity: .45; } 50% { transform: translateY(-7px); opacity: 1; } }
-  .mascot-sheet.sleeping .mascot-photo { filter: brightness(.82) saturate(.75); }
-  .mascot-sheet .mascot-photo { transition: filter .5s ease; }
+  .mascot-sheet.sleeping .mascot-photo { filter: drop-shadow(0 12px 16px rgba(40,45,90,.3)) saturate(.92); }
   .mascot-sheet.sleeping { background: linear-gradient(165deg, #dfe2f2 0%, #c9cde4 55%, #aab0cf 100%); }
   .mascot-photo-btn.bounce .mascot-photo { animation: sora-bounce .6s ease; }
   @keyframes sora-bounce {
@@ -1461,6 +2028,7 @@
   @media (prefers-reduced-motion: reduce) {
     .mascot-sheet .hearts span, .mascot-sheet .zzz i, .catch-note,
     .mascot-photo-btn.bounce .mascot-photo, .mascot-photo-btn.shake-no .mascot-photo,
+    .mascot-photo, .mascot-photo-btn::after,
     .tama-coins.bump, .tstat-pet.low .ts-bar i { animation: none; }
     .xp-bar i, .tstat-pet .ts-bar i { transition: none; }
   }
@@ -1621,7 +2189,6 @@
     width: 32px; height: 32px; border-radius: 50%;
     border: 3px solid rgba(46,43,36,.55);
   }
-
   /* ajustes no menu (versão clara das linhas do pause) */
   .setting-row.light {
     background: rgba(255,255,255,.45); border-color: rgba(60,55,40,.18); color: #33302a;
@@ -2473,10 +3040,10 @@
         <span class="entry-title">CALIBRAGEM</span>
         <span class="entry-sub" id="paceEntrySub">Velocidade 1,0× · atraso 0 ms</span>
       </button>
-      <button class="page-entry themes-entry" id="openThemesBtn" aria-label="Abrir a página de temas da fita cassete">
+      <button class="page-entry themes-entry" id="openThemesBtn" aria-label="Abrir a página de temas da fita e da TV de tubo">
         <span class="entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5zM7.6 9.2a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8zm8.8 0a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8zM9.8 10.6h4.4v2H9.8zM6.5 16.8l1.2-1.6h8.6l1.2 1.6z"/></svg></span>
         <span class="entry-arrow" aria-hidden="true">›</span>
-        <span class="entry-title">TEMAS DA FITA</span>
+        <span class="entry-title">TEMAS</span>
         <span class="entry-sub" id="themeEntrySub">Clássica · 1 de 10 liberados</span>
       </button>
     </div>
@@ -2495,7 +3062,7 @@
 
     <div class="menu-label"><span>MEMÓRIA</span></div>
     <div class="page-card">
-      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes e o Sora ficam <b>salvos neste aparelho</b> — pode fechar e voltar depois. As músicas você escolhe de novo a cada visita, mas o recorde de cada uma volta junto.</p>
+      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes, o Sora e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>PULSORA v1.1.0</b> · TV de tubo, músicas salvas e Sora 3D.</p>
       <button class="big-btn" id="wipeSaveBtn" style="width:100%;margin-top:12px">APAGAR MEMÓRIA</button>
     </div>
 
@@ -2528,7 +3095,7 @@
         </div>
         <div class="lrow">
           <span class="note-demo"><span class="dot" style="background:#ff6a4d"></span></span>
-          <span><b>Modo Desafio</b> — notas <b>bem mais rápidas</b>, janela de acerto menor e mais notas duplas, mas os pontos valem <b>×1,5</b> e o recorde é separado.</span>
+          <span><b>Modo Desafio</b> — notas <b>bem mais rápidas</b>, janela de acerto menor, mas os pontos valem <b>×1,5</b> e o recorde é separado.</span>
         </div>
         <div class="lrow">
           <span class="note-demo"><span class="dot" style="background:#b388ff"></span></span>
@@ -2543,7 +3110,7 @@
           <span><b>Rank no resultado</b> — sua precisão vira <b>S</b> (92%+), <b>A</b> (82%+), <b>B</b> (68%+), <b>C</b> (50%+) ou <b>D</b>. Cada música e dificuldade tem seu próprio recorde para bater.</span>
         </div>
       </div>
-      <p>Na página do <b>MUSIC PLAYER</b> você monta uma <b>fila</b>: adicione várias músicas de uma vez, toque numa da lista para ouvir, use <b>anterior/próxima</b>, <b>aleatório</b> e <b>repetir</b> (a fila toda ou só uma). Ao terminar uma, a próxima entra sozinha — e o botão <b>JOGAR</b> joga a música atual. No menu, o mini-player continua tocando enquanto você navega.</p>
+      <p>Na página do <b>MUSIC PLAYER</b> você monta uma <b>fila</b>: adicione várias músicas de uma vez, toque numa da lista para ouvir, use <b>anterior/próxima</b>, <b>aleatório</b> e <b>repetir</b> (a fila toda ou só uma). A tecla <b>CRT</b> transforma a tela do player numa <b>TV antiga de tubo</b>, com moldura e cantos curvos: sem música ela fica em <b>SEM SINAL</b> com barras coloridas, e ao trocar de faixa ou dar play dá um chiado rápido de sintonia. A <b>TELA CHEIA</b> mantém o mesmo visual, e na página de <b>TEMAS</b> dá para trocar a moldura da TV: Clássica, Madeira 70, Bege retrô, Preta 90 e Fósforo verde. As músicas da fila <b>ficam salvas neste aparelho</b> e voltam ao reabrir o PULSORA; remover uma música ou limpar a fila apaga a cópia salva. Ao terminar uma, a próxima entra sozinha — e o botão <b>JOGAR</b> joga a música atual. No menu, o mini-player continua tocando enquanto você navega.</p>
       <p>Com <b>mp4</b>, o vídeo passa no fundo da tela do jogo. Se os acertos saírem sempre cedo ou tarde, faça a <b>calibração</b> na página de CALIBRAGEM — e a <b>velocidade das notas</b> também dá para mudar no pause, no meio da música.</p>
       <button class="big-btn green" id="helpClose">ENTENDI</button>
     </div>
@@ -2567,12 +3134,16 @@
              em segundo plano / com a tela desligada; o vídeo acima é só a imagem -->
         <audio id="previewAudio" preload="metadata"></audio>
         <div class="player-visual" id="playerVisual">
+          <div class="no-signal" aria-hidden="true"><span>SEM SINAL</span></div>
           <div class="eq-bars" aria-hidden="true"><i style="--d:0.00s"></i><i style="--d:0.07s"></i><i style="--d:0.14s"></i><i style="--d:0.21s"></i><i style="--d:0.28s"></i><i style="--d:0.35s"></i><i style="--d:0.42s"></i><i style="--d:0.49s"></i><i style="--d:0.56s"></i><i style="--d:0.63s"></i><i style="--d:0.70s"></i><i style="--d:0.77s"></i></div>
           <p id="playerVisualText">Escolha um <b>mp3</b> ou <b>mp4</b> para ouvir e ver aqui, antes de jogar.</p>
         </div>
         <span class="player-bigplay" id="playerBigPlay" hidden aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
         </span>
+        <div class="crt-overlay" aria-hidden="true"></div>
+        <div class="tuning-static" aria-hidden="true"></div>
+        <button class="player-full-exit" id="playerFullExit" aria-label="Sair da tela cheia" title="Sair da tela cheia">×</button>
       </div>
       <div class="player-title" id="playerTitle">Nenhuma música escolhida</div>
       <div class="player-seekrow">
@@ -2594,7 +3165,8 @@
       <div class="player-controls secondary">
         <button id="playerStop" disabled aria-label="Parar e voltar ao começo" title="Parar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg><span class="btn-lbl">PARAR</span></button>
         <button id="playerLoop" disabled aria-label="Repetir: desligado. Toque para repetir a fila inteira" title="Repetir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg><span class="btn-lbl" id="playerLoopLabel">REPETIR · DESL</span><span class="rep-one" id="playerLoopOne" hidden>1</span></button>
-        <button id="playerFull" hidden aria-label="Ver o vídeo em tela cheia" title="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg><span class="btn-lbl">TELA CHEIA</span></button>
+        <button id="playerCrt" class="on" aria-pressed="true" aria-label="Filtro CRT fraco ligado. Toque para desligar" title="Filtro CRT fraco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg><span class="btn-lbl">CRT</span></button>
+        <button id="playerFull" aria-pressed="false" aria-label="Ver o player em tela cheia" title="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg><span class="btn-lbl" id="playerFullLabel">TELA CHEIA</span></button>
       </div>
       <div class="player-volrow">
         <span class="vol-lbl">VOL</span>
@@ -2611,10 +3183,11 @@
         </div>
         <div class="pl-empty" id="plEmpty">
           A fila está vazia. Adicione <b>várias músicas de uma vez</b> (mp3 ou mp4):
-          elas tocam em sequência, e você joga a que estiver tocando.
+          elas tocam em sequência, joga a que estiver tocando e <b>ficam salvas neste aparelho</b>.
           <button id="plAddEmpty">+ ADICIONAR MÚSICAS</button>
         </div>
         <ol class="pl-list" id="plList"></ol>
+        <div class="pl-saved" id="plSaved" hidden></div>
       </div>
     </section>
 
@@ -2623,7 +3196,7 @@
       <button id="playerDemo">▶ DEMO</button>
       <button id="playerPagePlay" class="main" disabled>▶ JOGAR</button>
     </div>
-    <p class="menu-foot">Toque numa música da fila para ouvir · ao terminar, a próxima entra sozinha · <b>♪ continua tocando em segundo plano</b>, com controles na notificação</p>
+    <p class="menu-foot">Toque numa música da fila para ouvir · ao terminar, a próxima entra sozinha · <b>💾 as músicas ficam salvas neste aparelho</b> e voltam ao reabrir · remover ou limpar a fila apaga a cópia salva</p>
   </section>
 
 <!-- ================= PÁGINA DA CALIBRAGEM E VELOCIDADE ================= -->
@@ -2696,7 +3269,7 @@
       <h2>TEMAS</h2>
       <span aria-hidden="true"></span>
     </div>
-    <p class="player-page-sub">10 fitas para colecionar — troque a do tocador e desbloqueie jogando</p>
+    <p class="player-page-sub">10 fitas para colecionar e 5 TVs de tubo para o player</p>
 
     <div class="cassette-frame theme-preview" aria-hidden="true">
       <span class="tape-badge ready" id="themePreviewBadge">FITA ATUAL</span>
@@ -2775,8 +3348,44 @@
     </div>
     <p class="theme-hint" id="themeHint"></p>
 
+    <div class="menu-label tv-theme-label"><span>TV DE TUBO</span><span class="diff-hint">5 temas</span></div>
+    <p class="tv-theme-sub">Muda a moldura do player com o CRT ligado — e a tela cheia junto.</p>
+    <div class="tv-theme-row" role="group" aria-label="Tema da TV de tubo">
+      <button class="tv-theme-btn sel" data-tv-theme="classica" aria-pressed="true" aria-label="TV Clássica">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">CLÁSSICA</span>
+        <span class="tv-desc">Grafite original da TV de tubo.</span>
+        <span class="tstatus">EM USO</span>
+      </button>
+      <button class="tv-theme-btn" data-tv-theme="madeira" aria-pressed="false" aria-label="TV Madeira 70">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">MADEIRA 70</span>
+        <span class="tv-desc">Carvalho de sala, anos 70.</span>
+        <span class="tstatus">USAR</span>
+      </button>
+      <button class="tv-theme-btn" data-tv-theme="bege" aria-pressed="false" aria-label="TV Bege retrô">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">BEGE RETRÔ</span>
+        <span class="tv-desc">Plástico clarinho, combina com a fita.</span>
+        <span class="tstatus">USAR</span>
+      </button>
+      <button class="tv-theme-btn" data-tv-theme="preta90" aria-pressed="false" aria-label="TV Preta 90">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">PRETA 90</span>
+        <span class="tv-desc">Preto brilhante com LED vermelho.</span>
+        <span class="tstatus">USAR</span>
+      </button>
+      <button class="tv-theme-btn" data-tv-theme="fosforo" aria-pressed="false" aria-label="TV Fósforo verde">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">FÓSFORO</span>
+        <span class="tv-desc">Tudo verde, terminal antigo.</span>
+        <span class="tstatus">USAR</span>
+      </button>
+    </div>
+    <p class="theme-hint" id="tvThemeHint"></p>
+
     <button class="big-btn green page-done" id="themesPageDone">VOLTAR AO MENU</button>
-    <p class="menu-foot">O tema muda as cores do menu, do player e do palco · fitas desbloqueadas ficam salvas neste aparelho</p>
+    <p class="menu-foot">O tema da fita muda as cores do menu, do player e do palco · o tema da TV muda a moldura do CRT · tudo fica salvo neste aparelho</p>
   </section>
 
   <!-- ================= CANTINHO DO SORA: TAMAGOTCHI + MINIGAMES ================= -->
@@ -2803,7 +3412,7 @@
       <span class="zzz" aria-hidden="true"><i>Z</i><i>Z</i><i>Z</i></span>
       <div class="hearts" id="tamaHearts" aria-hidden="true"></div>
       <button class="mascot-photo-btn" id="mascotPhotoBtn" aria-label="Toque no Sora para fazer carinho e ele falar">
-        <img class="mascot-photo" src="sora-512.webp" decoding="async" loading="lazy" alt="Sora, o mascote do PULSORA: um gato tocador de fita cassete bege, com carretéis no lugar dos olhos, orelhas de alto-falante e a fita solta embaixo como rabo" width="512" height="512" />
+        <img class="mascot-photo" id="mascotSprite" src="sora-sprites/sora-pulando.webp" data-sprite="pulando" decoding="async" alt="Sora pulando de alegria" width="420" height="420" draggable="false" />
       </button>
       <p class="mascot-bubble" id="mascotBubble" aria-live="polite">Miau! Eu sou o Sora. Cuida de mim? ♪</p>
     </div>
@@ -3150,10 +3759,12 @@
   var playerCur = $("playerCur"), playerDur = $("playerDur"), playerSeek = $("playerSeek");
   var playerPlayBtn = $("playerPlay"), playerBackBtn = $("playerBack"), playerFwdBtn = $("playerFwd");
   var playerStopBtn = $("playerStop"), playerLoopBtn = $("playerLoop"), playerFullBtn = $("playerFull");
+  var playerCrtBtn = $("playerCrt"), playerFullExitBtn = $("playerFullExit");
   var playerMuteBtn = $("playerMute"), playerVol = $("playerVol"), playerVolVal = $("playerVolVal");
   var playerPrevBtn = $("playerPrev"), playerNextBtn = $("playerNext"), playerShuffleBtn = $("playerShuffle");
   var playerLoopLabel = $("playerLoopLabel"), playerLoopOne = $("playerLoopOne");
   var plList = $("plList"), plEmpty = $("plEmpty"), plTotal = $("plTotal"), plClearBtn = $("plClear");
+  var plSaved = $("plSaved");
   var miniPlayer = $("miniPlayer"), miniTransport = $("miniTransport");
   var miniPlayBtn = $("miniPlay"), miniPrevBtn = $("miniPrev"), miniNextBtn = $("miniNext");
   var miniProgress = $("miniProgress");
@@ -3162,6 +3773,9 @@
   var KEY_PLAY = ICON_PLAY + '<span class="btn-lbl">TOCAR</span>';
   var KEY_PAUSE = ICON_PAUSE + '<span class="btn-lbl">PAUSAR</span>';
   var previewMuted = false, previewVolume = 1, previewScrubbing = false;
+  var crtOn = true; // nesta versão o CRT fraco já vem ligado; a tecla desliga
+  var playerFakeFullscreen = false;
+  var tuningTimer = 0, lastTuningAt = 0, tuningNoiseBuffer = null;
   // fila de músicas (playlist)
   var playlist = [];            // itens: {id, kind: file|demo, name, isVideo, fileKind, file, objectUrl, seed, durationKnown, analyzed, onsets, bad}
   var playlistIndex = -1;       // música atual da fila
@@ -3181,9 +3795,9 @@
 
   var LANE_COLORS = ["#ff6a4d", "#ffb03a", "#3fd07c", "#5b9bd5"];
   var DIFFS = {
-    facil:   { approach: 1.95, minGap: 0.46, strength: 0.52, window: 0.23, doubles: 0 },
-    normal:  { approach: 1.65, minGap: 0.27, strength: 0.32, window: 0.20, doubles: 0.08 },
-    dificil: { approach: 1.38, minGap: 0.16, strength: 0.14, window: 0.17, doubles: 0.22 }
+    facil:   { approach: 1.95, minGap: 0.46, strength: 0.52, window: 0.23 },
+    normal:  { approach: 1.65, minGap: 0.27, strength: 0.32, window: 0.20 },
+    dificil: { approach: 1.38, minGap: 0.16, strength: 0.14, window: 0.17 }
   };
 
   var screen = "menu";   // menu | player | pace | themes | mascot | game
@@ -3200,7 +3814,7 @@
     zen:     { label: "ZEN",     hint: "sem perder",
                desc: "<b>Zen</b> — notas mais calmas e <b>errar não quebra o combo</b>. Sem rank nem recorde: só curtir a música." },
     desafio: { label: "DESAFIO", hint: "velocidade ×1,5",
-               desc: "<b>Desafio</b> — notas <b>bem mais rápidas</b>, janela menor e mais duplas. Pontos <b>×1,5</b> e recorde próprio." }
+               desc: "<b>Desafio</b> — notas <b>bem mais rápidas</b>, janela menor. Pontos <b>×1,5</b> e recorde próprio." }
   };
   // temas da fita: desbloqueiam jogando (ficam salvos no aparelho)
   var THEMES = [
@@ -3226,6 +3840,19 @@
   ];
   var cassetteTheme = "classica";
   var unlockedThemes = { classica: true };
+  // temas da TV de tubo do player (todos liberados por enquanto)
+  var TV_THEMES = [
+    { id: "classica", name: "Clássica",   hint: "TV <b>Clássica</b>: grafite original da TV de tubo." },
+    { id: "madeira",  name: "Madeira 70", hint: "TV <b>Madeira 70</b>: carvalho de sala, clima anos 70." },
+    { id: "bege",     name: "Bege retrô", hint: "TV <b>Bege retrô</b>: plástico clarinho combinando com a fita." },
+    { id: "preta90",  name: "Preta 90",   hint: "TV <b>Preta 90</b>: preto brilhante com LED vermelho no canto." },
+    { id: "fosforo",  name: "Fósforo",    hint: "TV <b>Fósforo</b>: tudo verde, igual terminal antigo." }
+  ];
+  var tvTheme = "classica";
+  function tvThemeById(id) {
+    for (var i = 0; i < TV_THEMES.length; i++) if (TV_THEMES[i].id === id) return TV_THEMES[i];
+    return TV_THEMES[0];
+  }
   var runHistory = { finished: 0, zenFinished: 0, desafioFinished: 0, bestRankIdx: 99, fullCombo: false };
   var lastZenJudgeAt = 0;
   function themeById(id) {
@@ -3370,15 +3997,31 @@
         d[s0 + i] += v * Math.exp(-(i / sr) * (hp ? 60 : 26)) * vol;
       }
     }
+    var phraseBeats = { 12: true, 28: true, 44: true, 60: true };
+    function inBreath(beat, half) {
+      // depois da nota longa da frase, a melodia respira por 5 colcheias
+      for (var pb in phraseBeats) {
+        var slot = (beat - Number(pb)) * 2 + half;
+        if (slot > 0 && slot < 6) return true;
+      }
+      return false;
+    }
     for (var b = 0; b < DEMO_BEATS; b++) {
       var t = b * spb, bar = Math.floor(b / 4) % 4;
+      var intense = (b >= 20 && b < 36) || b >= 52;
       addKick(t);
-      if (b % 4 === 1 || b % 4 === 3) addNoise(t, 0.16, 0.34, false);
-      addNoise(t + spb / 2, 0.05, 0.16, true);
-      addTone(t, roots[bar] * 2, spb * 0.95, 0.34, "bass");
-      addTone(t + spb / 2, roots[bar] * 2, spb * 0.5, 0.2, "bass");
-      addTone(t, melody[(b * 2) % 16], spb * 0.55, 0.16, "pluck");
-      addTone(t + spb / 2, melody[(b * 2 + 1) % 16], spb * 0.55, 0.13, "pluck");
+      if (b % 4 === 1 || b % 4 === 3) addNoise(t, 0.16, intense ? 0.42 : 0.3, false);
+      addNoise(t + spb / 2, 0.05, intense ? 0.2 : 0.13, true);
+      addTone(t, roots[bar] * 2, spb * 0.95, intense ? 0.4 : 0.3, "bass");
+      addTone(t + spb / 2, roots[bar] * 2, spb * 0.5, intense ? 0.24 : 0.17, "bass");
+      if (phraseBeats[b]) {
+        addTone(t, melody[(b * 2) % 16], 1.05, 0.22, "pluck");
+      } else if (!inBreath(b, 0)) {
+        addTone(t, melody[(b * 2) % 16], spb * 0.55, intense ? 0.21 : 0.14, "pluck");
+      }
+      if (!inBreath(b, 1)) {
+        addTone(t + spb / 2, melody[(b * 2 + 1) % 16], spb * 0.55, intense ? 0.18 : 0.11, "pluck");
+      }
     }
     var peak = 0, i;
     for (i = 0; i < total; i++) peak = Math.max(peak, Math.abs(d[i]));
@@ -3392,12 +4035,31 @@
     var melody = [440, 523.25, 659.25, 523.25, 349.23, 440, 523.25, 440,
                   523.25, 659.25, 783.99, 659.25, 392, 493.88, 587.33, 493.88];
     function midiOf(f) { return Math.round(69 + 12 * Math.log(f / 440) / Math.LN2); }
-    for (var b = 4; b < DEMO_BEATS; b++) {
-      list.push({ time: b * spb, strength: b % 4 === 0 ? 1 : 0.78, bright: (b % 4) / 3,
-                  midi: midiOf(melody[(b * 2) % 16]), mel: 1, dur: spb / 2 });
-      list.push({ time: b * spb + spb / 2, strength: 0.45, bright: ((b + 2) % 4) / 3,
-                  midi: midiOf(melody[(b * 2 + 1) % 16]), mel: 1, dur: spb / 2 });
+    var phraseBeats = { 12: true, 28: true, 44: true, 60: true };
+    function inBreath(beat, half) {
+      for (var pb in phraseBeats) {
+        var slot = (beat - Number(pb)) * 2 + half;
+        if (slot > 0 && slot < 6) return true;
+      }
+      return false;
     }
+    for (var b = 4; b < DEMO_BEATS; b++) {
+      var intense = (b >= 20 && b < 36) || b >= 52;
+      if (!inBreath(b, 0)) {
+        list.push({ time: b * spb,
+                    strength: phraseBeats[b] ? 0.98 : intense ? (b % 4 === 0 ? 1 : 0.86) : (b % 4 === 0 ? 0.78 : 0.62),
+                    bright: (b % 4) / 3,
+                    midi: midiOf(melody[(b * 2) % 16]), mel: 1,
+                    dur: phraseBeats[b] ? 1.05 : spb / 2 });
+      }
+      if (!inBreath(b, 1)) {
+        list.push({ time: b * spb + spb / 2, strength: intense ? 0.58 : 0.36,
+                    bright: ((b + 2) % 4) / 3,
+                    midi: midiOf(melody[(b * 2 + 1) % 16]), mel: 1, dur: spb / 2 });
+      }
+    }
+    list.pulseTimes = [];
+    for (var p = 4; p < DEMO_BEATS; p++) list.pulseTimes.push(p * spb);
     return list;
   }
 
@@ -3902,15 +4564,11 @@
   function buildChart() {
     var cfg = {
       approach: DIFFS[difficulty].approach, minGap: DIFFS[difficulty].minGap,
-      strength: DIFFS[difficulty].strength, window: DIFFS[difficulty].window,
-      doubles: DIFFS[difficulty].doubles
+      strength: DIFFS[difficulty].strength, window: DIFFS[difficulty].window
     };
     if (gameMode === "desafio") {
       cfg.minGap *= 0.82;
       cfg.strength = Math.max(0.06, cfg.strength - 0.08);
-      cfg.doubles = Math.min(0.45, cfg.doubles + 0.16);
-    } else if (gameMode === "zen") {
-      cfg.doubles = 0; // sem notas duplas no Zen
     }
     var rand = rng(seedBase + hashStr(difficulty + "|" + gameMode));
 
@@ -3982,26 +4640,9 @@
         time: o.time, lane: lane, str: o.strength,
         midi: o.midi != null ? o.midi : null,
         mel: o.mel || 0, dur: o.dur || 0,
-        hit: false, missed: false
+        hit: false, missed: false,
       });
     });
-
-    // Notas duplas só nos clímaxes (e, com melodia clara, só no DIFÍCIL)
-    if (cfg.doubles) {
-      var doubles = [];
-      list.forEach(function (n) {
-        if (n.str > 0.92 && (n.mel < 0.5 || difficulty === "dificil" || gameMode === "desafio") &&
-            rand() < cfg.doubles) {
-          n.dbl = true;
-          doubles.push({
-            time: n.time, lane: n.lane <= 1 ? n.lane + 2 : n.lane - 2,
-            str: n.str, midi: null, mel: 0, dur: 0, dbl: true,
-            hit: false, missed: false
-          });
-        }
-      });
-      list = list.concat(doubles).sort(function (a, b) { return a.time - b.time; });
-    }
 
     // Nota longa de segurar quando a melodia sustenta a altura;
     // nota dourada rara nos picos. Sem melodia, vale a regra antiga.
@@ -4010,7 +4651,7 @@
     for (var h = 0; h < list.length; h++) {
       var hn = list[h];
       hn.hold = 0; hn.star = false; hn.holding = false; hn.broken = false; hn.done = false;
-      if (!hn.dbl && hn.time >= lastHoldEnd + 0.2) {
+      if (hn.time >= lastHoldEnd + 0.2) {
         var nextSame = duration;
         for (var s2 = h + 1; s2 < list.length; s2++) {
           if (list[s2].lane === hn.lane) { nextSame = list[s2].time; break; }
@@ -4027,7 +4668,7 @@
           lastHoldEnd = hn.time + hn.hold;
         }
       }
-      if (!hn.hold && !hn.dbl && hn.str > 0.93 && rand() < (gameMode === "desafio" ? 0.11 : 0.08)) hn.star = true;
+      if (!hn.hold && hn.str > 0.93 && rand() < (gameMode === "desafio" ? 0.11 : 0.08)) hn.star = true;
     }
 
     beatTimes = (onsets.pulseTimes && onsets.pulseTimes.length)
@@ -4143,14 +4784,16 @@
     var posTxt = playlist.length > 1 && playlistIndex >= 0
       ? (playlistIndex + 1) + "/" + playlist.length + " · " : "";
     playerKind.textContent = currentItem() && currentItem().bad ? posTxt + "NÃO LEU"
-      : !has ? "SEM MÚSICA"
+      : !has ? (crtOn ? "SEM SINAL" : "SEM MÚSICA")
       : state === "analyzing" ? posTxt + fileKind + " · LENDO…"
       : posTxt + (isVideo ? "MP4 · VÍDEO" : fileKind || "PRONTO");
     playerKind.classList.toggle("ready", has);
     // com vídeo, a tela mostra o vídeo; com mp3/demo, o visualizador
     playerVisual.hidden = has && isVideo && mode === "file";
     if (!has) {
-      playerVisualText.innerHTML = "Escolha um <b>mp3</b> ou <b>mp4</b> para ouvir e ver aqui, antes de jogar.";
+      playerVisualText.innerHTML = crtOn
+        ? "Escolha um <b>mp3</b> ou <b>mp4</b> para sintonizar."
+        : "Escolha um <b>mp3</b> ou <b>mp4</b> para ouvir e ver aqui, antes de jogar.";
     } else if (!isVideo) {
       playerVisualText.innerHTML = playing ? "♪ tocando agora — toque na tela para pausar"
         : "Aperte <b>▶</b> para ouvir a música aqui.";
@@ -4168,8 +4811,17 @@
     playerShuffleBtn.classList.toggle("on", shuffleOn);
     playerShuffleBtn.setAttribute("aria-pressed", String(shuffleOn));
     playerSeek.disabled = !has || dur <= 0;
-    playerFullBtn.hidden = !(has && isVideo && mode === "file");
-    playerFullBtn.disabled = playerFullBtn.hidden;
+    playerScreen.classList.toggle("crt", crtOn);
+    playerScreen.classList.toggle("sem-sinal", crtOn && !has);
+    playerCrtBtn.classList.toggle("on", crtOn);
+    playerCrtBtn.setAttribute("aria-pressed", String(crtOn));
+    playerCrtBtn.setAttribute("aria-label",
+      crtOn ? "Filtro CRT fraco ligado. Toque para desligar"
+            : "Filtro CRT fraco desligado. Toque para ligar");
+    // tela cheia vale para mp4, mp3 e demo: é o contêiner inteiro que abre
+    playerFullBtn.hidden = false;
+    playerFullBtn.disabled = false;
+    syncFullscreenUI();
     playerLoopBtn.classList.toggle("on", repeatMode > 0);
     playerLoopLabel.textContent = repeatMode === 1 ? "REPETIR · FILA"
       : repeatMode === 2 ? "REPETIR · ESTA" : "REPETIR · DESL";
@@ -4253,8 +4905,47 @@
       if (vp && vp.catch) vp.catch(function () {});
     }
   }
+  function playTuningNoise() {
+    if (!crtOn || !soundOn || previewMuted || previewVolume <= 0) return;
+    try {
+      ensureCtx();
+      if (!actx || actx.state !== "running") return;
+      var dur = 0.22, sr = actx.sampleRate, i;
+      if (!tuningNoiseBuffer) {
+        tuningNoiseBuffer = actx.createBuffer(1, Math.ceil(sr * 0.3), sr);
+        var data = tuningNoiseBuffer.getChannelData(0);
+        for (i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      }
+      var src = actx.createBufferSource();
+      src.buffer = tuningNoiseBuffer;
+      var filter = actx.createBiquadFilter();
+      filter.type = "bandpass"; filter.frequency.value = 1800; filter.Q.value = 0.7;
+      var gain = actx.createGain();
+      var now = actx.currentTime;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, 0.045 * previewVolume), now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      src.connect(filter); filter.connect(gain); gain.connect(actx.destination);
+      src.start(now); src.stop(now + dur + 0.03);
+    } catch (e) {}
+  }
+  function tvTuningBurst(withSound) {
+    if (!crtOn) return;
+    var now = Date.now();
+    if (now - lastTuningAt < 650) return;
+    lastTuningAt = now;
+    playerScreen.classList.remove("tuning");
+    void playerScreen.offsetWidth; // reinicia a animação do chiado
+    playerScreen.classList.add("tuning");
+    clearTimeout(tuningTimer);
+    tuningTimer = setTimeout(function () {
+      playerScreen.classList.remove("tuning");
+    }, 560);
+    if (withSound) playTuningNoise();
+  }
   function playPreview() {
     if (!hasPreview()) { toast("Escolha uma música primeiro"); return; }
+    tvTuningBurst(true);
     if (mode === "demo") {
       if (previewDemoOffset >= previewDuration() - 0.05) previewDemoOffset = 0;
       startPreviewDemo();
@@ -4315,6 +5006,204 @@
     for (var i = 0; i < playlist.length; i++) if (playlist[i].id === id) return i;
     return -1;
   }
+
+  // ---------- músicas salvas no aparelho (IndexedDB) ----------
+  // A fila de arquivos fica guardada no próprio aparelho: ao fechar e
+  // reabrir o PULSORA, as músicas voltam sem precisar escolher de novo.
+  // Remover uma música ou limpar a fila apaga a cópia salva.
+  var MUSIC_DB_NAME = "pulsora-musicas";
+  var musicDbPromise = null, musicSaveError = false, musicPersistAsked = false;
+  function musicDb() {
+    if (!("indexedDB" in window)) return Promise.reject(new Error("sem IndexedDB"));
+    if (!musicDbPromise) {
+      musicDbPromise = new Promise(function (resolve, reject) {
+        var req = indexedDB.open(MUSIC_DB_NAME, 1);
+        req.onupgradeneeded = function () {
+          var db = req.result;
+          if (!db.objectStoreNames.contains("tracks")) db.createObjectStore("tracks", { keyPath: "id" });
+          if (!db.objectStoreNames.contains("meta")) db.createObjectStore("meta", { keyPath: "key" });
+        };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { reject(req.error || new Error("IndexedDB falhou")); };
+        req.onblocked = function () { reject(new Error("IndexedDB bloqueado")); };
+      });
+    }
+    return musicDbPromise;
+  }
+  function idbRequest(req) {
+    return new Promise(function (resolve, reject) {
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error || new Error("IndexedDB falhou")); };
+    });
+  }
+  function idbStore(name, mode) {
+    return musicDb().then(function (db) {
+      return db.transaction(name, mode).objectStore(name);
+    });
+  }
+  function newSavedId() {
+    return "musica-" + Date.now().toString(36) + "-" +
+      Math.random().toString(36).slice(2, 9);
+  }
+  function trackRecord(it) {
+    return {
+      id: it.savedId, name: it.name,
+      fileName: it.file && it.file.name ? it.file.name : it.name,
+      type: it.file && it.file.type ? it.file.type : "",
+      size: it.file ? it.file.size : 0,
+      lastModified: it.file && it.file.lastModified ? it.file.lastModified : 0,
+      isVideo: !!it.isVideo, fileKind: it.fileKind, seed: it.seed,
+      durationKnown: it.durationKnown || 0,
+      analyzed: !!it.analyzed, onsets: it.onsets || null, bad: !!it.bad,
+      addedAt: it.addedAt || Date.now(), blob: it.file
+    };
+  }
+  function updateSavedMusicUI() {
+    if (!plSaved) return;
+    var files = playlist.filter(function (it) { return it.kind === "file"; });
+    if (!files.length) { plSaved.hidden = true; plSaved.textContent = ""; return; }
+    var saving = files.some(function (it) { return it.savedState === "saving"; });
+    var failed = files.some(function (it) { return it.savedState === "error"; });
+    var saved = files.filter(function (it) { return it.savedState === "saved"; });
+    var bytes = saved.reduce(function (sum, it) { return sum + (it.file ? it.file.size : 0); }, 0);
+    plSaved.hidden = false;
+    plSaved.classList.toggle("error", failed);
+    if (saving) {
+      plSaved.textContent = "💾 Salvando no aparelho…";
+    } else if (failed && !saved.length) {
+      plSaved.textContent = "⚠ Não consegui salvar as músicas neste aparelho (espaço ou navegador). Elas tocam agora, mas não voltam ao reabrir.";
+    } else if (failed) {
+      plSaved.textContent = "💾 " + saved.length + (saved.length === 1 ? " música salva" : " músicas salvas") +
+        " neste aparelho · " + fmtSize(bytes) + " — mas alguma não coube salvar.";
+    } else {
+      plSaved.textContent = "💾 " + saved.length + (saved.length === 1 ? " música salva" : " músicas salvas") +
+        " neste aparelho · " + fmtSize(bytes) + " — voltam ao reabrir.";
+    }
+  }
+  function persistQueueMeta() {
+    var order = playlist.filter(function (it) { return it.kind === "file" && it.savedId; })
+      .map(function (it) { return it.savedId; });
+    var cur = currentItem();
+    var currentSavedId = cur && cur.kind === "file" ? cur.savedId : null;
+    return idbStore("meta", "readwrite").then(function (store) {
+      return idbRequest(store.put({ key: "queue", order: order, currentSavedId: currentSavedId }));
+    }).catch(function () {});
+  }
+  function askPersistentStorage() {
+    if (musicPersistAsked) return;
+    musicPersistAsked = true;
+    try {
+      if (navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().catch(function () {});
+      }
+    } catch (e) {}
+  }
+  function saveTrackToDevice(it) {
+    if (!it || it.kind !== "file" || !it.savedId) return Promise.resolve(false);
+    it.savedState = "saving";
+    updateSavedMusicUI();
+    return idbStore("tracks", "readwrite").then(function (store) {
+      return idbRequest(store.put(trackRecord(it)));
+    }).then(function () {
+      it.savedState = "saved";
+      askPersistentStorage();
+      return persistQueueMeta();
+    }).then(function () {
+      plRenderSig = "";
+      renderPlaylist();
+      updateSavedMusicUI();
+      return true;
+    }).catch(function () {
+      it.savedState = "error";
+      if (!musicSaveError) {
+        musicSaveError = true;
+        toast("Não coube salvar a música neste aparelho");
+      }
+      plRenderSig = "";
+      renderPlaylist();
+      updateSavedMusicUI();
+      return false;
+    });
+  }
+  function deleteSavedTrack(it) {
+    if (!it || it.kind !== "file" || !it.savedId) return Promise.resolve();
+    return idbStore("tracks", "readwrite").then(function (store) {
+      return idbRequest(store.delete(it.savedId));
+    }).catch(function () {});
+  }
+  function clearSavedMusic() {
+    return Promise.all([
+      idbStore("tracks", "readwrite").then(function (store) { return idbRequest(store.clear()); }),
+      idbStore("meta", "readwrite").then(function (store) { return idbRequest(store.clear()); })
+    ]).catch(function () {});
+  }
+  function restoreSavedMusic() {
+    return Promise.all([
+      idbStore("tracks", "readonly").then(function (store) { return idbRequest(store.getAll()); }),
+      idbStore("meta", "readonly").then(function (store) { return idbRequest(store.get("queue")); })
+        .catch(function () { return null; })
+    ]).then(function (parts) {
+      var records = (parts[0] || []).filter(function (r) { return r && r.id && r.blob; });
+      var meta = parts[1] || {};
+      var order = Array.isArray(meta.order) ? meta.order : [];
+      records.sort(function (a, b) {
+        var ia = order.indexOf(a.id), ib = order.indexOf(b.id);
+        if (ia < 0) ia = 9999; if (ib < 0) ib = 9999;
+        return ia - ib || (a.addedAt || 0) - (b.addedAt || 0);
+      });
+      var sessionItems = playlist.slice();
+      var hadCurrent = !!currentItem();
+      var restored = [];
+      records.forEach(function (r) {
+        var already = sessionItems.some(function (it) {
+          return it.savedId === r.id ||
+            (it.kind === "file" && it.file && it.file.name === r.fileName && it.file.size === r.size);
+        });
+        if (already) return;
+        var file = r.blob;
+        try {
+          if (typeof File !== "undefined" && !(file instanceof File)) {
+            file = new File([r.blob], r.fileName || r.name || "musica",
+              { type: r.type || r.blob.type || "", lastModified: r.lastModified || Date.now() });
+          }
+        } catch (e) {}
+        restored.push({
+          id: nextItemId++, savedId: r.id, savedState: "saved",
+          kind: "file", file: file, name: r.name || "Música",
+          isVideo: !!r.isVideo, fileKind: r.fileKind || (r.isVideo ? "MP4" : "MP3"),
+          objectUrl: URL.createObjectURL(file),
+          seed: r.seed || hashStr((r.fileName || r.name || "") + (r.size || 0)),
+          durationKnown: r.durationKnown || 0,
+          analyzed: !!r.analyzed, onsets: r.onsets || null, bad: !!r.bad,
+          addedAt: r.addedAt || Date.now()
+        });
+      });
+      if (!restored.length) { updateSavedMusicUI(); return 0; }
+      playlist = restored.concat(sessionItems);
+      if (playlistIndex >= 0) playlistIndex += restored.length;
+      plRenderSig = "";
+      if (!hadCurrent) {
+        var target = -1, i;
+        for (i = 0; i < restored.length; i++) {
+          if (restored[i].savedId === meta.currentSavedId && !restored[i].bad) target = i;
+        }
+        if (target < 0) {
+          for (i = 0; i < restored.length; i++) if (!restored[i].bad) { target = i; break; }
+        }
+        if (target >= 0) loadItem(target, { autoplay: false });
+        else refreshMenu();
+      } else {
+        refreshMenu();
+      }
+      updateSavedMusicUI();
+      toast(restored.length === 1 ? "1 música salva voltou ♪"
+        : restored.length + " músicas salvas voltaram ♪");
+      return restored.length;
+    }).catch(function () {
+      updateSavedMusicUI();
+      return 0;
+    });
+  }
   function pushHistory(id) {
     if (id == null) return;
     playHistory.push(id);
@@ -4341,7 +5230,8 @@
     if (!plList) return;
     var playing = hasPreview() && previewIsPlaying();
     var sig = playlist.map(function (it) {
-      return it.id + ":" + (it.bad ? "x" : "") + ":" + Math.round(it.durationKnown || 0);
+      return it.id + ":" + (it.bad ? "x" : "") + ":" + Math.round(it.durationKnown || 0) +
+        ":" + (it.savedState || "");
     }).join(",") + "|" + playlistIndex + "|" + (playing ? 1 : 0) + "|" + (clearArmed ? 1 : 0) +
       "|" + difficulty + "|" + gameMode + "|" + recordsVersion;
     if (sig === plRenderSig) return;
@@ -4391,6 +5281,9 @@
         : it.fileKind +
           (it.durationKnown > 0 ? " · " + fmtTime(it.durationKnown)
             : it.file ? " · " + fmtSize(it.file.size) : "") +
+          (it.savedState === "saved" ? " · 💾 SALVA"
+            : it.savedState === "saving" ? " · SALVANDO…"
+            : it.savedState === "error" ? " · NÃO SALVOU" : "") +
           (itRec ? " · RECORDE " + (gameMode === "desafio" ? "DESAFIO " : "") + itRec.grade : "") +
           (idx === playlistIndex && playing ? " · TOCANDO"
             : idx === playlistIndex && !itRec ? " · NA FITA" : "");
@@ -4424,6 +5317,7 @@
       plList.appendChild(li);
     });
     plList.scrollTop = scroll;
+    updateSavedMusicUI();
   }
 
   function updateMediaSession(playing) {
@@ -4539,6 +5433,7 @@
     if (playlistIndex === idx) playlistIndex = to;
     else if (playlistIndex === to) playlistIndex = idx;
     plRenderSig = "";
+    persistQueueMeta();
     refreshMenu();
   }
 
@@ -4571,6 +5466,7 @@
     shuffleBag = shuffleBag.filter(function (x) { return x !== id; });
     playHistory = playHistory.filter(function (x) { return x !== id; });
     if (it.objectUrl) URL.revokeObjectURL(it.objectUrl);
+    deleteSavedTrack(it).then(persistQueueMeta);
     toast("Removida da fila: " + it.name);
     if (!wasCurrent) {
       if (idx < playlistIndex) playlistIndex--;
@@ -4595,13 +5491,15 @@
 
   function clearPlaylist() {
     playlist.forEach(function (it) { if (it.objectUrl) URL.revokeObjectURL(it.objectUrl); });
+    clearSavedMusic();
     playlist = [];
     shuffleBag = [];
     playHistory = [];
     clearArmed = false;
     plRenderSig = "";
     resetToEmpty();
-    toast("Fila limpa");
+    updateSavedMusicUI();
+    toast("Fila limpa — cópias salvas apagadas");
   }
 
   function probeDuration(it) {
@@ -4618,6 +5516,7 @@
             it.durationKnown = el.duration;
             plRenderSig = "";
             renderPlaylist();
+            if (it.savedState === "saved") saveTrackToDevice(it);
           }
           el.removeAttribute("src");
           resolve();
@@ -4650,15 +5549,18 @@
       var isVid = (file.type && file.type.indexOf("video/") === 0) ||
                   /\.(mp4|m4v|webm|mov)$/i.test(file.name);
       var it = {
-        id: nextItemId++, kind: "file", file: file,
+        id: nextItemId++, savedId: newSavedId(), savedState: "saving",
+        kind: "file", file: file,
         name: file.name.replace(/\.[^.]+$/, ""),
         isVideo: isVid, fileKind: isVid ? "MP4" : "MP3",
         objectUrl: URL.createObjectURL(file),
         seed: hashStr(file.name + file.size),
-        durationKnown: 0, analyzed: false, onsets: null, bad: false
+        durationKnown: 0, analyzed: false, onsets: null, bad: false,
+        addedAt: Date.now()
       };
       playlist.push(it);
       added.push(it);
+      saveTrackToDevice(it);
       if (shuffleOn) shuffleBag.push(it.id);
       probeDuration(it);
     });
@@ -4716,6 +5618,7 @@
 
   // ---------- telas ----------
   function showScreen(name) {
+    if (name !== "player" && playerIsFullscreen()) exitPlayerFullscreen();
     screen = name;
     menuScreen.classList.toggle("active", name === "menu");
     playerPageScreen.classList.toggle("active", name === "player");
@@ -5183,9 +6086,12 @@
       return;
     }
     var myToken = ++loadToken;
+    var changedTrack = index !== playlistIndex;
     stopPreview();
     stopMedia();
     playlistIndex = index;
+    persistQueueMeta();
+    if (changedTrack) tvTuningBurst(!!opts.autoplay);
     shuffleBag = shuffleBag.filter(function (id) { return id !== it.id; });
     pendingGameId = opts.thenGame ? it.id : null;
     mode = it.kind;
@@ -5317,6 +6223,7 @@
     it.onsets = onsets;
     it.analyzed = true;
     it.bad = false;
+    if (it.kind === "file") saveTrackToDevice(it);
     buildChart();
     cassetteFrame.classList.remove("analyzing");
     analysisBar.style.width = "100%";
@@ -5469,19 +6376,9 @@
     updateHud();
   }
 
-  function tapLane(lane) {
-    laneFlash[lane] = performance.now();
-    if (state !== "playing") return;
-    var now = songNow(), cfg = effectiveCfg();
-    var bestNote = null, bestErr = Infinity;
-    for (var i = Math.max(0, drawNoteIdx - 2); i < notes.length; i++) {
-      var n = notes[i];
-      if (n.lane !== lane || n.hit || n.missed) continue;
-      var err = Math.abs(n.time - now);
-      if (err < bestErr) { bestErr = err; bestNote = n; }
-      if (n.time - now > cfg.window) break;
-    }
-    if (!bestNote || bestErr > cfg.window) return;
+  function hitNote(bestNote, bestErr, source) {
+    if (!bestNote || bestNote.hit || bestNote.missed) return false;
+    var now = songNow(), cfg = effectiveCfg(), lane = bestNote.lane;
     bestNote.hit = true;
     combo++;
     if (combo > maxCombo) maxCombo = combo;
@@ -5503,8 +6400,9 @@
     } else if (tier < 3 && Math.abs(signed) > 0.045) {
       sub = signed < 0 ? "um pouco cedo" : "um pouco tarde";
     }
-    effects.push({ lane: lane, t0: performance.now(), color: bestNote.star ? "#ffd34d" : LANE_COLORS[lane] });
-    burst(laneX(lane), targetY(), bestNote.star ? "#ffd34d" : LANE_COLORS[lane],
+    var fxColor = bestNote.star ? "#ffd34d" : LANE_COLORS[lane];
+    effects.push({ lane: lane, t0: performance.now(), color: fxColor });
+    burst(laneX(lane), targetY(), fxColor,
           bestNote.star ? 30 : tier === 3 ? 20 : tier === 2 ? 13 : 8,
           tier === 3 ? 330 : 250);
     if (tier === 3) tone(bestNote.star ? 1568 : 1318.5, 0.07, "sine", 0.035);
@@ -5514,6 +6412,48 @@
       showBanner(combo + " COMBO!");
       buzz(25);
     }
+    updateHud();
+    return true;
+  }
+
+  function tapLane(lane, source) {
+    laneFlash[lane] = performance.now();
+    if (state !== "playing") return;
+    var now = songNow(), cfg = effectiveCfg();
+    var bestNote = null, bestErr = Infinity;
+    for (var i = Math.max(0, drawNoteIdx - 2); i < notes.length; i++) {
+      var n = notes[i];
+      if (n.lane !== lane || n.hit || n.missed) continue;
+      var err = Math.abs(n.time - now);
+      if (err < bestErr) { bestErr = err; bestNote = n; }
+      if (n.time - now > cfg.window) break;
+    }
+    if (!bestNote || bestErr > cfg.window) return;
+    hitNote(bestNote, bestErr, source);
+  }
+
+  function breakHold(n, label) {
+    if (!n.holding) return;
+    n.holding = false;
+    n.broken = true;
+    counts.miss++;
+    if (gameMode !== "zen") laneMiss[n.lane] = performance.now();
+    loseCombo(label || "SOLTOU!");
+    updateHud();
+  }
+
+  function completeHold(n) {
+    if (!n.holding) return;
+    n.holding = false;
+    n.done = true;
+    runStats.holdsDone++;
+    score += 300 * multiplier();
+    gainFever(4);
+    effects.push({ lane: n.lane, t0: performance.now(), color: LANE_COLORS[n.lane] });
+    burst(laneX(n.lane), targetY(), LANE_COLORS[n.lane], 24, 320);
+    showJudge("SEGUROU!", "#3fd07c", "+" + Math.round(300 * multiplier()));
+    tone(1046.5, 0.12, "triangle", 0.06);
+    buzz(18);
     updateHud();
   }
 
@@ -5589,12 +6529,13 @@
           pulseGrad.addColorStop(0, "rgba(255,214,120,.16)");
           pulseGrad.addColorStop(1, "rgba(255,214,120,0)");
         }
-        ctx2d.globalAlpha = pulse;
+        ctx2d.globalAlpha = Math.min(1, pulse);
         ctx2d.fillStyle = pulseGrad;
         ctx2d.fillRect(0, 0, W, H);
         ctx2d.globalAlpha = 1;
       }
     }
+
 
     // FEVER drena com o tempo enquanto ativo (Zen segura, Desafio esvazia rápido)
     if (state === "playing" && feverActive) {
@@ -5613,9 +6554,12 @@
     }
 
     if (inSong) {
-      while (drawNoteIdx < notes.length &&
-             notes[drawNoteIdx].time + (notes[drawNoteIdx].hold || 0) < now - 0.35 &&
-             !notes[drawNoteIdx].holding) drawNoteIdx++;
+      while (drawNoteIdx < notes.length) {
+        var dn = notes[drawNoteIdx];
+        var aliveUntil = dn.time + (dn.hold || 0);
+        if (aliveUntil < now - 0.35 && !dn.holding) drawNoteIdx++;
+        else break;
+      }
       for (var i = drawNoteIdx; i < notes.length; i++) {
         var n = notes[i];
         var dt = n.time - now;
@@ -5629,23 +6573,11 @@
         // nota longa sendo segurada: pontos contínuos, conclusão ou quebra
         if (n.holding && state === "playing") {
           if (now >= endT) {
-            n.holding = false; n.done = true;
-            runStats.holdsDone++;
-            score += 300 * multiplier();
-            gainFever(4);
-            effects.push({ lane: n.lane, t0: nowMs, color: LANE_COLORS[n.lane] });
-            burst(laneX(n.lane), ty, LANE_COLORS[n.lane], 24, 320);
-            showJudge("SEGUROU!", "#3fd07c", "+" + 300 * multiplier());
-            tone(1046.5, 0.12, "triangle", 0.06);
-            buzz(18);
-            updateHud();
+            completeHold(n);
             continue;
           }
           if (!isHeld(n.lane) && now > n.time + 0.08 && now < endT - 0.18) {
-            n.holding = false; n.broken = true;
-            counts.miss++;
-            if (gameMode !== "zen") laneMiss[n.lane] = nowMs;
-            loseCombo("SOLTOU!");
+            breakHold(n, "SOLTOU!");
           } else if (isHeld(n.lane)) {
             while (now >= n.nextTick) {
               score += 25 * multiplier();
@@ -5718,7 +6650,8 @@
           [0.13, 0.06].forEach(function (a, gi) {
             ctx2d.globalAlpha = a * fadeIn;
             ctx2d.beginPath();
-            ctx2d.arc(x, y - (gi + 1) * 17 * noteScale, r * (0.82 - gi * 0.16), 0, Math.PI * 2);
+            ctx2d.arc(x, y - (gi + 1) * 17 * noteScale,
+              r * (0.82 - gi * 0.16), 0, Math.PI * 2);
             ctx2d.fill();
           });
         }
@@ -5867,15 +6800,28 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2400);
   }
 
+  function pointerLaneAt(e) {
+    var r = gameScreen.getBoundingClientRect();
+    return Math.min(3, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * 4)));
+  }
   gameScreen.addEventListener("pointerdown", function (e) {
     if (e.target.closest("button") || e.target.closest(".game-overlay")) return;
-    var r = gameScreen.getBoundingClientRect();
-    var lane = Math.min(3, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * 4)));
+    var lane = pointerLaneAt(e);
     if (pointerLane[e.pointerId] === undefined) {
       pointerLane[e.pointerId] = lane;
       heldCount[lane]++;
     }
-    tapLane(lane);
+    tapLane(lane, { type: "pointer", id: e.pointerId });
+  });
+  window.addEventListener("pointermove", function (e) {
+    var oldLane = pointerLane[e.pointerId];
+    if (oldLane === undefined || screen !== "game") return;
+    var lane = pointerLaneAt(e);
+    if (lane === oldLane) return;
+    pointerLane[e.pointerId] = lane;
+    heldCount[oldLane] = Math.max(0, heldCount[oldLane] - 1);
+    heldCount[lane]++;
+    laneFlash[lane] = performance.now();
   });
   function releasePointer(e) {
     var lane = pointerLane[e.pointerId];
@@ -5890,6 +6836,10 @@
   var KEY_LANES = { d: 0, f: 1, j: 2, k: 3 };
   document.addEventListener("keydown", function (e) {
     var k = e.key.toLowerCase();
+    if (k === "escape" && playerFakeFullscreen) {
+      exitPlayerFullscreen();
+      return;
+    }
     if (!$("calibOverlay").hidden) {
       if (k === "escape") closeCalibration();
       else if ((k === " " || k === "enter") && calib.running) {
@@ -5904,7 +6854,7 @@
           keyHeld[k] = KEY_LANES[k];
           heldCount[KEY_LANES[k]]++;
         }
-        tapLane(KEY_LANES[k]);
+        tapLane(KEY_LANES[k], { type: "key", key: k });
       }
       else if (k === " " || k === "enter") {
         if (state === "playing") pausePlayback();
@@ -5935,7 +6885,8 @@
   document.addEventListener("keyup", function (e) {
     var k = e.key.toLowerCase();
     if (keyHeld[k] !== undefined) {
-      heldCount[keyHeld[k]] = Math.max(0, heldCount[keyHeld[k]] - 1);
+      var lane = keyHeld[k];
+      heldCount[lane] = Math.max(0, heldCount[lane] - 1);
       delete keyHeld[k];
     }
   });
@@ -5993,15 +6944,101 @@
     filePickContext = "add";
     fileInput.click();
   });
-  playerFullBtn.addEventListener("click", function () {
-    var el = previewVideo;
+  playerCrtBtn.addEventListener("click", function () {
+    crtOn = !crtOn;
+    updatePlayerUI();
+    saveGame();
+  });
+  function playerFullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+  function playerIsFullscreen() {
+    return playerFakeFullscreen || playerFullscreenElement() === playerScreen;
+  }
+  function syncFullscreenUI() {
+    var on = playerIsFullscreen();
+    playerScreen.classList.toggle("tube-fullscreen", on && crtOn);
+    playerFullBtn.classList.toggle("on", on);
+    playerFullBtn.setAttribute("aria-pressed", String(on));
+    playerFullBtn.setAttribute("aria-label",
+      on ? "Sair da tela cheia" : "Ver o player em tela cheia");
+    var lbl = $("playerFullLabel");
+    if (lbl) lbl.textContent = on ? "SAIR" : "TELA CHEIA";
+  }
+  function lockPlayerOrientation() {
     try {
-      if (el.requestFullscreen) {
-        var fp = el.requestFullscreen();
-        if (fp && fp.catch) fp.catch(function () { toast("Tela cheia não disponível aqui"); });
-      } else if (el.webkitEnterFullscreen) el.webkitEnterFullscreen();
-      else toast("Tela cheia não disponível aqui");
-    } catch (e) { toast("Tela cheia não disponível aqui"); }
+      if (screen.orientation && screen.orientation.lock) {
+        var landscape = hasPreview() && isVideo &&
+          previewVideo.videoWidth > previewVideo.videoHeight;
+        var p = screen.orientation.lock(landscape ? "landscape" : "portrait");
+        if (p && p.catch) p.catch(function () {});
+      }
+    } catch (e) {}
+  }
+  function unlockPlayerOrientation() {
+    try {
+      if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+    } catch (e) {}
+  }
+  function enterFakeFullscreen() {
+    playerFakeFullscreen = true;
+    playerScreen.classList.add("fake-fullscreen");
+    lockPlayerOrientation();
+    syncFullscreenUI();
+  }
+  function exitPlayerFullscreen() {
+    if (playerFakeFullscreen) {
+      playerFakeFullscreen = false;
+      playerScreen.classList.remove("fake-fullscreen");
+      unlockPlayerOrientation();
+      syncFullscreenUI();
+      return;
+    }
+    try {
+      if (document.exitFullscreen) {
+        var p = document.exitFullscreen();
+        if (p && p.catch) p.catch(function () {});
+      } else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } catch (e) {}
+    unlockPlayerOrientation();
+    setTimeout(syncFullscreenUI, 60);
+  }
+  function enterPlayerFullscreen() {
+    // abre o contêiner do player, não só o <video>: assim o filtro CRT
+    // e o visualizador do mp3/demo continuam na tela cheia
+    var req = playerScreen.requestFullscreen || playerScreen.webkitRequestFullscreen;
+    if (!req) { enterFakeFullscreen(); return; }
+    try {
+      var p = req.call(playerScreen);
+      if (p && p.then) {
+        p.then(function () {
+          lockPlayerOrientation();
+          syncFullscreenUI();
+        }).catch(function () { enterFakeFullscreen(); });
+      } else {
+        lockPlayerOrientation();
+        setTimeout(function () {
+          if (!playerFullscreenElement()) enterFakeFullscreen();
+          else syncFullscreenUI();
+        }, 350);
+      }
+    } catch (e) {
+      enterFakeFullscreen();
+    }
+  }
+  playerFullBtn.addEventListener("click", function () {
+    if (playerIsFullscreen()) exitPlayerFullscreen();
+    else enterPlayerFullscreen();
+  });
+  playerFullExitBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    exitPlayerFullscreen();
+  });
+  ["fullscreenchange", "webkitfullscreenchange"].forEach(function (ev) {
+    document.addEventListener(ev, function () {
+      if (!playerFullscreenElement() && !playerFakeFullscreen) unlockPlayerOrientation();
+      syncFullscreenUI();
+    });
   });
   playerSeek.addEventListener("input", function () {
     previewScrubbing = true;
@@ -6093,6 +7130,73 @@
     "Aperta o play que eu faço o resto ♪"
   ];
   var mascotPhraseIdx = 0;
+  // sprites do Sora: a expressão segue o humor e o que você faz com ele
+  var SORA_SPRITES = {
+    surpreso:   { src: "sora-sprites/sora-surpreso.webp",   alt: "Sora olhando surpreso" },
+    pulando:    { src: "sora-sprites/sora-pulando.webp",    alt: "Sora pulando de alegria" },
+    apaixonado: { src: "sora-sprites/sora-apaixonado.webp", alt: "Sora apaixonado, cercado de corações" },
+    comendo:    { src: "sora-sprites/sora-comendo.webp",    alt: "Sora comendo numa tigela azul" },
+    banho:      { src: "sora-sprites/sora-banho.webp",      alt: "Sora tomando banho de espuma com um patinho" },
+    dormindo:   { src: "sora-sprites/sora-dormindo.webp",   alt: "Sora dormindo debaixo de um cobertor azul" },
+    andando:    { src: "sora-sprites/sora-andando.webp",    alt: "Sora andando" },
+    correndo:   { src: "sora-sprites/sora-correndo.webp",   alt: "Sora correndo animado" },
+    tonto:      { src: "sora-sprites/sora-tonto.webp",      alt: "Sora tonto, com olhos em X" },
+    chorando:   { src: "sora-sprites/sora-chorando.webp",   alt: "Sora chorando" },
+    bravo:      { src: "sora-sprites/sora-bravo.webp",      alt: "Sora bravo, com olhos vermelhos" }
+  };
+  var soraSpriteState = "pulando", soraActionUntil = 0, soraActionTimer = 0;
+  Object.keys(SORA_SPRITES).forEach(function (key) {
+    var preload = new Image();
+    preload.src = SORA_SPRITES[key].src;
+  });
+  function setSoraSprite(state) {
+    var sprite = SORA_SPRITES[state] || SORA_SPRITES.surpreso;
+    if (state === soraSpriteState) return;
+    soraSpriteState = state;
+    var img = $("mascotSprite");
+    if (!img) return;
+    img.src = sprite.src;
+    img.alt = sprite.alt;
+    img.setAttribute("data-sprite", state);
+  }
+  function soraMoodSprite() {
+    if (tama.sleeping) return "dormindo";
+    var worst = Math.min(tama.food, tama.happy, tama.energy, tama.clean);
+    if (worst < 12) return "chorando";
+    if (worst < 25) {
+      if (tama.clean === worst) return "bravo";
+      if (tama.energy === worst || tama.food === worst) return "tonto";
+      return "chorando";
+    }
+    var avg = (tama.food + tama.happy + tama.energy + tama.clean) / 4;
+    if (avg >= 78) return "apaixonado";
+    if (avg >= 55) return "pulando";
+    if (avg >= 40) return "surpreso";
+    return "chorando";
+  }
+  function refreshSoraSprite() {
+    if (Date.now() < soraActionUntil) return;
+    setSoraSprite(soraMoodSprite());
+  }
+  function soraActionSprite(state, ms) {
+    setSoraSprite(state);
+    soraActionUntil = Date.now() + (ms || 1800);
+    clearTimeout(soraActionTimer);
+    soraActionTimer = setTimeout(function () {
+      soraActionUntil = 0;
+      refreshSoraSprite();
+    }, (ms || 1800) + 40);
+  }
+  // de vez em quando ele passeia sozinho pelo cantinho
+  setInterval(function () {
+    if (screen !== "mascot" || document.hidden || tama.sleeping) return;
+    if (typeof mini !== "undefined" && mini.playing) return;
+    if (Date.now() < soraActionUntil) return;
+    var mood = soraMoodSprite();
+    if (mood !== "pulando" && mood !== "apaixonado" && mood !== "surpreso") return;
+    var stroll = ["andando", "correndo", "pulando", "surpreso"];
+    soraActionSprite(stroll[Math.floor(Math.random() * stroll.length)], 2100);
+  }, 7000);
   function soraAnim(cls) {
     var btn = $("mascotPhotoBtn");
     btn.classList.remove("wiggle", "bounce", "shake-no");
@@ -6174,6 +7278,7 @@
     var st = $("mascotEntryStatus");
     st.textContent = tama.sleeping ? "☾" : (mood.need ? "!" : "♥");
     st.classList.toggle("need", mood.need);
+    refreshSoraSprite();
     if (!light) saveGame();
   }
   function spawnHearts(n, symbol, color) {
@@ -6198,6 +7303,7 @@
       [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach(function (fq, i) { tone(fq, 0.36, "triangle", 0.1, i * 0.13); });
       spawnHearts(12, "♪", "#e09a1f");
       soraSay("Subi de nível! Agora sou nível " + tama.level + " e ganhei 15 moedas ♪", "bounce");
+      soraActionSprite("apaixonado", 2600);
       buzz([20, 50, 20, 50, 40]);
       bumpCoins();
     }
@@ -6225,6 +7331,7 @@
         tama.sleeping = false;
         tama.happy = clampStat(tama.happy + 6);
         soraSay("Acordei! Bateria cheia, carretéis girando. Vamos brincar? ♪", "bounce");
+        soraActionSprite("pulando", 2000);
         soraMeow();
       }
     } else {
@@ -6258,6 +7365,7 @@
   var petIdx = 0;
   function petSora(fromPhoto) {
     tama.happy = clampStat(tama.happy + 6);
+    soraActionSprite("apaixonado", 2000);
     spawnHearts(7);
     soraMeow();
     buzz(14);
@@ -6288,11 +7396,13 @@
       if (tama.sleeping) return;
       if (tama.coins < f.price) {
         soraSay("Faltam moedas ♪… brinca num minigame comigo que a gente ganha!", "shake-no");
+        soraActionSprite("bravo", 1500);
         buzz([16, 40, 16]);
         return;
       }
       if (tama.food > 92) {
         soraSay("Barriga cheia demais! Guarda pra depois, tá?", "shake-no");
+        soraActionSprite("tonto", 1500);
         return;
       }
       tama.coins -= f.price;
@@ -6303,6 +7413,7 @@
       [659.25, 783.99, 1046.5].forEach(function (fq, i) { tone(fq, 0.22, "triangle", 0.08, i * 0.1); });
       spawnHearts(6, "♪", "#e8542f");
       soraSay(f.say, "bounce");
+      soraActionSprite("comendo", 2800);
       buzz(16);
       gainXp(4);
     });
@@ -6310,7 +7421,11 @@
   $("carePetBtn").addEventListener("click", function () { if (!tama.sleeping) petSora(false); });
   $("careBathBtn").addEventListener("click", function () {
     if (tama.sleeping) return;
-    if (tama.clean > 92) { soraSay("Já estou limpinho e cheirando a fita nova!", "shake-no"); return; }
+    if (tama.clean > 92) {
+      soraSay("Já estou limpinho e cheirando a fita nova!", "shake-no");
+      soraActionSprite("pulando", 1400);
+      return;
+    }
     tama.clean = clampStat(tama.clean + 48);
     tama.happy = clampStat(tama.happy + 4);
     tama.energy = clampStat(tama.energy - 2);
@@ -6318,6 +7433,7 @@
     [1046.5, 1318.5, 1568].forEach(function (fq, i) { tone(fq, 0.2, "sine", 0.06, i * 0.11); });
     spawnHearts(10, "○", "#2e7da4");
     soraSay("Banho de gato tocador: espuma nos carretéis, mas valeu. Limpinho!", "bounce");
+    soraActionSprite("banho", 2800);
     buzz([12, 40, 12]);
     gainXp(4);
   });
@@ -6335,6 +7451,8 @@
     }
     buzz(14);
     renderTama();
+    if (!tama.sleeping) soraActionSprite("pulando", 1800);
+    else { soraActionUntil = 0; setSoraSprite("dormindo"); }
   });
 
   // ----- minigames -----
@@ -6426,6 +7544,7 @@
       spawnHearts(score >= 60 ? 10 : 5, "♪", "#1f8a4d");
       var leveled = gainXp(xp);
       if (!leveled) {
+        soraActionSprite(score >= 60 ? "apaixonado" : "pulando", 2400);
         soraSay(score >= 150 ? "Uau! Você é um maestro! Brincar com você é o melhor ♪"
           : score >= 60 ? "Mandou bem! Adorei brincar com você ♪"
           : "Foi divertido! Na próxima a gente faz mais pontos.", "bounce");
@@ -6444,6 +7563,7 @@
     }
     if (tama.energy < 12) {
       soraSay("Estou sem energia pra brincar… um cochilo ou uma comidinha me levantam!", "shake-no");
+      soraActionSprite("tonto", 1800);
       $("mascotSheet").scrollIntoView({ behavior: "smooth", block: "center" });
       buzz([16, 40, 16]);
       return;
@@ -6456,6 +7576,7 @@
     $("miniStopBtn").disabled = false;
     renderTama();
     soraSay("Bora brincar! Estou torcendo por você ♪", "bounce");
+    soraActionSprite("correndo", 2000);
     if (mini.game === "catch") startCatchGame();
     else if (mini.game === "memory") startMemoryGame();
     else startRhythmGame();
@@ -6498,6 +7619,7 @@
         alive = false;
         btn.classList.add("caught");
         if (kind === "bomb") {
+          soraActionSprite("tonto", 1600);
           setMiniScore(mini.score - 20);
           floatText(x + 8, y - 6, "-20", "#ff8a7a");
           tone(160, 0.3, "sawtooth", 0.09);
@@ -6583,6 +7705,7 @@
         tone(196, 0.45, "sawtooth", 0.08);
         buzz([30, 40, 30]);
         soraSay("Quase! Minha melodia era traiçoeira mesmo. Tenta de novo?", "shake-no");
+        soraActionSprite("chorando", 1800);
         miniLater(function () { finishMiniGame(true); }, 950);
       }
     });
@@ -7109,8 +8232,8 @@
     var unlockedCount = THEMES.filter(function (t) { return unlockedThemes[t.id]; }).length;
     if (themeCountEl) themeCountEl.textContent = unlockedCount + " de " + THEMES.length + " liberados";
     var entry = $("themeEntrySub");
-    if (entry) entry.textContent = themeById(cassetteTheme).name + " · " +
-      unlockedCount + " de " + THEMES.length + " liberados";
+    if (entry) entry.textContent = "Fita " + themeById(cassetteTheme).name +
+      " · TV " + tvThemeById(tvTheme).name;
     var previewName = $("themePreviewName");
     if (previewName) previewName.textContent = themeById(cassetteTheme).name + " ♪";
     var progress = $("themeProgressFill");
@@ -7163,7 +8286,7 @@
       btn.setAttribute("aria-pressed", String(on));
     });
     if (onsets.length && state === "ready") {
-      buildChart(); // Desafio tem mais notas/duplas; Zen não tem duplas
+      buildChart(); // dificuldade/modo mudam notas e mecânicas
       resetRun();
     }
     refreshMenu();
@@ -7177,6 +8300,36 @@
   });
   document.querySelectorAll(".theme-btn").forEach(function (btn) {
     btn.addEventListener("click", function () { setTheme(btn.getAttribute("data-theme-btn")); });
+  });
+  function applyTvTheme() {
+    TV_THEMES.forEach(function (t) {
+      playerScreen.classList.toggle("tv-" + t.id, t.id === tvTheme);
+    });
+  }
+  function updateTvThemeUI() {
+    document.querySelectorAll(".tv-theme-btn").forEach(function (btn) {
+      var id = btn.getAttribute("data-tv-theme");
+      var t = tvThemeById(id);
+      btn.classList.toggle("sel", id === tvTheme);
+      btn.setAttribute("aria-pressed", String(id === tvTheme));
+      btn.setAttribute("aria-label", "TV " + t.name);
+      var status = btn.querySelector(".tstatus");
+      if (status) status.textContent = id === tvTheme ? "EM USO" : "USAR";
+    });
+    var hint = $("tvThemeHint");
+    if (hint) hint.innerHTML = tvThemeById(tvTheme).hint;
+    updateThemeUI();
+  }
+  function setTvTheme(id) {
+    if (!tvThemeById(id) || tvThemeById(id).id !== id) return;
+    tvTheme = id;
+    applyTvTheme();
+    saveGame();
+    updateTvThemeUI();
+    toast("TV " + tvThemeById(id).name + " no player 📺");
+  }
+  document.querySelectorAll(".tv-theme-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () { setTvTheme(btn.getAttribute("data-tv-theme")); });
   });
 
   document.querySelectorAll(".diff button").forEach(function (btn) {
@@ -7208,8 +8361,9 @@
         v: 1, savedAt: Date.now(),
         difficulty: difficulty, gameMode: gameMode,
         noteSpeed: noteSpeed, offsetMs: offsetMs,
-        soundOn: soundOn, videoOn: videoOn,
+        soundOn: soundOn, videoOn: videoOn, crtOn: crtOn,
         cassetteTheme: cassetteTheme, unlockedThemes: unlockedThemes,
+        tvTheme: tvTheme,
         runHistory: runHistory, records: records, lastResult: lastResult,
         tama: tama
       }));
@@ -7228,10 +8382,12 @@
           if (isFinite(d.offsetMs)) offsetMs = Math.max(-400, Math.min(400, Math.round(d.offsetMs)));
           if (typeof d.soundOn === "boolean") soundOn = d.soundOn;
           if (typeof d.videoOn === "boolean") videoOn = d.videoOn;
+          if (typeof d.crtOn === "boolean") crtOn = d.crtOn;
           if (d.unlockedThemes && typeof d.unlockedThemes === "object") {
             THEMES.forEach(function (t) { if (d.unlockedThemes[t.id]) unlockedThemes[t.id] = true; });
           }
           if (d.cassetteTheme && unlockedThemes[d.cassetteTheme]) cassetteTheme = d.cassetteTheme;
+          if (d.tvTheme && tvThemeById(d.tvTheme).id === d.tvTheme) tvTheme = d.tvTheme;
           if (d.runHistory && typeof d.runHistory === "object") {
             ["finished", "zenFinished", "desafioFinished", "bestRankIdx"].forEach(function (k) {
               if (isFinite(d.runHistory[k])) runHistory[k] = d.runHistory[k];
@@ -7310,16 +8466,27 @@
     clearTimeout(wipeTimer);
     saveLoaded = false;
     try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
-    location.reload();
+    var wiped = false;
+    function finishWipe() { if (!wiped) { wiped = true; location.reload(); } }
+    try {
+      var del = indexedDB.deleteDatabase(MUSIC_DB_NAME);
+      del.onsuccess = finishWipe;
+      del.onerror = finishWipe;
+      del.onblocked = finishWipe;
+      setTimeout(finishWipe, 1800);
+    } catch (e) { finishWipe(); }
   });
 
   loadGame();
   wrapEl.setAttribute("data-theme", cassetteTheme);
   syncChromeColor();
+  applyTvTheme();
   updateThemeUI();
+  updateTvThemeUI();
   updateHud();
   syncSettings();
   refreshMenu();
+  restoreSavedMusic();
 })();
 </script>
 
