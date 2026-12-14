@@ -4152,6 +4152,250 @@
   }
   .player-waverow #playerWave { flex: 1; width: auto; min-width: 0; margin-top: 0; touch-action: none; }
   #playerWave:focus-visible { outline: 3px solid #2c7a40; outline-offset: 2px; }
+
+  /* botões com profundidade em todo o jogo, igual às teclas do player */
+  .big-btn,
+  .pl-tool,
+  .pl-clear,
+  #playerChoose,
+  #playerDemo,
+  .adj button,
+  .player-back-btn,
+  .page-entry {
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.45),
+      inset 0 -3px 0 rgba(0,0,0,.28),
+      inset 2px 0 0 rgba(255,255,255,.16),
+      inset -2px 0 0 rgba(0,0,0,.18),
+      0 6px 0 rgba(20,16,12,.55),
+      0 10px 16px rgba(0,0,0,.28);
+    transition: transform .07s ease, box-shadow .07s ease, filter .12s ease;
+  }
+  .big-btn:active,
+  .pl-tool:active,
+  .pl-clear:active,
+  #playerChoose:active,
+  #playerDemo:active,
+  .adj button:active,
+  .player-back-btn:active,
+  .page-entry:active {
+    transform: translateY(5px);
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.32),
+      inset 0 -2px 0 rgba(0,0,0,.32),
+      inset 2px 0 0 rgba(255,255,255,.12),
+      inset -2px 0 0 rgba(0,0,0,.22),
+      0 1px 0 rgba(20,16,12,.55),
+      0 3px 7px rgba(0,0,0,.28);
+  }
+  .pl-item {
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.18),
+      inset 0 -3px 0 rgba(0,0,0,.30),
+      0 5px 0 rgba(20,16,12,.45),
+      0 8px 14px rgba(0,0,0,.25);
+  }
+  .game-overlay .setting-row {
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.14),
+      inset 0 -3px 0 rgba(0,0,0,.35),
+      0 5px 0 rgba(0,0,0,.45);
+  }
+
+  /* cartão da música e aviso de salvas com profundidade */
+  .pl-main, .pl-saved {
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.28),
+      inset 0 -3px 0 rgba(0,0,0,.32),
+      inset 2px 0 0 rgba(255,255,255,.12),
+      inset -2px 0 0 rgba(0,0,0,.20),
+      0 6px 0 rgba(20,16,12,.55),
+      0 10px 16px rgba(0,0,0,.28);
+  }
+  .pl-main:active {
+    transform: translateY(4px);
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.2),
+      inset 0 -2px 0 rgba(0,0,0,.36),
+      0 2px 0 rgba(20,16,12,.55),
+      0 4px 8px rgba(0,0,0,.28);
+  }
+  .pl-main { transition: transform .07s ease, box-shadow .07s ease; }
+
+  /* mais temas de TV de tubo */
+  .player-screen.tv-vermelha {
+    --tv-border: #4a0d0d;
+    --tv-frame-line: rgba(255,180,160,.25);
+    --tv-bezel-bg: radial-gradient(ellipse at center, #c0392b 0%, #7b1a12 58%, #2b0705 100%);
+  }
+  .player-screen.crt.tv-vermelha {
+    box-shadow: inset 0 0 0 1px var(--tv-frame-line), inset 0 0 54px rgba(0,0,0,.55),
+                0 0 0 2px rgba(220,80,60,.7), 0 8px 22px rgba(0,0,0,.3);
+  }
+  .tv-theme-btn[data-tv-theme="vermelha"] .tv-swatch { background: radial-gradient(ellipse at center, #c0392b 0%, #7b1a12 58%, #2b0705 100%); }
+  .player-screen.tv-piscina {
+    --tv-border: #0d3a4a;
+    --tv-frame-line: rgba(190,240,255,.3);
+    --tv-bezel-bg: radial-gradient(ellipse at center, #7fd4e8 0%, #2e8aa8 58%, #0b2f3d 100%);
+  }
+  .player-screen.crt.tv-piscina {
+    box-shadow: inset 0 0 0 1px var(--tv-frame-line), inset 0 0 54px rgba(0,0,0,.55),
+                0 0 0 2px rgba(110,200,230,.7), 0 8px 22px rgba(0,0,0,.3);
+  }
+  .tv-theme-btn[data-tv-theme="piscina"] .tv-swatch { background: radial-gradient(ellipse at center, #7fd4e8 0%, #2e8aa8 58%, #0b2f3d 100%); }
+  .player-screen.tv-rosa {
+    --tv-border: #5c1030;
+    --tv-frame-line: rgba(255,210,235,.35);
+    --tv-bezel-bg: radial-gradient(ellipse at center, #ffb7d9 0%, #ef7fb4 58%, #7a2450 100%);
+  }
+  .player-screen.crt.tv-rosa {
+    box-shadow: inset 0 0 0 1px var(--tv-frame-line), inset 0 0 54px rgba(0,0,0,.55),
+                0 0 0 2px rgba(255,150,200,.75), 0 8px 22px rgba(0,0,0,.3);
+  }
+  .tv-theme-btn[data-tv-theme="rosa"] .tv-swatch { background: radial-gradient(ellipse at center, #ffb7d9 0%, #ef7fb4 58%, #7a2450 100%); }
+  .player-screen.tv-dourada {
+    --tv-border: #4a3405;
+    --tv-frame-line: rgba(255,235,180,.35);
+    --tv-bezel-bg: linear-gradient(145deg, #ffe9a8 0%, #d4a017 45%, #8a6208 100%);
+  }
+  .player-screen.crt.tv-dourada {
+    box-shadow: inset 0 0 0 1px var(--tv-frame-line), inset 0 0 54px rgba(0,0,0,.55),
+                0 0 0 2px rgba(230,190,80,.8), 0 8px 22px rgba(0,0,0,.3);
+  }
+  .tv-theme-btn[data-tv-theme="dourada"] .tv-swatch { background: linear-gradient(145deg, #ffe9a8 0%, #d4a017 45%, #8a6208 100%); }
+  .player-screen.tv-ambar {
+    --tv-border: #331a02;
+    --tv-frame-line: rgba(255,190,110,.25);
+    --tv-bezel-bg: radial-gradient(ellipse at center, #5c3408 0%, #2b1802 58%, #0d0700 100%);
+  }
+  .player-screen.crt.tv-ambar {
+    box-shadow: inset 0 0 0 1px var(--tv-frame-line), inset 0 0 54px rgba(0,0,0,.55),
+                0 0 0 2px rgba(255,170,60,.45), 0 8px 22px rgba(0,0,0,.3);
+  }
+  .tv-theme-btn[data-tv-theme="ambar"] .tv-swatch { background: radial-gradient(ellipse at center, #5c3408 0%, #2b1802 58%, #0d0700 100%); }
+  .player-screen.crt.tv-ambar video,
+  .player-screen.crt.tv-ambar .player-visual {
+    filter: grayscale(1) sepia(1) hue-rotate(-12deg) saturate(2.6)
+            contrast(1.06) brightness(1.04);
+  }
+  .player-screen.crt.tv-ambar .crt-overlay {
+    box-shadow: inset 0 0 52px rgba(255,150,30,.2), inset 0 0 4px rgba(0,0,0,.6);
+  }
+  .tv-theme-btn[data-tv-theme="ambar"] .tv-swatch i {
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, rgba(0,0,0,0) 1px 3px),
+      radial-gradient(ellipse at center, #ffb03a, #8a4d08 68%, #2b1802);
+  }
+
+  /* efeitos do Sora mais vivos */
+  .mascot-sheet .hearts span {
+    animation-name: heart-float-rich;
+    will-change: transform, opacity;
+  }
+  @keyframes heart-float-rich {
+    0% { opacity: 0; transform: translate(0, 16px) scale(.5) rotate(0deg); }
+    15% { opacity: 1; }
+    55% { transform: translate(var(--sway, 10px), -72px) scale(1.05) rotate(var(--rot, 8deg)); }
+    100% { opacity: 0; transform: translate(calc(var(--sway, 10px) * -0.6), -150px) scale(1.35) rotate(calc(var(--rot, 8deg) * -1.4)); }
+  }
+  #mascotPageScreen .mascot-sheet::before {
+    content: ""; position: absolute; inset: 6% 8% 18%; z-index: 0; pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(255,190,90,.34), rgba(255,190,90,0) 68%);
+    animation: sora-aura 3.2s ease-in-out infinite;
+  }
+  @keyframes sora-aura {
+    0%, 100% { opacity: .55; transform: scale(.96); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+  #mascotPageScreen .mascot-sheet.sleeping::before {
+    background: radial-gradient(ellipse at center, rgba(120,140,255,.30), rgba(120,140,255,0) 68%);
+    animation-duration: 5s;
+  }
+  #mascotSprite.squash { animation: sora-squash .45s cubic-bezier(.2,1.8,.4,1); }
+  @keyframes sora-squash {
+    0% { transform: scale(1, 1); }
+    35% { transform: scale(1.12, .86); }
+    65% { transform: scale(.94, 1.08); }
+    100% { transform: scale(1, 1); }
+  }
+  .dream-bubble {
+    position: absolute; z-index: 6; pointer-events: none;
+    background: rgba(255,255,255,.92); border: 2px solid rgba(90,110,200,.5);
+    border-radius: 50%; display: grid; place-items: center;
+    animation: dream-rise 3.4s ease-out forwards;
+    box-shadow: 0 4px 12px rgba(60,70,140,.25);
+  }
+  @keyframes dream-rise {
+    0% { opacity: 0; transform: translateY(10px) scale(.6); }
+    18% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-86px) scale(1.12); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mascotPageScreen .mascot-sheet::before, #mascotSprite.squash, .dream-bubble { animation: none; }
+  }
+
+  /* dormindo: sem fundo no LCD, página escurece de leve */
+  #mascotPageScreen .mascot-sheet.sleeping .lcd-scene,
+  #mascotPageScreen .mascot-sheet.sleeping .lcd-clock,
+  #mascotPageScreen .mascot-sheet.sleeping .lcd-glass { display: none; }
+  #mascotPageScreen { transition: filter .8s ease; }
+  #mascotPageScreen:has(.mascot-sheet.sleeping) { filter: brightness(.86) saturate(.92); }
+
+  #mascotPageScreen .mascot-sheet.sleeping .mascot-photo-btn { background: transparent; box-shadow: none; }
+
+  /* Sora centralizado e sincronizado no LCD do tamagotchi */
+  #mascotPageScreen .mascot-photo-btn {
+    left: 50%; margin-left: -21.5%;
+    top: 34.5%; height: 33%;
+    display: grid; place-items: center;
+  }
+  #mascotPageScreen .mascot-photo {
+    width: 88%; height: 100%; object-fit: contain; object-position: center center;
+  }
+
+  /* tamagotchi e Sora flutuam juntos, como uma peça só */
+  #mascotPageScreen .tama-device { animation: none; }
+  #mascotPageScreen .mascot-sheet {
+    animation: device-float 4.6s ease-in-out infinite;
+    will-change: transform;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mascotPageScreen .mascot-sheet { animation: none; }
+  }
+
+  /* nuvens na página enquanto o Sora dorme */
+  #mascotPageScreen::before,
+  #mascotPageScreen::after {
+    content: ""; position: fixed; z-index: 0; pointer-events: none;
+    width: 340px; height: 110px; opacity: 0;
+    transition: opacity 1.2s ease;
+    background:
+      radial-gradient(ellipse 90px 44px at 70px 70px, rgba(255,255,255,.85) 60%, rgba(255,255,255,0) 61%),
+      radial-gradient(ellipse 120px 58px at 150px 56px, rgba(255,255,255,.9) 60%, rgba(255,255,255,0) 61%),
+      radial-gradient(ellipse 90px 42px at 240px 72px, rgba(255,255,255,.8) 60%, rgba(255,255,255,0) 61%);
+    filter: blur(2px);
+  }
+  #mascotPageScreen::before { top: 12%; left: -60px; }
+  #mascotPageScreen::after { top: 58%; right: -80px; transform: scale(.8); }
+  #mascotPageScreen:has(.mascot-sheet.sleeping)::before {
+    opacity: .8; animation: cloud-drift 26s ease-in-out infinite alternate;
+  }
+  #mascotPageScreen:has(.mascot-sheet.sleeping)::after {
+    opacity: .65; animation: cloud-drift-r 32s ease-in-out infinite alternate;
+  }
+  @keyframes cloud-drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(120px); }
+  }
+  @keyframes cloud-drift-r {
+    from { transform: scale(.8) translateX(0); }
+    to { transform: scale(.8) translateX(-130px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mascotPageScreen:has(.mascot-sheet.sleeping)::before,
+    #mascotPageScreen:has(.mascot-sheet.sleeping)::after { animation: none; }
+  }
 </style>
 
 <link rel="manifest" href="manifest.webmanifest" />
@@ -4387,7 +4631,7 @@
 
     <div class="menu-label"><span>MEMÓRIA</span></div>
     <div class="page-card">
-      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes, o Sora e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>PULSORA v1.1.2</b> · Tela cheia, figurinhas e onda no player.</p>
+      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes, o Sora e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>PULSORA v1.1.3</b> · Botões com profundidade, 10 TVs e Sora mais vivo.</p>
       <button class="big-btn" id="wipeSaveBtn" style="width:100%;margin-top:12px">APAGAR MEMÓRIA</button>
     </div>
 
@@ -4583,7 +4827,7 @@
       <h2>TEMAS</h2>
       <span aria-hidden="true"></span>
     </div>
-    <p class="player-page-sub">10 fitas para colecionar e 5 TVs de tubo para o player</p>
+    <p class="player-page-sub">10 fitas para colecionar e 10 TVs de tubo para o player</p>
 
     <div class="cassette-frame theme-preview" aria-hidden="true">
       <span class="tape-badge ready" id="themePreviewBadge">FITA ATUAL</span>
@@ -4662,7 +4906,7 @@
     </div>
     <p class="theme-hint" id="themeHint"></p>
 
-    <div class="menu-label tv-theme-label"><span>TV DE TUBO</span><span class="diff-hint">5 temas</span></div>
+    <div class="menu-label tv-theme-label"><span>TV DE TUBO</span><span class="diff-hint">10 temas</span></div>
     <p class="tv-theme-sub">Muda a moldura do player com o CRT ligado — e a tela cheia junto.</p>
     <div class="tv-theme-row" role="group" aria-label="Tema da TV de tubo">
       <button class="tv-theme-btn sel" data-tv-theme="classica" aria-pressed="true" aria-label="TV Clássica">
@@ -4693,6 +4937,36 @@
         <span class="tv-swatch" aria-hidden="true"><i></i></span>
         <span class="tv-name">FÓSFORO</span>
         <span class="tv-desc">Tudo verde, terminal antigo.</span>
+        <span class="tstatus">USAR</span>
+      </button>
+      <button class="tv-theme-btn" data-tv-theme="vermelha" aria-pressed="false" aria-label="TV Vermelha 80">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">VERMELHA 80</span>
+        <span class="tv-desc">Plástico vermelho de cozinha antiga.</span>
+        <span class="tstatus">USAR</span>
+      </button>
+      <button class="tv-theme-btn" data-tv-theme="piscina" aria-pressed="false" aria-label="TV Azul Piscina">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">AZUL PISCINA</span>
+        <span class="tv-desc">Azul clarinho de TV de quarto.</span>
+        <span class="tstatus">USAR</span>
+      </button>
+      <button class="tv-theme-btn" data-tv-theme="rosa" aria-pressed="false" aria-label="TV Rosa Chiclete">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">ROSA CHICLETE</span>
+        <span class="tv-desc">Rosa doce, cara de TV de menina dos 90.</span>
+        <span class="tstatus">USAR</span>
+      </button>
+      <button class="tv-theme-btn" data-tv-theme="dourada" aria-pressed="false" aria-label="TV Dourada">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">DOURADA</span>
+        <span class="tv-desc">Moldura dourada de sala de luxo.</span>
+        <span class="tstatus">USAR</span>
+      </button>
+      <button class="tv-theme-btn" data-tv-theme="ambar" aria-pressed="false" aria-label="TV Âmbar">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">ÂMBAR</span>
+        <span class="tv-desc">Tudo laranja, monitor antigo.</span>
         <span class="tstatus">USAR</span>
       </button>
     </div>
@@ -5220,7 +5494,12 @@
     { id: "madeira",  name: "Madeira 70", hint: "TV <b>Madeira 70</b>: carvalho de sala, clima anos 70." },
     { id: "bege",     name: "Bege retrô", hint: "TV <b>Bege retrô</b>: plástico clarinho combinando com a fita." },
     { id: "preta90",  name: "Preta 90",   hint: "TV <b>Preta 90</b>: preto brilhante com LED vermelho no canto." },
-    { id: "fosforo",  name: "Fósforo",    hint: "TV <b>Fósforo</b>: tudo verde, igual terminal antigo." }
+    { id: "fosforo",  name: "Fósforo",    hint: "TV <b>Fósforo</b>: tudo verde, igual terminal antigo." },
+    { id: "vermelha", name: "Vermelha 80", hint: "TV <b>Vermelha 80</b>: plástico vermelho de cozinha antiga." },
+    { id: "piscina",  name: "Azul piscina", hint: "TV <b>Azul piscina</b>: azul clarinho de TV de quarto." },
+    { id: "rosa",     name: "Rosa chiclete", hint: "TV <b>Rosa chiclete</b>: rosa doce dos anos 90." },
+    { id: "dourada",  name: "Dourada",    hint: "TV <b>Dourada</b>: moldura de sala de luxo." },
+    { id: "ambar",    name: "Âmbar",      hint: "TV <b>Âmbar</b>: tudo laranja, monitor antigo." }
   ];
   var tvTheme = "classica";
   // temas da página do Sora (cantinho personalizável)
@@ -8946,7 +9225,9 @@
     var layer = $("tamaHearts");
     for (var i = 0; i < (n || 6); i++) {
       var s = document.createElement("span");
-      s.textContent = symbol || "♥";
+      s.textContent = symbol || ["♥", "♥", "✦", "♪", "★"][Math.floor(Math.random() * 5)];
+      s.style.setProperty("--sway", (Math.random() * 44 - 22) + "px");
+      s.style.setProperty("--rot", (Math.random() * 28 - 14) + "deg");
       s.style.left = (18 + Math.random() * 64) + "%";
       s.style.color = color || (Math.random() < 0.5 ? "#e8542f" : "#d63a6e");
       s.style.fontSize = (18 + Math.random() * 16) + "px";
@@ -9035,7 +9316,9 @@
     $("mascotSheet").appendChild(ring);
     setTimeout(function () { ring.remove(); }, 800);
     soraActionSprite("apaixonado", 2000);
-    spawnHearts(7);
+    var spr = $("mascotSprite");
+    spr.classList.remove("squash"); void spr.offsetWidth; spr.classList.add("squash");
+    spawnHearts(10);
     soraMeow();
     buzz(14);
     if (fromPhoto && Math.random() < 0.45) {
@@ -9218,6 +9501,18 @@
       z.style.fontSize = (18 + Math.random() * 14) + "px";
       sheet.appendChild(z);
       setTimeout(function () { z.remove(); }, 2900);
+      if (Math.random() < 0.55) {
+        var d = document.createElement("span");
+        d.className = "dream-bubble";
+        d.textContent = ["🐟", "♪", "🎀", "⭐", "🥛"][Math.floor(Math.random() * 5)];
+        var sz = 34 + Math.random() * 22;
+        d.style.width = sz + "px"; d.style.height = sz + "px";
+        d.style.fontSize = (sz * 0.52) + "px";
+        d.style.left = (52 + Math.random() * 16) + "%";
+        d.style.top = (30 + Math.random() * 8) + "%";
+        sheet.appendChild(d);
+        setTimeout(function () { d.remove(); }, 3500);
+      }
     }, 1500);
   })();
   // o aparelho inclina de leve seguindo o dedo/mouse
