@@ -1,5 +1,5 @@
-const CACHE = "pulsora-v8";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./sora-512.webp", "./sora-sprites/sora-surpreso.webp", "./sora-sprites/sora-pulando.webp", "./sora-sprites/sora-apaixonado.webp", "./sora-sprites/sora-comendo.webp", "./sora-sprites/sora-banho.webp", "./sora-sprites/sora-dormindo.webp", "./sora-sprites/sora-andando.webp", "./sora-sprites/sora-correndo.webp", "./sora-sprites/sora-tonto.webp", "./sora-sprites/sora-chorando.webp", "./sora-sprites/sora-bravo.webp"];
+const CACHE = "pulsora-v9";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./sora-512.webp", "./sora-device.webp", "./sora-sprites/sora-surpreso.webp", "./sora-sprites/sora-pulando.webp", "./sora-sprites/sora-apaixonado.webp", "./sora-sprites/sora-comendo.webp", "./sora-sprites/sora-banho.webp", "./sora-sprites/sora-dormindo.webp", "./sora-sprites/sora-andando.webp", "./sora-sprites/sora-correndo.webp", "./sora-sprites/sora-tonto.webp", "./sora-sprites/sora-chorando.webp", "./sora-sprites/sora-bravo.webp"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

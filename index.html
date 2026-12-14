@@ -9,7 +9,7 @@
 <title>PULSORA — jogo de ritmo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Semi+Condensed:wght@500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; }
@@ -1627,18 +1627,60 @@
   }
   .mascot-entry .me-status.need { background: linear-gradient(#ffb03a, #e07f1f); box-shadow: 0 3px 0 #9c5a10, 0 6px 12px rgba(60,55,40,.3); }
 
-  /* o Sora em destaque, sem enfeite */
+  /* o Sora mora num aparelho tamagotchi bege, no estilo cassete do jogo */
   .mascot-sheet {
-    position: relative; margin-top: 12px; border-radius: 18px; overflow: hidden;
-    border: 3px solid var(--frame);
-    background: linear-gradient(165deg, #f6f1e6 0%, #efe8d6 55%, #ddd4bc 100%);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 6px 20px rgba(60,55,40,.3);
-    padding: 34px 18px 30px;
+    position: relative; margin: 14px 4px 0; overflow: hidden;
+    border-radius: 48% 48% 50% 50% / 30% 30% 38% 38%;
+    border: 4px solid var(--frame);
+    background:
+      radial-gradient(120% 55% at 50% -8%, rgba(255,255,255,.85), rgba(255,255,255,0) 55%),
+      radial-gradient(90% 42% at 50% 108%, rgba(232,84,47,.20), rgba(232,84,47,0) 60%),
+      linear-gradient(165deg, #f7f1e2 0%, #efe6cf 52%, #ddd0ae 100%);
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.8),
+      inset 0 -14px 26px rgba(120,100,60,.22),
+      inset 10px 0 22px rgba(255,255,255,.35),
+      inset -10px 0 22px rgba(120,100,60,.14),
+      0 12px 28px rgba(60,55,40,.34);
+    padding: 66px 30px 36px;
     color: #33302a;
   }
+  .mascot-sheet::before {
+    content: ""; position: absolute; left: 16%; right: 16%; top: 10px; height: 14px;
+    border-radius: 999px; pointer-events: none;
+    background: linear-gradient(90deg, #e8542f, #ffb03a 55%, #2e9e8f);
+    box-shadow: inset 0 2px 3px rgba(255,255,255,.55), 0 2px 5px rgba(60,55,40,.25);
+  }
+  .mascot-sheet::after {
+    content: "• • •"; position: absolute; left: 0; right: 0; bottom: 8px;
+    text-align: center; font-size: 15px; letter-spacing: 9px; text-indent: 9px;
+    color: rgba(51,48,42,.42); pointer-events: none;
+  }
+  .tama-brand {
+    position: absolute; top: 29px; left: 0; right: 0; z-index: 4;
+    text-align: center; font-family: Anton, sans-serif; font-size: 19px;
+    letter-spacing: 5px; text-indent: 5px; color: #33302a;
+    text-shadow: 0 1px 0 rgba(255,255,255,.75); pointer-events: none;
+  }
+  .tama-led {
+    position: absolute; top: 34px; right: 17%; z-index: 4;
+    width: 10px; height: 10px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle at 35% 30%, #c9ffd9, #2fae5f 70%);
+    box-shadow: 0 0 8px rgba(47,174,95,.85), inset 0 -1px 2px rgba(0,0,0,.3);
+    animation: tama-led 2.4s ease-in-out infinite;
+  }
+  @keyframes tama-led { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
   .mascot-photo-btn {
-    position: relative; display: block; margin: 0 auto; padding: 0;
-    border: none; background: none; width: min(74%, 278px);
+    position: relative; display: block; margin: 0 auto;
+    width: min(92%, 302px); padding: 12px 12px 2px;
+    border: 4px solid #33302a; border-radius: 28px;
+    background:
+      repeating-linear-gradient(0deg, rgba(90,110,60,.055) 0 2px, rgba(90,110,60,0) 2px 5px),
+      radial-gradient(115% 90% at 50% 0%, #f6f9e2 0%, #e9efc9 58%, #d9e2b2 100%);
+    box-shadow:
+      inset 0 3px 10px rgba(80,90,50,.35),
+      inset 0 -8px 16px rgba(120,135,80,.20),
+      0 3px 0 rgba(51,48,42,.55);
   }
   .mascot-photo-btn::after {
     content: ""; position: absolute; left: 18%; right: 18%; bottom: 1%;
@@ -1716,11 +1758,11 @@
     80% { transform: rotate(-1deg) translateY(-2px); }
   }
   .mascot-bubble {
-    position: relative; margin: 16px auto 0; max-width: 340px;
-    background: #fffdf4; border: 2.5px solid #33302a; border-radius: 16px;
-    padding: 10px 16px 9px; text-align: center;
-    font-family: Caveat, cursive; font-weight: 700; font-size: 24px; line-height: 1.15;
-    color: #33302a; box-shadow: 0 4px 0 rgba(51,48,42,.85);
+    position: relative; margin: 14px auto 0; max-width: 320px;
+    background: linear-gradient(#fffdf4, #fdf3d3); border: 2.5px solid #33302a; border-radius: 16px;
+    padding: 9px 15px 8px; text-align: center;
+    font-family: Caveat, cursive; font-weight: 700; font-size: 23px; line-height: 1.15;
+    color: #33302a; box-shadow: 0 4px 0 rgba(51,48,42,.8), inset 0 1px 0 rgba(255,255,255,.8);
   }
   .mascot-bubble::before {
     content: ""; position: absolute; top: -11px; left: 50%;
@@ -1759,7 +1801,7 @@
   @keyframes coin-bump { 35% { transform: scale(1.13) rotate(-2deg); } }
 
   .mascot-sheet .mood-pill {
-    position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 4;
+    position: absolute; top: 56px; left: 50%; transform: translateX(-50%); z-index: 4;
     padding: 4px 14px; border-radius: 999px; white-space: nowrap;
     background: linear-gradient(#3fae6a, #26784a); color: #f4fbf5;
     font-size: 13px; font-weight: 800; letter-spacing: 1.6px;
@@ -1768,7 +1810,7 @@
   .mascot-sheet .mood-pill.warn { background: linear-gradient(#ffb03a, #e07f1f); color: #fff8ec; box-shadow: 0 3px 0 #9c5a10, 0 7px 14px rgba(60,55,40,.35); }
   .mascot-sheet .mood-pill.bad { background: linear-gradient(#ff7a5c, #d63a2f); color: #fff1ee; box-shadow: 0 3px 0 #8c241b, 0 7px 14px rgba(60,55,40,.35); }
   .mascot-sheet .mood-pill.sleep { background: linear-gradient(#5b6ee0, #3a449e); color: #eef0ff; box-shadow: 0 3px 0 #252c66, 0 7px 14px rgba(60,55,40,.35); }
-  .mascot-sheet { padding-top: 52px; padding-bottom: 20px; }
+  /* (o respiro do aparelho já vem do padding da .mascot-sheet) */
   .mascot-sheet .hearts { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
   .mascot-sheet .hearts span {
     position: absolute; bottom: 34%; font-size: 24px; line-height: 1; opacity: 0;
@@ -1790,7 +1832,16 @@
   .mascot-sheet .zzz i:nth-child(3) { font-size: 38px; margin-left: 36px; animation-delay: 1s; }
   @keyframes zzz-rise { 0%, 100% { transform: translateY(4px); opacity: .45; } 50% { transform: translateY(-7px); opacity: 1; } }
   .mascot-sheet.sleeping .mascot-photo { filter: drop-shadow(0 12px 16px rgba(40,45,90,.3)) saturate(.92); }
-  .mascot-sheet.sleeping { background: linear-gradient(165deg, #dfe2f2 0%, #c9cde4 55%, #aab0cf 100%); }
+  .mascot-sheet.sleeping {
+    background:
+      radial-gradient(120% 55% at 50% -8%, rgba(255,255,255,.8), rgba(255,255,255,0) 55%),
+      radial-gradient(90% 42% at 50% 108%, rgba(58,68,158,.28), rgba(58,68,158,0) 60%),
+      linear-gradient(165deg, #e3e6f4 0%, #c9cde4 55%, #a3aad0 100%);
+  }
+  .mascot-sheet.sleeping .tama-led {
+    background: radial-gradient(circle at 35% 30%, #dbe2ff, #5b6ee0 70%);
+    box-shadow: 0 0 8px rgba(91,110,224,.9), inset 0 -1px 2px rgba(0,0,0,.3);
+  }
   .mascot-photo-btn.bounce .mascot-photo { animation: sora-bounce .6s ease; }
   @keyframes sora-bounce {
     0%, 100% { transform: translateY(0) scale(1); }
@@ -1836,10 +1887,17 @@
   .tstat-pet.low .ts-bar i { animation: stat-pulse 1s ease-in-out infinite alternate; }
   @keyframes stat-pulse { from { filter: brightness(.85); } to { filter: brightness(1.3); } }
 
+  @media (max-width: 340px) {
+    .mascot-sheet { padding: 62px 20px 34px; margin-left: 0; margin-right: 0; }
+    .tama-led { right: 13%; }
+  }
+
   /* ações de cuidado */
-  .care-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 11px; }
+  .care-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; padding: 0 4px; }
   .care-btn {
-    border: none; border-radius: 14px; min-height: 76px; min-width: 0; padding: 9px 3px 8px;
+    border: 2.5px solid rgba(51,48,42,.55); border-radius: 999px 999px 24px 24px;
+    min-height: 82px; min-width: 0; padding: 10px 3px 9px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.45), inset 0 -6px 10px rgba(0,0,0,.16);
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
     color: #f4f2ea; font-size: 13px; font-weight: 800; letter-spacing: .3px; line-height: 1.1;
   }
@@ -2841,6 +2899,1111 @@
   }
   /* palco mais limpo: so pontos, combo e multiplicador */
   #bestVal, #accVal { display: none; }
+
+  /* ============================================================
+     CANTINHO DO SORA: página inteira no tema tamagotchi
+     (fundo verde pixelado da referência + plástico bege do jogo)
+     ============================================================ */
+  #mascotPageScreen {
+    background-color: #2e7d46;
+    background-image:
+      radial-gradient(circle at 88% 6%, rgba(255,255,255,.20) 0 26px, rgba(255,255,255,0) 27px),
+      radial-gradient(circle at 6% 22%, rgba(255,255,255,.14) 0 18px, rgba(255,255,255,0) 19px),
+      radial-gradient(circle at 94% 58%, rgba(255,255,255,.12) 0 22px, rgba(255,255,255,0) 23px),
+      radial-gradient(circle at 4% 82%, rgba(255,255,255,.14) 0 16px, rgba(255,255,255,0) 17px),
+      repeating-conic-gradient(rgba(255,255,255,.055) 0% 25%, rgba(0,0,0,.055) 0% 50%),
+      linear-gradient(155deg, #b7e39a 0%, #5fae5e 42%, #2e7d46 78%, #1e5c33 100%);
+    background-size: auto, auto, auto, auto, 34px 34px, 100% 100%;
+    box-shadow: inset 0 0 0 1px rgba(20,60,35,.5), inset 0 2px 0 rgba(255,255,255,.35);
+  }
+  #mascotPageScreen .player-page-head h2 {
+    color: #fffdf0; letter-spacing: 7px;
+    text-shadow: 0 3px 0 rgba(20,70,38,.85), 0 6px 14px rgba(20,70,38,.45);
+  }
+  #mascotPageScreen .player-back-btn {
+    background: linear-gradient(#2c4a34, #16281c); color: #eaffea;
+    border: 2px solid rgba(255,255,255,.35);
+    box-shadow: 0 4px 0 #0c1a10, 0 8px 16px rgba(10,40,20,.45), inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  #mascotPageScreen .player-page-sub {
+    color: #f2ffe4; font-weight: 700;
+    text-shadow: 0 2px 6px rgba(20,70,38,.65);
+  }
+  #mascotPageScreen .tama-level,
+  #mascotPageScreen .tama-xp,
+  #mascotPageScreen .tama-coins {
+    border: 3px solid #20301f; border-radius: 18px;
+    background:
+      repeating-linear-gradient(0deg, rgba(90,110,60,.07) 0 2px, rgba(90,110,60,0) 2px 5px),
+      linear-gradient(#f2f6d8, #dde7b6);
+    color: #2c3a22;
+    box-shadow: inset 0 3px 9px rgba(80,90,50,.35), 0 4px 0 rgba(20,50,28,.75), 0 10px 20px rgba(10,40,20,.35);
+  }
+  #mascotPageScreen .tama-level .tl-lbl,
+  #mascotPageScreen .tama-coins .tc-lbl { color: #5c6e42; }
+  #mascotPageScreen .tama-level .tl-val { color: #2c3a22; }
+  #mascotPageScreen .tama-coins .tc-val { color: #2c3a22; }
+  #mascotPageScreen .tama-xp .xp-top { color: #5c6e42; }
+  #mascotPageScreen .tama-xp .xp-top b { color: #2c3a22; }
+  #mascotPageScreen .xp-bar {
+    height: 13px; border-radius: 4px; background: rgba(60,80,40,.22);
+    box-shadow: inset 0 2px 4px rgba(40,60,25,.45);
+  }
+  #mascotPageScreen .xp-bar i {
+    border-radius: 3px;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 3px, rgba(255,255,255,0) 3px 9px),
+      linear-gradient(90deg, #57b84e, #2e8a3e);
+  }
+  #mascotPageScreen .tstat-pet {
+    border: 3px solid #20301f; border-radius: 18px;
+    background:
+      repeating-linear-gradient(0deg, rgba(90,110,60,.07) 0 2px, rgba(90,110,60,0) 2px 5px),
+      linear-gradient(#f2f6d8, #dde7b6);
+    box-shadow: inset 0 3px 9px rgba(80,90,50,.32), 0 4px 0 rgba(20,50,28,.7), 0 10px 18px rgba(10,40,20,.32);
+  }
+  #mascotPageScreen .tstat-pet .ts-name,
+  #mascotPageScreen .tstat-pet .ts-val { color: #2c3a22; }
+  #mascotPageScreen .tstat-pet .ts-bar {
+    height: 14px; border-radius: 4px; background: rgba(60,80,40,.20);
+    box-shadow: inset 0 2px 4px rgba(40,60,25,.45);
+  }
+  #mascotPageScreen .tstat-pet .ts-bar i { border-radius: 3px; }
+  #mascotPageScreen .tstat-pet[data-stat="food"] .ts-bar i { background: repeating-linear-gradient(90deg, rgba(255,255,255,.38) 0 3px, rgba(255,255,255,0) 3px 9px), linear-gradient(90deg, #ff8a5c, #e8542f); }
+  #mascotPageScreen .tstat-pet[data-stat="happy"] .ts-bar i { background: repeating-linear-gradient(90deg, rgba(255,255,255,.38) 0 3px, rgba(255,255,255,0) 3px 9px), linear-gradient(90deg, #ff7aa8, #d63a6e); }
+  #mascotPageScreen .tstat-pet[data-stat="energy"] .ts-bar i { background: repeating-linear-gradient(90deg, rgba(255,255,255,.38) 0 3px, rgba(255,255,255,0) 3px 9px), linear-gradient(90deg, #ffc94d, #e09a1f); }
+  #mascotPageScreen .tstat-pet[data-stat="clean"] .ts-bar i { background: repeating-linear-gradient(90deg, rgba(255,255,255,.38) 0 3px, rgba(255,255,255,0) 3px 9px), linear-gradient(90deg, #5bb8d5, #2e7da4); }
+  #mascotPageScreen .tstat-pet.low { outline-color: rgba(214,58,47,.9); }
+  #mascotPageScreen .care-grid {
+    margin-top: 16px; padding: 14px 12px 16px;
+    border-radius: 30px; border: 3px solid rgba(20,50,28,.65);
+    background: linear-gradient(165deg, #f7f1e2, #e6d9ba);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.8), inset 0 -10px 20px rgba(120,100,60,.22), 0 10px 22px rgba(10,40,20,.4);
+  }
+  #mascotPageScreen .care-btn { font-size: 11.5px; letter-spacing: 0; }
+  #mascotPageScreen .care-btn small { font-size: 10.5px; }
+  #mascotPageScreen .mini-msg { color: #f0eee6; }
+  #mascotPageScreen .mini-msg .mm-big { color: #fffdf0; text-shadow: 0 3px 0 rgba(20,70,38,.8); }
+  #mascotPageScreen .food-btn {
+    border: 3px solid #20301f; border-radius: 18px;
+    background: linear-gradient(#f2f6d8, #dde7b6);
+    box-shadow: inset 0 3px 9px rgba(80,90,50,.3), 0 4px 0 rgba(20,50,28,.7);
+  }
+  #mascotPageScreen .food-btn .f-name { color: #2c3a22; }
+  #mascotPageScreen .food-btn .f-desc { color: #5c6e42; }
+  #mascotPageScreen .menu-label { color: #fffdf0; text-shadow: 0 2px 6px rgba(20,70,38,.7); }
+  #mascotPageScreen .menu-label .diff-hint { color: #dff5c8; }
+  #mascotPageScreen .mini-card {
+    border: 3px solid #20301f; border-radius: 20px 20px 14px 14px;
+    background: linear-gradient(170deg, #33513a, #1c2f22);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.25), 0 5px 0 #101d14, 0 12px 20px rgba(10,40,20,.45);
+  }
+  #mascotPageScreen .mini-card .mc-name { color: #fffdf0; }
+  #mascotPageScreen .mini-card .mc-desc { color: rgba(234,255,222,.78); }
+  #mascotPageScreen .mini-card.sel {
+    border-color: #ffb03a;
+    box-shadow: 0 0 0 3px rgba(255,176,58,.45), 0 5px 0 #101d14, 0 12px 22px rgba(10,40,20,.5);
+  }
+  #mascotPageScreen .mini-arena {
+    border: 4px solid #16281c; border-radius: 30px;
+    background: linear-gradient(165deg, #f7f1e2, #e2d4b2);
+    color: #2c3a22;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.85), inset 0 -12px 24px rgba(120,100,60,.22), 0 12px 26px rgba(10,40,20,.45);
+  }
+  #mascotPageScreen .mini-hud .mh-title { color: #2c3a22; }
+  #mascotPageScreen .mini-hud .mh-chip {
+    background: #20301f; color: #eaffea;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 3px 0 rgba(20,50,28,.7);
+  }
+  #mascotPageScreen .mini-stage {
+    border: 4px solid #20301f; border-radius: 22px;
+    background:
+      repeating-linear-gradient(0deg, rgba(180,255,190,.06) 0 2px, rgba(180,255,190,0) 2px 5px),
+      radial-gradient(circle, rgba(220,255,220,.10) 2px, transparent 3px),
+      radial-gradient(120% 95% at 50% 0%, #33513a 0%, #1e3325 58%, #12211a 100%);
+    background-size: auto, 20px 20px, 100% 100%;
+    box-shadow: inset 0 4px 14px rgba(0,0,0,.55);
+  }
+  #mascotPageScreen .mini-foot button {
+    background: linear-gradient(#2c4a34, #16281c); color: #eaffea;
+    border: 2px solid rgba(51,48,42,.5); border-radius: 999px;
+    box-shadow: 0 4px 0 #0c1a10, inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  #mascotPageScreen .big-btn {
+    border: 3px solid rgba(20,50,28,.8); border-radius: 999px;
+    box-shadow: 0 5px 0 #14301c, 0 12px 22px rgba(10,40,20,.45), inset 0 2px 0 rgba(255,255,255,.35);
+  }
+  #mascotPageScreen .big-btn.green {
+    background: linear-gradient(#57b84e, #2e8a3e);
+    box-shadow: 0 5px 0 #1c5a2a, 0 12px 22px rgba(10,40,20,.45), inset 0 2px 0 rgba(255,255,255,.4);
+  }
+
+  /* ============================================================
+     CANTINHO DO SORA v2: aparelho amarelo com quartinho pixel
+     (referência do Lucas: carcaça amarela, rosa, quarto na tela)
+     ============================================================ */
+  #mascotPageScreen {
+    background-color: #fdf3d8;
+    background-image:
+      radial-gradient(circle at 90% 5%, rgba(255,150,180,.28) 0 24px, rgba(255,150,180,0) 25px),
+      radial-gradient(circle at 5% 30%, rgba(255,190,120,.30) 0 18px, rgba(255,190,120,0) 19px),
+      radial-gradient(circle at 95% 72%, rgba(170,160,255,.24) 0 22px, rgba(170,160,255,0) 23px),
+      repeating-conic-gradient(rgba(232,140,160,.10) 0% 25%, rgba(255,255,255,.10) 0% 50%),
+      linear-gradient(160deg, #fff8e2 0%, #ffeec4 48%, #ffd9e2 100%);
+    background-size: auto, auto, auto, 34px 34px, 100% 100%;
+    box-shadow: inset 0 0 0 1px rgba(160,110,60,.35), inset 0 2px 0 rgba(255,255,255,.7);
+  }
+  #mascotPageScreen .player-page-head h2 {
+    color: #e86a8a; text-shadow: 0 3px 0 #fff3f6, 0 6px 14px rgba(200,90,120,.35);
+  }
+  #mascotPageScreen .player-back-btn {
+    background: linear-gradient(#ff9db8, #e86a8a); color: #fff8fa;
+    border: 2.5px solid #7a2f47;
+    box-shadow: 0 4px 0 #7a2f47, 0 8px 16px rgba(160,70,100,.35), inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  #mascotPageScreen .player-page-sub { color: #8a5a3a; text-shadow: 0 1px 0 rgba(255,255,255,.8); }
+  #mascotPageScreen .tama-level,
+  #mascotPageScreen .tama-xp,
+  #mascotPageScreen .tama-coins,
+  #mascotPageScreen .tstat-pet,
+  #mascotPageScreen .food-btn {
+    border: 3px solid #4a3428; border-radius: 16px;
+    background: linear-gradient(#fffdf2, #ffefc9);
+    color: #4a3428;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.85), 0 4px 0 rgba(122,84,50,.75), 0 10px 18px rgba(160,110,60,.28);
+  }
+  #mascotPageScreen .tama-level .tl-lbl,
+  #mascotPageScreen .tama-coins .tc-lbl,
+  #mascotPageScreen .tama-xp .xp-top { color: #a06a4a; }
+  #mascotPageScreen .tama-level .tl-val,
+  #mascotPageScreen .tama-coins .tc-val,
+  #mascotPageScreen .tama-xp .xp-top b,
+  #mascotPageScreen .tstat-pet .ts-name,
+  #mascotPageScreen .tstat-pet .ts-val,
+  #mascotPageScreen .food-btn .f-name { color: #4a3428; }
+  #mascotPageScreen .food-btn .f-desc { color: #a06a4a; }
+  #mascotPageScreen .xp-bar,
+  #mascotPageScreen .tstat-pet .ts-bar { background: rgba(150,100,60,.22); box-shadow: inset 0 2px 4px rgba(120,80,40,.4); }
+  #mascotPageScreen .xp-bar i {
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.4) 0 3px, rgba(255,255,255,0) 3px 9px),
+      linear-gradient(90deg, #ff9db8, #e86a8a);
+  }
+  /* aparelho amarelo da referência */
+  #mascotPageScreen .mascot-sheet {
+    border: 4px solid #33302a;
+    border-radius: 50% 50% 48% 48% / 34% 34% 40% 40%;
+    background:
+      radial-gradient(120% 55% at 50% -8%, rgba(255,255,255,.9), rgba(255,255,255,0) 55%),
+      radial-gradient(90% 42% at 50% 110%, rgba(232,106,138,.30), rgba(232,106,138,0) 62%),
+      linear-gradient(165deg, #fff6bd 0%, #f9e79b 52%, #f0d678 100%);
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.9),
+      inset 0 -14px 26px rgba(180,140,50,.28),
+      inset 12px 0 24px rgba(255,255,255,.45),
+      inset -12px 0 24px rgba(180,140,50,.18),
+      0 14px 30px rgba(160,110,60,.38);
+  }
+  #mascotPageScreen .mascot-sheet::before {
+    background: linear-gradient(90deg, #ff9db8, #ffb03a 55%, #ff9db8);
+  }
+  #mascotPageScreen .tama-brand { color: #e86a8a; text-shadow: 0 2px 0 #fff8fa; font-size: 22px; }
+  #mascotPageScreen .tama-led {
+    background: radial-gradient(circle at 35% 30%, #ffd9e4, #e86a8a 72%);
+    box-shadow: 0 0 9px rgba(232,106,138,.9), inset 0 -1px 2px rgba(0,0,0,.3);
+  }
+  #mascotPageScreen .mascot-sheet.sleeping {
+    background:
+      radial-gradient(120% 55% at 50% -8%, rgba(255,255,255,.85), rgba(255,255,255,0) 55%),
+      radial-gradient(90% 42% at 50% 110%, rgba(90,100,200,.35), rgba(90,100,200,0) 62%),
+      linear-gradient(165deg, #e8e4ff 0%, #c9c2f2 55%, #a89ede 100%);
+  }
+  /* a tela vira o quartinho do Sora */
+  #mascotPageScreen .mascot-photo-btn {
+    width: min(96%, 318px); padding: 34px 10px 6px;
+    border: 4px solid #33302a; border-radius: 14px;
+    background:
+      repeating-linear-gradient(0deg, rgba(70,50,90,.06) 0 2px, rgba(70,50,90,0) 2px 5px),
+      radial-gradient(ellipse 34px 10px at 50% 88%, rgba(255,240,200,.55) 60%, rgba(255,240,200,0) 61%),
+      radial-gradient(circle at 18px 14px, rgba(255,225,180,.8) 0 5px, rgba(255,225,180,0) 6px),
+      linear-gradient(#a49ae0 0 54%, #8f86d4 54% 55.5%, #ef9aa8 55.5% 100%);
+    box-shadow: inset 0 4px 14px rgba(60,40,90,.4), 0 3px 0 rgba(51,48,42,.55);
+    overflow: hidden;
+  }
+  #mascotPageScreen .mascot-photo-btn::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 55.5%; bottom: 0;
+    background:
+      radial-gradient(ellipse 22px 7px at 25% 30%, rgba(255,240,210,.5) 60%, rgba(255,240,210,0) 61%),
+      radial-gradient(ellipse 22px 7px at 75% 30%, rgba(255,240,210,.5) 60%, rgba(255,240,210,0) 61%),
+      radial-gradient(ellipse 26px 8px at 50% 62%, rgba(255,240,210,.45) 60%, rgba(255,240,210,0) 61%),
+      radial-gradient(ellipse 22px 7px at 18% 88%, rgba(255,240,210,.4) 60%, rgba(255,240,210,0) 61%),
+      radial-gradient(ellipse 22px 7px at 84% 88%, rgba(255,240,210,.4) 60%, rgba(255,240,210,0) 61%);
+    pointer-events: none;
+  }
+  #mascotPageScreen .room-window {
+    position: absolute; top: 12px; right: 14px; width: 74px; height: 62px; z-index: 0;
+    border: 4px solid #4a3428; border-radius: 4px; pointer-events: none;
+    background:
+      radial-gradient(circle at 68% 30%, #ffb03a 0 9px, rgba(255,176,58,0) 10px),
+      linear-gradient(#ffe9a8 0 58%, #ef9aa8 58% 100%);
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.5), 0 3px 6px rgba(60,40,90,.35);
+  }
+  #mascotPageScreen .room-poster {
+    position: absolute; top: 14px; left: 14px; z-index: 0; pointer-events: none;
+    padding: 5px 8px 4px; transform: rotate(-6deg);
+    background: #ff9db8; color: #fff8fa; border: 3px solid #7a2f47; border-radius: 4px;
+    font-family: Anton, sans-serif; font-size: 15px; letter-spacing: 1px; line-height: 1;
+    box-shadow: 0 3px 6px rgba(60,40,90,.35);
+  }
+  #mascotPageScreen .room-desk {
+    position: absolute; left: 10px; bottom: 38%; z-index: 0; pointer-events: none;
+    width: 64px; height: 34px; border-radius: 4px;
+    background:
+      radial-gradient(circle at 18px 13px, #33302a 0 6px, rgba(51,48,42,0) 7px),
+      radial-gradient(circle at 46px 13px, #33302a 0 6px, rgba(51,48,42,0) 7px),
+      linear-gradient(#fff3d6, #f0d9a8);
+    border: 3px solid #4a3428;
+    box-shadow: 0 14px 0 -6px #8a5a3a, 0 4px 7px rgba(60,40,90,.35);
+  }
+  #mascotPageScreen .room-plant {
+    position: absolute; right: 16px; bottom: 40%; z-index: 0; pointer-events: none;
+    width: 26px; height: 26px; border-radius: 50% 50% 46% 46%;
+    background: radial-gradient(circle at 35% 30%, #8fe08a, #3f9e4d 75%);
+    box-shadow: 0 16px 0 -5px #c96a4a, 0 4px 7px rgba(60,40,90,.35);
+  }
+  #mascotPageScreen .mascot-photo { width: 72%; margin: 0 auto; }
+  #mascotPageScreen .mascot-sheet.sleeping .mascot-photo-btn {
+    background:
+      repeating-linear-gradient(0deg, rgba(40,40,90,.10) 0 2px, rgba(40,40,90,0) 2px 5px),
+      radial-gradient(ellipse 34px 10px at 50% 88%, rgba(220,225,255,.4) 60%, rgba(220,225,255,0) 61%),
+      linear-gradient(#5a5aa8 0 54%, #4a4a96 54% 55.5%, #a86a8a 55.5% 100%);
+  }
+  /* fala vira a barrinha preta de baixo do aparelho */
+  #mascotPageScreen .mascot-bubble {
+    background: #241f1c; color: #ffeec9; border: 3px solid #33302a; border-radius: 10px;
+    font-family: "Courier New", monospace; font-size: 16.5px; font-weight: 700; letter-spacing: .3px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.18), 0 4px 0 rgba(51,48,42,.7);
+    padding: 10px 14px 9px;
+  }
+  #mascotPageScreen .mascot-bubble::before { display: none; }
+  /* bandeja e cartuchos na paleta da referência */
+  #mascotPageScreen .care-grid {
+    border: 3px solid #7a2f47; border-radius: 30px;
+    background: linear-gradient(165deg, #ffd9e4, #ffb8cc);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.8), inset 0 -10px 20px rgba(200,90,120,.25), 0 10px 22px rgba(160,70,100,.32);
+  }
+  #mascotPageScreen .menu-label { color: #a04a68; text-shadow: 0 1px 0 rgba(255,255,255,.85); }
+  #mascotPageScreen .menu-label .diff-hint { color: #b87a5a; }
+  #mascotPageScreen .mini-card {
+    border: 3px solid #4a3428; border-radius: 20px 20px 14px 14px;
+    background: linear-gradient(170deg, #fff6bd, #f9e79b);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.9), 0 5px 0 #a87f3a, 0 12px 20px rgba(160,110,60,.32);
+  }
+  #mascotPageScreen .mini-card .mc-name { color: #4a3428; }
+  #mascotPageScreen .mini-card .mc-desc { color: #8a5a3a; }
+  #mascotPageScreen .mini-card.sel {
+    border-color: #e86a8a;
+    box-shadow: 0 0 0 3px rgba(232,106,138,.45), 0 5px 0 #a87f3a, 0 12px 22px rgba(160,110,60,.38);
+  }
+  #mascotPageScreen .mini-arena {
+    border: 4px solid #33302a; border-radius: 30px;
+    background: linear-gradient(165deg, #fff6bd, #f0d678);
+    color: #4a3428;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.9), inset 0 -12px 24px rgba(180,140,50,.28), 0 12px 26px rgba(160,110,60,.38);
+  }
+  #mascotPageScreen .mini-hud .mh-title { color: #4a3428; }
+  #mascotPageScreen .mini-hud .mh-chip { background: #241f1c; color: #ffeec9; box-shadow: 0 3px 0 rgba(51,48,42,.7); }
+  #mascotPageScreen .mini-stage {
+    border: 4px solid #33302a; border-radius: 14px;
+    background:
+      repeating-linear-gradient(0deg, rgba(70,50,90,.07) 0 2px, rgba(70,50,90,0) 2px 5px),
+      radial-gradient(circle, rgba(255,255,255,.16) 2px, transparent 3px),
+      linear-gradient(#a49ae0 0 54%, #8f86d4 54% 55.5%, #ef9aa8 55.5% 100%);
+    background-size: auto, 20px 20px, 100% 100%;
+    box-shadow: inset 0 4px 14px rgba(60,40,90,.45);
+  }
+  #mascotPageScreen .mini-msg { background: rgba(50,35,70,.42); }
+  #mascotPageScreen .mini-foot button {
+    background: linear-gradient(#ff9db8, #e86a8a); color: #fff8fa;
+    border: 2.5px solid #7a2f47;
+    box-shadow: 0 4px 0 #7a2f47, inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  #mascotPageScreen .big-btn {
+    border: 3px solid #4a3428;
+    box-shadow: 0 5px 0 #7a5432, 0 12px 22px rgba(160,110,60,.35), inset 0 2px 0 rgba(255,255,255,.4);
+  }
+  #mascotPageScreen .big-btn.green {
+    background: linear-gradient(#ff9db8, #e86a8a);
+    box-shadow: 0 5px 0 #7a2f47, 0 12px 22px rgba(160,70,100,.38), inset 0 2px 0 rgba(255,255,255,.5);
+  }
+
+  /* ============================================================
+     CANTINHO DO SORA v3: cara de tamagotchi REAL
+     (plástico brilhante, corrente, LCD pixelado, 3 botões físicos)
+     ============================================================ */
+  #mascotPageScreen .mascot-sheet {
+    margin-top: 30px; padding: 58px 26px 30px; overflow: visible;
+    border: 5px solid #2b2620;
+    border-radius: 50% 50% 49% 49% / 36% 36% 42% 42%;
+    background:
+      radial-gradient(46% 22% at 28% 7%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%),
+      radial-gradient(120% 55% at 50% -8%, rgba(255,255,255,.75), rgba(255,255,255,0) 55%),
+      radial-gradient(90% 42% at 50% 112%, rgba(232,106,138,.34), rgba(232,106,138,0) 62%),
+      linear-gradient(160deg, #fff8c9 0%, #f9e79b 45%, #eed06e 78%, #e2c158 100%);
+    box-shadow:
+      inset 0 3px 0 rgba(255,255,255,.95),
+      inset 0 -18px 30px rgba(170,130,40,.38),
+      inset 16px 0 30px rgba(255,255,255,.5),
+      inset -16px 0 30px rgba(170,130,40,.26),
+      0 18px 36px rgba(140,95,45,.45);
+  }
+  #mascotPageScreen .mascot-sheet::before {
+    left: 22%; right: 22%; top: 8px; height: 10px;
+    background: linear-gradient(90deg, #ff9db8, #ffb03a 55%, #ff9db8);
+    box-shadow: inset 0 2px 3px rgba(255,255,255,.7), 0 2px 5px rgba(120,80,30,.35);
+  }
+  #mascotPageScreen .mascot-sheet::after {
+    content: ""; left: 12%; right: auto; top: 6%; bottom: auto;
+    width: 34%; height: 20%; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,.55), rgba(255,255,255,0) 70%);
+    transform: rotate(-24deg); letter-spacing: 0; text-indent: 0;
+  }
+  #mascotPageScreen .tama-chain {
+    position: absolute; top: -24px; left: 50%; z-index: 6;
+    width: 44px; height: 44px; margin-left: -22px; border-radius: 50%;
+    border: 7px solid #c9c9c9; pointer-events: none;
+    box-shadow: inset 0 2px 4px rgba(255,255,255,.9), inset 0 -3px 5px rgba(0,0,0,.35), 0 4px 8px rgba(120,80,30,.4);
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.65), rgba(255,255,255,0) 55%);
+  }
+  #mascotPageScreen .tama-chain::after {
+    content: ""; position: absolute; left: 50%; top: 34px; width: 20px; height: 16px;
+    margin-left: -10px; border-radius: 6px 6px 3px 3px;
+    background: linear-gradient(#f9e79b, #e2c158); border: 3px solid #2b2620;
+  }
+  #mascotPageScreen .tama-brand { top: 24px; font-size: 21px; }
+  #mascotPageScreen .tama-led { top: 29px; }
+  #mascotPageScreen .mascot-sheet .mood-pill { top: 50px; }
+  /* tela LCD funda, com grade de pixels */
+  #mascotPageScreen .mascot-photo-btn {
+    width: min(94%, 310px); padding: 40px 8px 30px;
+    border: 6px solid #2b2620; border-radius: 18px;
+    background:
+      repeating-linear-gradient(0deg, rgba(50,60,40,.14) 0 1px, rgba(50,60,40,0) 1px 4px),
+      repeating-linear-gradient(90deg, rgba(50,60,40,.10) 0 1px, rgba(50,60,40,0) 1px 4px),
+      radial-gradient(ellipse 90px 16px at 50% 90%, rgba(255,240,200,.5) 60%, rgba(255,240,200,0) 61%),
+      repeating-conic-gradient(rgba(255,255,255,.07) 0% 25%, rgba(0,0,0,.05) 0% 50%) 0 0 / 16px 16px,
+      linear-gradient(#9d94dc 0 53%, #857cc9 53% 55%, #ef9aa8 55% 100%);
+    box-shadow:
+      inset 0 6px 18px rgba(40,30,70,.55),
+      inset 0 -10px 18px rgba(120,60,80,.28),
+      inset 4px 0 10px rgba(40,30,70,.3),
+      inset -4px 0 10px rgba(40,30,70,.3),
+      0 3px 0 rgba(51,48,42,.6);
+  }
+  #mascotPageScreen .lcd-icons {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 3; pointer-events: none;
+    display: flex; justify-content: space-between; padding: 6px 12px 5px;
+    background: linear-gradient(rgba(40,35,70,.28), rgba(40,35,70,0));
+    color: rgba(255,248,230,.92); font-size: 15px; line-height: 1;
+    text-shadow: 1px 1px 0 rgba(40,35,70,.8);
+  }
+  #mascotPageScreen .mascot-photo {
+    width: 60%;
+    filter: saturate(.88) contrast(1.07) drop-shadow(0 8px 8px rgba(60,40,80,.35));
+    image-rendering: pixelated;
+  }
+  #mascotPageScreen .room-window { top: 30px; width: 66px; height: 54px; border-width: 5px; }
+  #mascotPageScreen .room-poster { top: 34px; }
+  #mascotPageScreen .room-desk { bottom: 34%; }
+  #mascotPageScreen .room-plant { bottom: 36%; }
+  /* fala dentro do LCD, como texto do aparelhinho */
+  #mascotPageScreen .mascot-bubble {
+    margin-top: -26px; max-width: 86%; position: relative; z-index: 4;
+    background: rgba(36,31,28,.88); border: 2.5px solid rgba(255,238,201,.5);
+    border-radius: 8px; font-size: 14.5px; padding: 7px 12px 6px;
+    box-shadow: 0 3px 8px rgba(60,40,20,.4);
+  }
+  /* os 3 botões físicos do tamagotchi */
+  #mascotPageScreen .tama-buttons {
+    display: flex; justify-content: center; gap: 26px; margin-top: 18px;
+  }
+  #mascotPageScreen .tama-buttons i {
+    width: 42px; height: 42px; border-radius: 50%; display: block;
+    border: 3.5px solid #7a2f47;
+    background: radial-gradient(circle at 34% 28%, #ffd9e4, #ff9db8 55%, #e86a8a 100%);
+    box-shadow: inset 0 -5px 8px rgba(150,50,80,.5), inset 0 3px 5px rgba(255,255,255,.75), 0 5px 0 #7a2f47, 0 9px 14px rgba(140,70,90,.4);
+  }
+  #mascotPageScreen .tama-buttons i:nth-child(2) { transform: translateY(7px); }
+  #mascotPageScreen .mascot-sheet.sleeping .tama-buttons i {
+    border-color: #3a3a7a;
+    background: radial-gradient(circle at 34% 28%, #dbe2ff, #9db0f0 55%, #5b6ee0 100%);
+    box-shadow: inset 0 -5px 8px rgba(50,60,150,.55), inset 0 3px 5px rgba(255,255,255,.75), 0 5px 0 #3a3a7a, 0 9px 14px rgba(60,70,160,.4);
+  }
+  @media (max-width: 340px) {
+    #mascotPageScreen .mascot-sheet { padding: 56px 18px 28px; }
+    #mascotPageScreen .tama-buttons { gap: 20px; }
+    #mascotPageScreen .tama-buttons i { width: 38px; height: 38px; }
+  }
+
+  /* ajustes finos do aparelho real */
+  #mascotPageScreen .mascot-sheet::before { left: 31%; right: 31%; }
+  #mascotPageScreen .tama-brand { top: 30px; }
+  #mascotPageScreen .mascot-sheet .mood-pill { display: none; }
+  #mascotPageScreen .mascot-sheet { padding-top: 62px; }
+
+  #mascotPageScreen .tama-chain::after { display: none; }
+
+  /* ============================================================
+     CANTINHO DO SORA v4: aparelho da imagem do Lucas,
+     com o Sora vivo dentro da telinha LCD
+     ============================================================ */
+  #mascotPageScreen .mascot-sheet {
+    margin: 8px 0 0; padding: 0; border: none; border-radius: 0;
+    background: none; box-shadow: none; overflow: visible;
+    aspect-ratio: 760 / 904;
+  }
+  #mascotPageScreen .mascot-sheet::before,
+  #mascotPageScreen .mascot-sheet::after,
+  #mascotPageScreen .tama-chain,
+  #mascotPageScreen .tama-brand,
+  #mascotPageScreen .tama-led,
+  #mascotPageScreen .tama-buttons,
+  #mascotPageScreen .lcd-icons,
+  #mascotPageScreen .room-window,
+  #mascotPageScreen .room-poster,
+  #mascotPageScreen .room-desk,
+  #mascotPageScreen .room-plant { display: none; }
+  #mascotPageScreen .tama-device {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none;
+    filter: drop-shadow(0 16px 24px rgba(160,110,60,.38));
+    transition: filter .5s ease;
+  }
+  #mascotPageScreen .mascot-sheet.sleeping { background: none; }
+  #mascotPageScreen .mascot-sheet.sleeping .tama-device {
+    filter: drop-shadow(0 16px 24px rgba(70,70,140,.42)) brightness(.82) saturate(.8) hue-rotate(18deg);
+  }
+  /* Sora vivo sobre o LCD da imagem */
+  #mascotPageScreen .mascot-photo-btn {
+    position: absolute; z-index: 3;
+    left: 28.5%; top: 33.5%; width: 43%; height: 35%;
+    padding: 0; border: none; border-radius: 10px; background: none; box-shadow: none;
+    overflow: visible; display: grid; place-items: end center;
+  }
+  #mascotPageScreen .mascot-photo-btn::before { display: none; }
+  #mascotPageScreen .mascot-photo-btn::after { bottom: 4%; }
+  #mascotPageScreen .mascot-photo {
+    width: 86%; margin: 0;
+    filter: saturate(.92) contrast(1.05) drop-shadow(0 7px 7px rgba(70,80,50,.35));
+  }
+  #mascotPageScreen .mascot-sheet.sleeping .mascot-photo { filter: saturate(.8) brightness(.92) drop-shadow(0 7px 7px rgba(50,50,90,.4)); }
+  /* fala como textinho no pé do LCD */
+  #mascotPageScreen .mascot-bubble {
+    position: absolute; z-index: 4; margin: 0;
+    left: 29.5%; right: 29.5%; top: 63.5%; max-width: none;
+    background: rgba(36,31,28,.86); border: 2px solid rgba(255,238,201,.55);
+    border-radius: 8px; font-size: 12.5px; line-height: 1.25; padding: 6px 8px 5px;
+    box-shadow: 0 3px 8px rgba(60,40,20,.35);
+  }
+  #mascotPageScreen .zzz { top: 36%; right: 30%; z-index: 5; }
+  @media (max-width: 340px) {
+    #mascotPageScreen .mascot-bubble { font-size: 11.5px; left: 28.5%; right: 28.5%; }
+  }
+
+  /* ============================================================
+     CANTINHO DO SORA v5: tamagotchi imersivo
+     (quartinho dentro do LCD, vidro, botões do aparelho vivos)
+     ============================================================ */
+  #mascotPageScreen .mascot-sheet {
+    transform-style: preserve-3d; will-change: transform;
+    transition: transform .35s ease;
+  }
+  #mascotPageScreen .lcd-scene {
+    position: absolute; inset: 1.5% 2%; z-index: 0; pointer-events: none;
+    border-radius: 8px; overflow: hidden;
+    background:
+      repeating-linear-gradient(0deg, rgba(50,70,45,.16) 0 1px, rgba(50,70,45,0) 1px 4px),
+      repeating-linear-gradient(90deg, rgba(50,70,45,.12) 0 1px, rgba(50,70,45,0) 1px 4px),
+      radial-gradient(circle at 82% 22%, rgba(255,214,120,.95) 0 9%, rgba(255,214,120,0) 10%),
+      linear-gradient(rgba(164,154,224,.62) 0 54%, rgba(133,124,201,.62) 54% 56%, rgba(239,154,168,.66) 56% 100%);
+    box-shadow: inset 0 5px 14px rgba(50,60,40,.4), inset 0 -8px 14px rgba(120,70,80,.3);
+  }
+  #mascotPageScreen .lcd-scene::before {
+    content: ""; position: absolute; right: 7%; top: 9%; width: 27%; height: 30%;
+    border: 3px solid rgba(74,52,40,.85); border-radius: 3px;
+    background: linear-gradient(rgba(255,233,168,.95) 0 58%, rgba(239,154,168,.95) 58% 100%);
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.55);
+  }
+  #mascotPageScreen .lcd-scene::after {
+    content: "♪"; position: absolute; left: 7%; top: 8%;
+    padding: 2px 7px; transform: rotate(-6deg);
+    background: rgba(255,157,184,.95); color: #fff8fa;
+    border: 2.5px solid rgba(122,47,71,.9); border-radius: 3px;
+    font-family: Anton, sans-serif; font-size: 14px; line-height: 1.15;
+  }
+  #mascotPageScreen .mascot-sheet.sleeping .lcd-scene {
+    background:
+      repeating-linear-gradient(0deg, rgba(30,35,70,.22) 0 1px, rgba(30,35,70,0) 1px 4px),
+      repeating-linear-gradient(90deg, rgba(30,35,70,.16) 0 1px, rgba(30,35,70,0) 1px 4px),
+      radial-gradient(circle at 82% 20%, rgba(240,244,255,.95) 0 7%, rgba(240,244,255,0) 8%),
+      linear-gradient(rgba(90,90,168,.72) 0 54%, rgba(74,74,150,.72) 54% 56%, rgba(168,106,138,.72) 56% 100%);
+  }
+  #mascotPageScreen .lcd-clock {
+    position: absolute; z-index: 3; top: 4%; right: 5%; pointer-events: none;
+    font-family: "Courier New", monospace; font-size: 12px; font-weight: 700;
+    color: rgba(45,65,40,.9); letter-spacing: 1px;
+    text-shadow: 1px 1px 0 rgba(255,255,255,.45);
+  }
+  #mascotPageScreen .mascot-sheet.sleeping .lcd-clock { color: rgba(230,235,255,.92); text-shadow: 1px 1px 0 rgba(30,35,80,.8); }
+  #mascotPageScreen .lcd-glass {
+    position: absolute; inset: 1.5% 2%; z-index: 3; pointer-events: none; border-radius: 8px;
+    background: linear-gradient(118deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.10) 26%, rgba(255,255,255,0) 44%);
+    mix-blend-mode: screen;
+  }
+  #mascotPageScreen .mascot-photo { position: relative; z-index: 2; }
+  #mascotPageScreen .mascot-photo-btn { transition: transform 2.1s ease-in-out; }
+  #mascotPageScreen .mascot-photo-btn.walk-left { transform: translateX(-13%); }
+  #mascotPageScreen .mascot-photo-btn.walk-right { transform: translateX(13%); }
+  /* botões físicos da imagem, clicáveis de verdade */
+  #mascotPageScreen .device-btn {
+    position: absolute; z-index: 6; top: 78.6%; width: 13%; aspect-ratio: 1;
+    border: none; border-radius: 50%; padding: 0; cursor: pointer;
+    background: radial-gradient(circle, rgba(255,255,255,0) 52%, rgba(255,157,184,.0) 72%);
+    -webkit-tap-highlight-color: transparent;
+  }
+  #mascotPageScreen .device-btn[data-device-btn="feed"] { left: 27.2%; }
+  #mascotPageScreen .device-btn[data-device-btn="pet"] { left: 43.5%; top: 79.4%; }
+  #mascotPageScreen .device-btn[data-device-btn="bath"] { left: 59.8%; }
+  #mascotPageScreen .device-btn:active {
+    background: radial-gradient(circle, rgba(255,255,255,.38) 0 42%, rgba(232,106,138,.42) 62%, rgba(232,106,138,0) 76%);
+    transform: scale(.92);
+  }
+  #mascotPageScreen .device-btn:focus-visible { outline: 3px solid #e86a8a; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    #mascotPageScreen .mascot-photo-btn { transition: none; }
+    #mascotPageScreen .mascot-sheet { transition: none; }
+  }
+
+  /* ============================================================
+     CANTINHO DO SORA v6: temas personalizáveis da página
+     ============================================================ */
+  #mascotPageScreen {
+    --st-bg1: #fff8e2; --st-bg2: #ffeec4; --st-bg3: #ffd9e2;
+    --st-accent: #e86a8a; --st-accent-soft: #ff9db8; --st-dark: #7a2f47;
+    --st-panel1: #fffdf2; --st-panel2: #ffefc9; --st-ink: #4a3428; --st-muted: #a06a4a;
+    --st-device-filter: none;
+  }
+  #mascotPageScreen[data-sora-theme="menta"] {
+    --st-bg1: #eafff2; --st-bg2: #c9f2d8; --st-bg3: #a8e6c9;
+    --st-accent: #2e9e6b; --st-accent-soft: #6fd3a3; --st-dark: #14532d;
+    --st-panel1: #f2fff6; --st-panel2: #d8f5e2; --st-ink: #1e3a2a; --st-muted: #4a7a5e;
+    --st-device-filter: hue-rotate(65deg) saturate(.92);
+  }
+  #mascotPageScreen[data-sora-theme="lilas"] {
+    --st-bg1: #f4efff; --st-bg2: #e2d9ff; --st-bg3: #ffd9f2;
+    --st-accent: #8b6fe8; --st-accent-soft: #b9a5f5; --st-dark: #463a7a;
+    --st-panel1: #fbfaff; --st-panel2: #ece5ff; --st-ink: #352a55; --st-muted: #6e5ea3;
+    --st-device-filter: hue-rotate(185deg) saturate(.95);
+  }
+  #mascotPageScreen[data-sora-theme="ceu"] {
+    --st-bg1: #e8f7ff; --st-bg2: #c9ecff; --st-bg3: #d9f2ff;
+    --st-accent: #2e8ad6; --st-accent-soft: #7ac2f0; --st-dark: #174a75;
+    --st-panel1: #f4fcff; --st-panel2: #dcf2ff; --st-ink: #1d3a52; --st-muted: #4a7396;
+    --st-device-filter: hue-rotate(125deg) saturate(.95);
+  }
+  #mascotPageScreen[data-sora-theme="noite"] {
+    --st-bg1: #262040; --st-bg2: #1c1a2e; --st-bg3: #3a2a55;
+    --st-accent: #ff5da2; --st-accent-soft: #ff8fbf; --st-dark: #0f0d1c;
+    --st-panel1: #332d4f; --st-panel2: #28223f; --st-ink: #f2ecff; --st-muted: #b9aedd;
+    --st-device-filter: hue-rotate(195deg) brightness(.92) saturate(1.12);
+  }
+  #mascotPageScreen {
+    background-image:
+      radial-gradient(circle at 90% 5%, color-mix(in srgb, var(--st-accent) 26%, transparent) 0 24px, transparent 25px),
+      radial-gradient(circle at 5% 30%, color-mix(in srgb, var(--st-accent-soft) 30%, transparent) 0 18px, transparent 19px),
+      radial-gradient(circle at 95% 72%, color-mix(in srgb, var(--st-accent) 20%, transparent) 0 22px, transparent 23px),
+      repeating-conic-gradient(color-mix(in srgb, var(--st-accent) 10%, transparent) 0% 25%, rgba(255,255,255,.10) 0% 50%),
+      linear-gradient(160deg, var(--st-bg1) 0%, var(--st-bg2) 48%, var(--st-bg3) 100%);
+    transition: background-color .4s ease;
+  }
+  #mascotPageScreen .player-page-head h2 { color: var(--st-accent); }
+  #mascotPageScreen .player-back-btn {
+    background: linear-gradient(var(--st-accent-soft), var(--st-accent));
+    border-color: var(--st-dark); box-shadow: 0 4px 0 var(--st-dark), 0 8px 16px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  #mascotPageScreen .player-page-sub { color: var(--st-muted); }
+  #mascotPageScreen .tama-level, #mascotPageScreen .tama-xp, #mascotPageScreen .tama-coins,
+  #mascotPageScreen .tstat-pet, #mascotPageScreen .food-btn {
+    background: linear-gradient(var(--st-panel1), var(--st-panel2)); color: var(--st-ink);
+  }
+  #mascotPageScreen .tama-level .tl-val, #mascotPageScreen .tama-coins .tc-val,
+  #mascotPageScreen .tama-xp .xp-top b, #mascotPageScreen .tstat-pet .ts-name,
+  #mascotPageScreen .tstat-pet .ts-val, #mascotPageScreen .food-btn .f-name { color: var(--st-ink); }
+  #mascotPageScreen .tama-level .tl-lbl, #mascotPageScreen .tama-coins .tc-lbl,
+  #mascotPageScreen .tama-xp .xp-top, #mascotPageScreen .food-btn .f-desc { color: var(--st-muted); }
+  #mascotPageScreen .tama-device { filter: drop-shadow(0 16px 24px rgba(90,60,40,.38)) var(--st-device-filter); }
+  #mascotPageScreen .mascot-sheet.sleeping .tama-device {
+    filter: drop-shadow(0 16px 24px rgba(70,70,140,.42)) brightness(.82) saturate(.8) hue-rotate(18deg) var(--st-device-filter);
+  }
+  #mascotPageScreen .care-grid {
+    border-color: var(--st-dark);
+    background: linear-gradient(165deg, color-mix(in srgb, var(--st-accent-soft) 45%, #fff), color-mix(in srgb, var(--st-accent) 45%, #fff));
+  }
+  #mascotPageScreen[data-sora-theme="noite"] .care-grid {
+    background: linear-gradient(165deg, #3a2a55, #2a2145);
+  }
+  #mascotPageScreen .menu-label { color: var(--st-accent); }
+  #mascotPageScreen .menu-label .diff-hint { color: var(--st-muted); }
+  #mascotPageScreen .mini-card {
+    background: linear-gradient(170deg, var(--st-panel1), var(--st-panel2));
+  }
+  #mascotPageScreen .mini-card .mc-name { color: var(--st-ink); }
+  #mascotPageScreen .mini-card .mc-desc { color: var(--st-muted); }
+  #mascotPageScreen .mini-card.sel { border-color: var(--st-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--st-accent) 45%, transparent), 0 5px 0 rgba(0,0,0,.35); }
+  #mascotPageScreen .mini-arena {
+    background: linear-gradient(165deg, var(--st-panel1), var(--st-panel2)); color: var(--st-ink);
+  }
+  #mascotPageScreen .mini-hud .mh-title { color: var(--st-ink); }
+  #mascotPageScreen .mini-foot button, #mascotPageScreen .big-btn.green {
+    background: linear-gradient(var(--st-accent-soft), var(--st-accent));
+    border-color: var(--st-dark); box-shadow: 0 4px 0 var(--st-dark), inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  /* seletor de temas do cantinho */
+  #mascotPageScreen .sora-theme-row {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 2px;
+  }
+  #mascotPageScreen .sora-theme-btn {
+    border: 3px solid rgba(74,52,40,.55); border-radius: 18px; padding: 9px 2px 8px;
+    background: linear-gradient(var(--st-panel1), var(--st-panel2)); color: var(--st-ink);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.7), 0 4px 0 rgba(0,0,0,.28);
+    font-size: 11px; font-weight: 800; letter-spacing: .2px; line-height: 1.1; text-align: center;
+  }
+  #mascotPageScreen .sora-theme-btn .st-swatch {
+    width: 34px; height: 34px; border-radius: 50%; display: block;
+    border: 3px solid rgba(74,52,40,.6);
+    box-shadow: inset 0 3px 5px rgba(255,255,255,.75), inset 0 -4px 7px rgba(0,0,0,.22);
+  }
+  #mascotPageScreen .sora-theme-btn[data-sora-theme-btn="rosa"] .st-swatch { background: linear-gradient(135deg, #f9e79b 50%, #ff9db8 50%); }
+  #mascotPageScreen .sora-theme-btn[data-sora-theme-btn="menta"] .st-swatch { background: linear-gradient(135deg, #c9f2d8 50%, #2e9e6b 50%); }
+  #mascotPageScreen .sora-theme-btn[data-sora-theme-btn="lilas"] .st-swatch { background: linear-gradient(135deg, #e2d9ff 50%, #8b6fe8 50%); }
+  #mascotPageScreen .sora-theme-btn[data-sora-theme-btn="ceu"] .st-swatch { background: linear-gradient(135deg, #c9ecff 50%, #2e8ad6 50%); }
+  #mascotPageScreen .sora-theme-btn[data-sora-theme-btn="noite"] .st-swatch { background: linear-gradient(135deg, #262040 50%, #ff5da2 50%); }
+  #mascotPageScreen .sora-theme-btn.sel {
+    border-color: var(--st-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--st-accent) 45%, transparent), 0 4px 0 rgba(0,0,0,.28);
+  }
+  #mascotPageScreen .sora-theme-btn:active { transform: translateY(2px); }
+
+  /* efeitos dentro do LCD: comida caindo, bolhas subindo */
+  #mascotPageScreen .lcd-fx {
+    position: absolute; z-index: 5; pointer-events: none;
+    font-size: 19px; line-height: 1; text-shadow: 0 2px 5px rgba(60,40,20,.45);
+    animation: lcd-fx-fall 1.15s ease-in forwards;
+  }
+  #mascotPageScreen .lcd-fx.rise { animation-name: lcd-fx-rise; }
+  @keyframes lcd-fx-fall {
+    0% { transform: translateY(-16px) rotate(-14deg); opacity: 0; }
+    18% { opacity: 1; }
+    100% { transform: translateY(74px) rotate(16deg); opacity: 0; }
+  }
+  @keyframes lcd-fx-rise {
+    0% { transform: translateY(30px) scale(.7); opacity: 0; }
+    25% { opacity: .95; }
+    100% { transform: translateY(-58px) scale(1.15); opacity: 0; }
+  }
+
+  /* só o Sora e o tamagotchi: sem cenário atrás dele */
+  #mascotPageScreen .lcd-scene,
+  #mascotPageScreen .lcd-glass,
+  #mascotPageScreen .lcd-clock { display: none; }
+  #mascotPageScreen {
+    background-image: linear-gradient(160deg, var(--st-bg1) 0%, var(--st-bg2) 55%, var(--st-bg3) 100%);
+  }
+
+  /* sem fundo colorido atrás: arena limpa + balão de fala de verdade */
+  #mascotPageScreen .mini-stage {
+    background:
+      repeating-linear-gradient(0deg, rgba(50,70,45,.10) 0 1px, rgba(50,70,45,0) 1px 4px),
+      linear-gradient(160deg, var(--st-panel1), var(--st-panel2));
+    box-shadow: inset 0 4px 14px rgba(60,50,30,.22);
+  }
+  #mascotPageScreen .mini-msg { background: rgba(255,253,244,.55); }
+  #mascotPageScreen[data-sora-theme="noite"] .mini-msg { background: rgba(20,16,38,.55); }
+  #mascotPageScreen .mini-msg .mm-big { color: var(--st-ink); text-shadow: 0 2px 0 rgba(255,255,255,.6); }
+  #mascotPageScreen .mini-msg p { color: var(--st-ink); }
+  #mascotPageScreen[data-sora-theme="noite"] .mini-msg .mm-big,
+  #mascotPageScreen[data-sora-theme="noite"] .mini-msg p { color: #f2ecff; text-shadow: 0 2px 0 rgba(0,0,0,.5); }
+  #mascotPageScreen .mascot-sheet { margin-bottom: 86px; }
+  #mascotPageScreen .mascot-bubble {
+    position: absolute; z-index: 7; margin: 0;
+    left: 10%; right: 10%; top: 96.5%; max-width: none;
+    background: #fffdf4; color: #33302a;
+    border: 3px solid #33302a; border-radius: 20px;
+    font-family: Caveat, cursive; font-size: 24px; font-weight: 700; line-height: 1.15;
+    padding: 10px 18px 9px; text-align: center;
+    box-shadow: 0 5px 0 rgba(51,48,42,.85), 0 12px 22px rgba(90,60,40,.28);
+  }
+  #mascotPageScreen .mascot-bubble::before {
+    content: ""; display: block; position: absolute; top: -13px; left: 50%;
+    width: 20px; height: 20px; background: #fffdf4;
+    border-left: 3px solid #33302a; border-top: 3px solid #33302a;
+    transform: translateX(-50%) rotate(45deg);
+  }
+  @media (max-width: 340px) {
+    #mascotPageScreen .mascot-bubble { font-size: 22px; left: 7%; right: 7%; }
+  }
+
+  /* letra nova do balão + efeitos do aparelho e do Sora */
+  #mascotPageScreen .mascot-bubble {
+    font-family: "Baloo 2", "Barlow Semi Condensed", sans-serif;
+    font-size: 20px; font-weight: 700; letter-spacing: .01em; line-height: 1.25;
+  }
+  @media (max-width: 340px) { #mascotPageScreen .mascot-bubble { font-size: 18px; } }
+  #mascotPageScreen .mascot-bubble.pop { animation: bubble-pop .38s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes bubble-pop {
+    0% { transform: scale(.86) translateY(6px); }
+    60% { transform: scale(1.045) translateY(-2px); }
+    100% { transform: scale(1) translateY(0); }
+  }
+  #mascotPageScreen .tama-device { animation: device-float 4.6s ease-in-out infinite; }
+  @keyframes device-float {
+    0%, 100% { transform: translateY(0) rotate(-.4deg); }
+    50% { transform: translateY(-7px) rotate(.4deg); }
+  }
+  #mascotPageScreen .mascot-sheet::before {
+    content: ""; position: absolute; z-index: 0; pointer-events: none;
+    left: 12%; right: 12%; top: 8%; bottom: 4%; border-radius: 50%;
+    background: radial-gradient(closest-side, var(--st-accent) 0%, rgba(255,255,255,0) 72%);
+    opacity: .28; animation: device-glow 3.4s ease-in-out infinite;
+  }
+  @keyframes device-glow { 0%,100% { opacity: .18; transform: scale(.96); } 50% { opacity: .34; transform: scale(1.04); } }
+  #mascotPageScreen .device-sparkle {
+    position: absolute; z-index: 6; pointer-events: none; line-height: 1;
+    color: var(--st-accent); text-shadow: 0 0 8px rgba(255,255,255,.9);
+    animation: sparkle-twinkle 2.6s ease-in-out infinite;
+  }
+  @keyframes sparkle-twinkle {
+    0%, 100% { transform: scale(.4) rotate(0deg); opacity: 0; }
+    50% { transform: scale(1.15) rotate(40deg); opacity: 1; }
+  }
+  #mascotPageScreen .zzz-float {
+    position: absolute; z-index: 6; pointer-events: none; line-height: 1;
+    font-family: "Baloo 2", sans-serif; font-weight: 800; color: #5b7fd4;
+    text-shadow: 0 2px 6px rgba(255,255,255,.8);
+    animation: zzz-rise 2.8s ease-out forwards;
+  }
+  @keyframes zzz-rise {
+    0% { transform: translate(0,0) scale(.7) rotate(-6deg); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translate(26px,-64px) scale(1.25) rotate(10deg); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mascotPageScreen .tama-device,
+    #mascotPageScreen .mascot-sheet::before,
+    #mascotPageScreen .device-sparkle,
+    #mascotPageScreen .mascot-bubble.pop { animation: none; }
+  }
+
+  /* página organizada: essencial no cantinho, resto em BRINCAR */
+  #mascotPageScreen #mascotMoreView[hidden] { display: none; }
+  #mascotPageScreen #mascotMoreView { animation: more-in .32s ease both; }
+  @keyframes more-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  /* mais efeitos: notas flutuando na página, barras com brilho, anel de carinho */
+  #mascotPageScreen .page-note {
+    position: absolute; z-index: 0; pointer-events: none; line-height: 1;
+    color: var(--st-accent); opacity: 0; font-weight: 800;
+    animation: page-note-rise 7s linear infinite;
+  }
+  @keyframes page-note-rise {
+    0% { transform: translateY(24px) rotate(-8deg); opacity: 0; }
+    14% { opacity: .35; }
+    82% { opacity: .3; }
+    100% { transform: translateY(-120px) rotate(12deg); opacity: 0; }
+  }
+  #mascotPageScreen .tstat-pet .ts-bar i { position: relative; overflow: hidden; }
+  #mascotPageScreen .tstat-pet .ts-bar i::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(100deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 70%);
+    background-size: 220% 100%; animation: bar-shine 2.8s linear infinite;
+  }
+  @keyframes bar-shine { from { background-position: 130% 0; } to { background-position: -90% 0; } }
+  #mascotPageScreen .care-btn:active, #mascotPageScreen .food-btn:active,
+  #mascotPageScreen .mini-card:active, #mascotPageScreen .sora-theme-btn:active {
+    transform: translateY(3px) scale(.97);
+  }
+  #mascotPageScreen .pet-ring {
+    position: absolute; z-index: 5; pointer-events: none; border-radius: 50%;
+    left: 50%; top: 52%; width: 90px; height: 90px;
+    border: 4px solid var(--st-accent);
+    transform: translate(-50%,-50%) scale(.4); opacity: .9;
+    animation: pet-ring-out .75s ease-out forwards;
+  }
+  @keyframes pet-ring-out {
+    to { transform: translate(-50%,-50%) scale(2.6); opacity: 0; border-width: 1px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mascotPageScreen #mascotMoreView, #mascotPageScreen .page-note,
+    #mascotPageScreen .tstat-pet .ts-bar i::after, #mascotPageScreen .pet-ring { animation: none; }
+  }
+
+  /* páginas separadas: BRINCAR e TEMAS */
+  #mascotPageScreen .mascot-nav-row[hidden] { display: none; }
+  #mascotPageScreen .mascot-nav-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
+  #mascotPageScreen .mascot-nav-row .big-btn { margin: 0; white-space: nowrap; font-size: 15px; padding-left: 8px; padding-right: 8px; }
+  #mascotPageScreen #mascotThemeView[hidden] { display: none; }
+  #mascotPageScreen #mascotThemeView { animation: more-in .32s ease both; }
+  #mascotPageScreen #mascotThemeBody .sora-theme-row { grid-template-columns: repeat(2, 1fr); }
+  #mascotPageScreen #mascotThemeBody .sora-theme-btn { padding: 16px 8px 13px; font-size: 13px; }
+  #mascotPageScreen #mascotThemeBody .st-swatch { width: 52px; height: 52px; }
+  #mascotPageScreen #mascotThemeBody .sora-theme-btn:last-child { grid-column: 1 / -1; }
+
+  /* temas do tamagotchi dentro das configurações, junto dos outros temas */
+  #themePageScreen .sora-theme-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  #themePageScreen .sora-theme-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    padding: 14px 8px 12px; border-radius: 18px; cursor: pointer;
+    border: 2px solid rgba(90,70,40,.35); background: linear-gradient(180deg,#fffaf0,#f3e7cf);
+    font: 800 12.5px "Barlow Semi Condensed", sans-serif; letter-spacing: .06em; color: #4a3b28;
+    box-shadow: 0 3px 0 rgba(90,70,40,.35);
+  }
+  #themePageScreen .sora-theme-btn:active { transform: translateY(2px); }
+  #themePageScreen .sora-theme-btn.sel { border-color: #e8542f; outline: 3px solid rgba(232,84,47,.35); }
+  #themePageScreen .sora-theme-btn:last-child { grid-column: 1 / -1; }
+  #themePageScreen .st-swatch { width: 46px; height: 46px; border-radius: 50%; border: 3px solid rgba(60,45,25,.55); box-shadow: inset -6px -8px 0 rgba(0,0,0,.14); }
+  #themePageScreen .sora-theme-btn[data-sora-theme-btn="rosa"] .st-swatch { background: linear-gradient(135deg,#ffe9a8 50%,#ff9ec4 50%); }
+  #themePageScreen .sora-theme-btn[data-sora-theme-btn="menta"] .st-swatch { background: linear-gradient(135deg,#d8f5e3 50%,#1f9d63 50%); }
+  #themePageScreen .sora-theme-btn[data-sora-theme-btn="lilas"] .st-swatch { background: linear-gradient(135deg,#eadcff 50%,#8a5fd6 50%); }
+  #themePageScreen .sora-theme-btn[data-sora-theme-btn="ceu"] .st-swatch { background: linear-gradient(135deg,#d6ecff 50%,#2e7da4 50%); }
+  #themePageScreen .sora-theme-btn[data-sora-theme-btn="noite"] .st-swatch { background: linear-gradient(135deg,#241b3d 50%,#ff4fa3 50%); }
+
+  /* página HORA DE BRINCAR */
+  #playPageScreen {
+    background: linear-gradient(160deg, #fdf3df 0%, #fbe3ee 55%, #ffd9e8 100%);
+    overflow-y: auto; padding: 18px 18px 30px;
+  }
+  #playPageScreen .player-page-head { margin-top: 30px; }
+  #playPageScreen .player-page-head h2 { color: #d63a6e; letter-spacing: .1em; font-size: 30px; }
+  #playPageScreen .player-back-btn { background: linear-gradient(180deg,#ff8fb8,#e85d8f); color: #fff; border-color: #a83a5f; box-shadow: 0 4px 0 #a83a5f; }
+  #playPageScreen .player-page-sub { color: #8a5a6e; font-weight: 700; }
+  #playPageScreen .play-coins {
+    align-self: center; margin: 4px 0 14px; padding: 7px 18px; border-radius: 999px;
+    background: #fffdf4; border: 2.5px solid #33302a; box-shadow: 0 3px 0 rgba(51,48,42,.8);
+    font: 800 16px "Baloo 2", sans-serif; color: #33302a;
+  }
+  #playPageScreen .menu-label { color: #d63a6e; }
+  #playPageScreen .mini-card { background: linear-gradient(180deg,#fffdf4,#fdf0d8); border: 3px solid #4a3428; border-radius: 20px; box-shadow: 0 5px 0 rgba(74,52,40,.55); }
+  #playPageScreen .mini-card .mc-name { color: #4a3428; }
+  #playPageScreen .mini-card .mc-desc { color: #8a5a3a; }
+  #playPageScreen .mini-card.sel { border-color: #e85d8f; box-shadow: 0 0 0 3px rgba(232,93,143,.4), 0 5px 0 rgba(74,52,40,.55); }
+  #playPageScreen .mini-arena { background: linear-gradient(180deg,#fffaf0,#fbeed3); border: 3px solid #4a3428; border-radius: 24px; box-shadow: 0 6px 0 rgba(74,52,40,.5); }
+  #playPageScreen .mini-hud .mh-title { color: #4a3428; }
+  #playPageScreen .mini-hud .mh-chip { background: #241f1c; color: #ffeec9; }
+  #playPageScreen .mini-stage {
+    background:
+      repeating-linear-gradient(0deg, rgba(50,70,45,.10) 0 1px, rgba(50,70,45,0) 1px 4px),
+      linear-gradient(160deg, #fffdf4, #fdf0d8);
+  }
+  #playPageScreen .mini-msg { background: rgba(255,253,244,.55); }
+  #playPageScreen .mini-msg .mm-big { color: #4a3428; }
+  #playPageScreen .mini-msg p { color: #4a3428; }
+
+  /* página do Sora mais limpa + filtro de TV de tubo */
+  #mascotPageScreen .player-page-sub,
+  #mascotPageScreen .page-note,
+  #mascotPageScreen .device-sparkle,
+  #mascotPageScreen #mascotMoreBtn,
+  #mascotPageScreen #mascotPageDone { display: none; }
+  #mascotPageScreen .tama-hud { margin-top: 2px; }
+  #mascotPageScreen .mascot-sheet { margin-top: 2px; }
+  #mascotPageScreen .tube-page-overlay {
+    position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0;
+    transition: opacity .35s ease;
+    border-radius: 34px / 44px;
+    box-shadow:
+      inset 0 0 0 10px rgba(28,24,20,.92),
+      inset 0 0 0 13px rgba(255,255,255,.10),
+      inset 0 0 90px rgba(0,0,0,.55),
+      inset 0 0 26px rgba(0,0,0,.45);
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.13) 0 1px, rgba(0,0,0,0) 1px 3px),
+      repeating-linear-gradient(90deg, rgba(255,60,60,.022) 0 1px, rgba(60,255,120,.016) 1px 2px, rgba(60,120,255,.022) 2px 3px),
+      radial-gradient(120% 90% at 50% 42%, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 46%, rgba(0,0,0,.34) 100%);
+  }
+  #mascotPageScreen.tube-page .tube-page-overlay { opacity: 1; animation: tube-page-flicker 4.2s ease-in-out infinite; }
+  @keyframes tube-page-flicker {
+    0%, 100% { filter: brightness(1); }
+    48% { filter: brightness(1.015); }
+    50% { filter: brightness(.992); }
+    52% { filter: brightness(1.01); }
+  }
+  #mascotPageScreen.tube-page .mascot-sheet,
+  #mascotPageScreen.tube-page .tama-stats,
+  #mascotPageScreen.tube-page .care-grid { filter: saturate(1.05) contrast(1.02); }
+  @media (prefers-reduced-motion: reduce) {
+    #mascotPageScreen.tube-page .tube-page-overlay { animation: none; }
+  }
+
+  /* imersão retrô: filtro + bordas de TV de tubo em todas as páginas */
+  #retroOverlay {
+    position: fixed; inset: 0; z-index: 900; pointer-events: none; opacity: 0;
+    transition: opacity .35s ease;
+    border-radius: 38px / 50px;
+    box-shadow:
+      inset 0 0 0 12px rgba(26,22,18,.94),
+      inset 0 0 0 16px rgba(255,255,255,.10),
+      inset 0 0 110px rgba(0,0,0,.58),
+      inset 0 0 30px rgba(0,0,0,.46);
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.13) 0 1px, rgba(0,0,0,0) 1px 3px),
+      repeating-linear-gradient(90deg, rgba(255,60,60,.022) 0 1px, rgba(60,255,120,.016) 1px 2px, rgba(60,120,255,.022) 2px 3px),
+      radial-gradient(120% 90% at 50% 42%, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 46%, rgba(0,0,0,.34) 100%);
+  }
+  body.retro-on #retroOverlay { opacity: 1; animation: tube-page-flicker 4.2s ease-in-out infinite; }
+  body.retro-on .screen.active { filter: saturate(1.06) contrast(1.02) sepia(.05); }
+  @media (prefers-reduced-motion: reduce) { body.retro-on #retroOverlay { animation: none; } }
+
+  /* imersão retrô ajustada: bordas finas, filtro leve, mais efeitos */
+  #retroOverlay {
+    border-radius: 30px / 40px;
+    box-shadow:
+      inset 0 0 0 6px rgba(26,22,18,.94),
+      inset 0 0 0 8px rgba(255,255,255,.12),
+      inset 0 0 0 10px rgba(26,22,18,.55),
+      inset 0 0 70px rgba(0,0,0,.42),
+      inset 0 0 20px rgba(0,0,0,.32),
+      inset 14px 0 26px rgba(255,70,70,.05),
+      inset -14px 0 26px rgba(70,130,255,.05);
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.085) 0 1px, rgba(0,0,0,0) 1px 3px),
+      repeating-linear-gradient(90deg, rgba(255,60,60,.015) 0 1px, rgba(60,255,120,.011) 1px 2px, rgba(60,120,255,.015) 2px 3px),
+      radial-gradient(125% 95% at 50% 42%, rgba(255,255,255,.06) 0%, rgba(255,255,255,0) 48%, rgba(0,0,0,.26) 100%);
+  }
+  #retroOverlay::before {
+    content: ""; position: absolute; left: 0; right: 0; height: 18%;
+    top: -20%; pointer-events: none;
+    background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.075), rgba(255,255,255,0));
+    animation: retro-roll 9s linear infinite;
+  }
+  @keyframes retro-roll { from { top: -20%; } to { top: 105%; } }
+  #retroOverlay::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.85'/%3E%3C/svg%3E");
+    animation: retro-noise .45s steps(3) infinite;
+  }
+  @keyframes retro-noise {
+    0% { transform: translate(0,0); }
+    33% { transform: translate(-18px,10px); }
+    66% { transform: translate(14px,-12px); }
+    100% { transform: translate(0,0); }
+  }
+  body.retro-on .screen.active { filter: saturate(1.04) contrast(1.015) sepia(.035); }
+  @media (prefers-reduced-motion: reduce) {
+    #retroOverlay::before, #retroOverlay::after { animation: none; }
+  }
+
+  /* cantos da imersão retrô acompanhando a tela do celular */
+  #retroOverlay { border-radius: 24px; }
+
+  /* cantos mais escuros com a imersão retrô ligada */
+  #retroOverlay {
+    background:
+      radial-gradient(46% 30% at 0% 0%, rgba(0,0,0,.62) 0%, rgba(0,0,0,0) 70%),
+      radial-gradient(46% 30% at 100% 0%, rgba(0,0,0,.62) 0%, rgba(0,0,0,0) 70%),
+      radial-gradient(46% 30% at 0% 100%, rgba(0,0,0,.66) 0%, rgba(0,0,0,0) 70%),
+      radial-gradient(46% 30% at 100% 100%, rgba(0,0,0,.66) 0%, rgba(0,0,0,0) 70%),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.085) 0 1px, rgba(0,0,0,0) 1px 3px),
+      repeating-linear-gradient(90deg, rgba(255,60,60,.015) 0 1px, rgba(60,255,120,.011) 1px 2px, rgba(60,120,255,.015) 2px 3px),
+      radial-gradient(125% 95% at 50% 42%, rgba(255,255,255,.06) 0%, rgba(255,255,255,0) 48%, rgba(0,0,0,.26) 100%);
+  }
+
+  /* bordas retrô sem vazamento nos cantos: moldura cobre a tela inteira */
+  #retroOverlay {
+    border-radius: 0;
+    box-shadow:
+      inset 0 0 0 7px rgba(24,20,16,.97),
+      inset 0 0 0 9px rgba(255,255,255,.12),
+      inset 0 0 0 11px rgba(24,20,16,.6),
+      inset 0 0 70px rgba(0,0,0,.42),
+      inset 0 0 20px rgba(0,0,0,.32),
+      inset 14px 0 26px rgba(255,70,70,.05),
+      inset -14px 0 26px rgba(70,130,255,.05);
+  }
+
+  /* moldura retrô mais fina */
+  #retroOverlay {
+    box-shadow:
+      inset 0 0 0 4px rgba(24,20,16,.97),
+      inset 0 0 0 5px rgba(255,255,255,.12),
+      inset 0 0 0 6px rgba(24,20,16,.55),
+      inset 0 0 70px rgba(0,0,0,.42),
+      inset 0 0 20px rgba(0,0,0,.32),
+      inset 14px 0 26px rgba(255,70,70,.05),
+      inset -14px 0 26px rgba(70,130,255,.05);
+  }
+
+  /* imersão retrô + CRT do player sem duplicar o filtro */
+  body.retro-on .player-screen.crt .crt-overlay { opacity: .32; }
+  body.retro-on .player-screen.crt .preview-video,
+  body.retro-on .player-screen.crt .preview-visual { filter: saturate(1.03) contrast(1.01) sepia(.03); }
+
+  /* otimização: animações só na tela ativa; retrô só anima ligado */
+  .screen:not(.active) *, .screen:not(.active) *::before, .screen:not(.active) *::after {
+    animation-play-state: paused !important;
+  }
+  #retroOverlay::before, #retroOverlay::after { animation: none; }
+  body.retro-on #retroOverlay::before { animation: retro-roll 9s linear infinite; }
+  body.retro-on #retroOverlay::after { animation: retro-noise .45s steps(3) infinite; }
+  #mascotPageScreen .tama-device { will-change: transform; }
+
+  /* borda retrô mais fina no cantinho e na hora de brincar */
+  body.retro-thin #retroOverlay {
+    box-shadow:
+      inset 0 0 0 2px rgba(24,20,16,.97),
+      inset 0 0 0 3px rgba(255,255,255,.12),
+      inset 0 0 0 4px rgba(24,20,16,.5),
+      inset 0 0 70px rgba(0,0,0,.42),
+      inset 0 0 20px rgba(0,0,0,.32),
+      inset 14px 0 26px rgba(255,70,70,.05),
+      inset -14px 0 26px rgba(70,130,255,.05);
+  }
+  /* botões tipo VHS: teclas mecânicas com profundidade */
+  #mascotPageScreen .care-btn,
+  #mascotPageScreen .food-btn,
+  #mascotPageScreen .big-btn,
+  #playPageScreen .big-btn,
+  #playPageScreen .mini-card,
+  #playPageScreen .mini-foot button {
+    border-radius: 10px;
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.55),
+      inset 0 -3px 0 rgba(0,0,0,.22),
+      inset 2px 0 0 rgba(255,255,255,.22),
+      inset -2px 0 0 rgba(0,0,0,.14),
+      0 6px 0 rgba(40,30,20,.55),
+      0 10px 16px rgba(60,40,25,.30);
+    transition: transform .07s ease, box-shadow .07s ease, filter .12s ease;
+  }
+  #mascotPageScreen .care-btn:active,
+  #mascotPageScreen .food-btn:active,
+  #mascotPageScreen .big-btn:active,
+  #playPageScreen .big-btn:active,
+  #playPageScreen .mini-card:active,
+  #playPageScreen .mini-foot button:active {
+    transform: translateY(5px);
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.4),
+      inset 0 -2px 0 rgba(0,0,0,.28),
+      inset 2px 0 0 rgba(255,255,255,.16),
+      inset -2px 0 0 rgba(0,0,0,.18),
+      0 1px 0 rgba(40,30,20,.55),
+      0 3px 7px rgba(60,40,25,.30);
+  }
+  #mascotPageScreen .care-btn,
+  #playPageScreen .mini-card .mc-name {
+    text-shadow: 0 1px 0 rgba(255,255,255,.35), 0 -1px 0 rgba(0,0,0,.18);
+    letter-spacing: .04em;
+  }
 </style>
 
 <link rel="manifest" href="manifest.webmanifest" />
@@ -2917,6 +4080,14 @@
           <span class="nav-sub" id="mascotEntrySub">Cuide dele, alimente e jogue minigames</span>
         </span>
         <span class="nav-status" id="mascotEntryStatus" aria-hidden="true">♥</span>
+        <span class="nav-arrow" aria-hidden="true">›</span>
+      </button>
+      <button class="nav-entry" id="openPlayBtn" aria-label="Abrir a hora de brincar: minigames e comidinha com o Sora">
+        <span class="nav-icon" aria-hidden="true">🎮</span>
+        <span class="nav-texts">
+          <span class="nav-title">HORA DE BRINCAR</span>
+          <span class="nav-sub">Minigames e comidinha com o Sora</span>
+        </span>
         <span class="nav-arrow" aria-hidden="true">›</span>
       </button>
       <button class="nav-entry" id="settingsBtn" aria-label="Abrir a página de configurações">
@@ -3024,6 +4195,12 @@
           <span class="knob"></span>
         </button>
       </div>
+      <div class="setting-row light">
+        <span>Imersão retrô<span class="row-note">filtro e bordas de TV de tubo em tudo</span></span>
+        <button class="toggle" id="retroToggle" role="switch" aria-checked="false" aria-label="Imersão retrô ligada ou desligada">
+          <span class="knob"></span>
+        </button>
+      </div>
       <div class="setting-row light disabled" id="menuVideoRow">
         <span>Vídeo de fundo<span class="row-note">só com mp4</span></span>
         <button class="toggle on" id="menuVideoToggle" role="switch" aria-checked="true" aria-label="Vídeo de fundo ligado ou desligado" disabled>
@@ -3062,7 +4239,7 @@
 
     <div class="menu-label"><span>MEMÓRIA</span></div>
     <div class="page-card">
-      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes, o Sora e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>PULSORA v1.1.0</b> · TV de tubo, músicas salvas e Sora 3D.</p>
+      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes, o Sora e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>PULSORA v1.1.1</b> · Tamagotchi do Sora, Hora de Brincar e imersão retrô.</p>
       <button class="big-btn" id="wipeSaveBtn" style="width:100%;margin-top:12px">APAGAR MEMÓRIA</button>
     </div>
 
@@ -3384,6 +4561,10 @@
     </div>
     <p class="theme-hint" id="tvThemeHint"></p>
 
+    <div class="menu-label tv-theme-label"><span>TAMAGOTCHI DO SORA</span><span class="diff-hint">5 temas</span></div>
+    <p class="tv-theme-sub">Muda as cores do cantinho e do aparelhinho do Sora.</p>
+    <div id="soraThemeSettingsBody"></div>
+
     <button class="big-btn green page-done" id="themesPageDone">VOLTAR AO MENU</button>
     <p class="menu-foot">O tema da fita muda as cores do menu, do player e do palco · o tema da TV muda a moldura do CRT · tudo fica salvo neste aparelho</p>
   </section>
@@ -3408,13 +4589,27 @@
     </div>
 
     <div class="mascot-sheet" id="mascotSheet">
+      <img class="tama-device" src="sora-device.webp" alt="" aria-hidden="true" decoding="async" draggable="false" />
+      <span class="tama-chain" aria-hidden="true"></span>
+      <span class="tama-brand" aria-hidden="true">SORA ♪</span>
+      <span class="tama-led" aria-hidden="true"></span>
       <span class="mood-pill" id="tamaMood">♥ FELIZ</span>
       <span class="zzz" aria-hidden="true"><i>Z</i><i>Z</i><i>Z</i></span>
       <div class="hearts" id="tamaHearts" aria-hidden="true"></div>
       <button class="mascot-photo-btn" id="mascotPhotoBtn" aria-label="Toque no Sora para fazer carinho e ele falar">
+        <span class="lcd-scene" aria-hidden="true"></span>
+        <span class="lcd-clock" id="lcdClock" aria-hidden="true">--:--</span>
+        <span class="lcd-glass" aria-hidden="true"></span>
+        <span class="room-window" aria-hidden="true"></span>
+        <span class="room-poster" aria-hidden="true">♪ SORA</span>
+        <span class="room-desk" aria-hidden="true"></span>
+        <span class="room-plant" aria-hidden="true"></span>
         <img class="mascot-photo" id="mascotSprite" src="sora-sprites/sora-pulando.webp" data-sprite="pulando" decoding="async" alt="Sora pulando de alegria" width="420" height="420" draggable="false" />
       </button>
-      <p class="mascot-bubble" id="mascotBubble" aria-live="polite">Miau! Eu sou o Sora. Cuida de mim? ♪</p>
+      <p class="mascot-bubble" id="mascotBubble" aria-live="polite">Miau! Eu sou o Sora ♪</p>
+      <button class="device-btn" data-device-btn="feed" aria-label="Botão do aparelho: alimentar o Sora"></button>
+      <button class="device-btn" data-device-btn="pet" aria-label="Botão do aparelho: fazer carinho no Sora"></button>
+      <button class="device-btn" data-device-btn="bath" aria-label="Botão do aparelho: dar banho no Sora"></button>
     </div>
 
     <div class="tama-stats" aria-label="Como o Sora está se sentindo">
@@ -3467,7 +4662,16 @@
       </button>
     </div>
 
-    <div class="food-row" id="foodRow" hidden aria-label="Comidas para o Sora">
+    <button class="big-btn green page-done" id="mascotMoreBtn" style="margin-top:12px">🎮 HORA DE BRINCAR ›</button>
+
+    <div id="mascotMoreView" hidden>
+      <div class="player-page-head" style="margin-top:14px">
+        <h2>COMIDINHA</h2>
+        <span class="head-spacer"></span>
+      </div>
+      <p class="player-page-sub">Escolha a comidinha do Sora</p>
+      <div class="menu-label"><span>COMIDINHA</span><span class="diff-hint">toque para alimentar</span></div>
+    <div class="food-row" id="foodRow" aria-label="Comidas para o Sora">
       <button class="food-btn" data-food="sardinha">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#5b9bd5" d="M2.5 12c3-4.6 7.3-7 12.3-7 2.7 0 5 .8 6.7 2.2L20 12l1.5 4.8C19.8 18.2 17.5 19 14.8 19c-5 0-9.3-2.4-12.3-7z"/><circle cx="16.6" cy="10.4" r="1.6" fill="#173b57"/><path fill="#2e6da4" d="M7 8.6c1.6 2 1.6 4.8 0 6.8 2.2-.5 3.4-1.8 3.4-3.4S9.2 9.1 7 8.6z"/></svg>
         <span class="f-name">Sardinha</span><span class="f-desc">barriga +35</span><span class="f-price">8 ♪</span>
@@ -3480,6 +4684,15 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12.5" rx="2.5" fill="#c98a4b"/><rect x="5.5" y="9" width="13" height="4.6" rx="2.3" fill="#8a5a28"/><circle cx="8.2" cy="11.3" r="1.7" fill="#f7e3c2"/><circle cx="15.8" cy="11.3" r="1.7" fill="#f7e3c2"/><circle cx="12" cy="16.2" r="1.1" fill="#6e4416"/></svg>
         <span class="f-name">Biscoito de fita</span><span class="f-desc">barriga +25 · alegria +12</span><span class="f-price">12 ♪</span>
       </button>
+    </div>
+
+    <div class="menu-label"><span>TEMA DO CANTINHO</span><span class="diff-hint">personalize a página</span></div>
+    <div class="sora-theme-row" role="group" aria-label="Tema da página do Sora">
+      <button class="sora-theme-btn sel" data-sora-theme-btn="rosa" aria-pressed="true"><span class="st-swatch" aria-hidden="true"></span>AMARELO ROSA</button>
+      <button class="sora-theme-btn" data-sora-theme-btn="menta" aria-pressed="false"><span class="st-swatch" aria-hidden="true"></span>VERDE MENTA</button>
+      <button class="sora-theme-btn" data-sora-theme-btn="lilas" aria-pressed="false"><span class="st-swatch" aria-hidden="true"></span>LILÁS SONHO</button>
+      <button class="sora-theme-btn" data-sora-theme-btn="ceu" aria-pressed="false"><span class="st-swatch" aria-hidden="true"></span>AZUL CÉU</button>
+      <button class="sora-theme-btn" data-sora-theme-btn="noite" aria-pressed="false"><span class="st-swatch" aria-hidden="true"></span>NOITE NEON</button>
     </div>
 
     <div class="menu-label"><span>MINIGAMES COM O SORA</span><span class="diff-hint">moedas ♪ + XP</span></div>
@@ -3542,8 +4755,26 @@
       </div>
     </div>
 
-    <button class="big-btn green page-done" id="mascotDemoBtn">▶ JOGAR COM O SORA</button>
+    </div>
+
+
+    <button class="big-btn green page-done" id="mascotDemoBtn" style="margin-top:12px">▶ JOGAR COM O SORA</button>
     <button class="big-btn page-done" id="mascotPageDone" style="margin-top:9px">VOLTAR AO MENU</button>
+  </section>
+
+  <!-- ================= HORA DE BRINCAR: MINIGAMES ================= -->
+  <section class="screen" id="playPageScreen" aria-label="Hora de brincar: minigames com o Sora">
+    <div class="notch" aria-hidden="true"></div>
+    <div class="player-page-head">
+      <button class="player-back-btn" id="playPageBack" aria-label="Voltar ao menu">‹ MENU</button>
+      <h2>BRINCAR</h2>
+      <span class="head-spacer"></span>
+    </div>
+    <p class="player-page-sub">Minigames com o Sora · ganhe moedas ♪ e XP</p>
+    <div class="play-coins" aria-label="Moedas do Sora">🪙 <b id="playCoins">30</b> moedas ♪</div>
+    <div id="playBody"></div>
+    <button class="big-btn green page-done" id="playToMascotBtn" style="margin-top:14px">♥ IR PRO CANTINHO DO SORA</button>
+    <button class="big-btn page-done" id="playPageDone" style="margin-top:9px">VOLTAR AO MENU</button>
   </section>
 
   <!-- ================= TELA 2: JOGO ================= -->
@@ -3733,6 +4964,7 @@
   var menuScreen = $("menuScreen"), gameScreen = $("gameScreen"), playerPageScreen = $("playerPageScreen");
   var pacePageScreen = $("pacePageScreen"), themePageScreen = $("themePageScreen");
   var mascotPageScreen = $("mascotPageScreen");
+  var playPageScreen = $("playPageScreen");
   var setupPageScreen = $("setupPageScreen"), settingsPageScreen = $("settingsPageScreen");
   var subPageReturn = "menu";
   var canvas = $("game"), ctx2d = canvas.getContext("2d");
@@ -3773,7 +5005,8 @@
   var KEY_PLAY = ICON_PLAY + '<span class="btn-lbl">TOCAR</span>';
   var KEY_PAUSE = ICON_PAUSE + '<span class="btn-lbl">PAUSAR</span>';
   var previewMuted = false, previewVolume = 1, previewScrubbing = false;
-  var crtOn = true; // nesta versão o CRT fraco já vem ligado; a tecla desliga
+  var crtOn = true;
+  var retroOn = false; // imersão retrô: filtro + bordas de TV em todas as páginas // nesta versão o CRT fraco já vem ligado; a tecla desliga
   var playerFakeFullscreen = false;
   var tuningTimer = 0, lastTuningAt = 0, tuningNoiseBuffer = null;
   // fila de músicas (playlist)
@@ -3849,6 +5082,28 @@
     { id: "fosforo",  name: "Fósforo",    hint: "TV <b>Fósforo</b>: tudo verde, igual terminal antigo." }
   ];
   var tvTheme = "classica";
+  // temas da página do Sora (cantinho personalizável)
+  var SORA_THEMES = [
+    { id: "rosa",  name: "Amarelo Rosa" },
+    { id: "menta", name: "Verde Menta" },
+    { id: "lilas", name: "Lilás Sonho" },
+    { id: "ceu",   name: "Azul Céu" },
+    { id: "noite", name: "Noite Neon" }
+  ];
+  var soraTheme = "rosa";
+  function soraThemeById(id) {
+    for (var i = 0; i < SORA_THEMES.length; i++) if (SORA_THEMES[i].id === id) return SORA_THEMES[i];
+    return SORA_THEMES[0];
+  }
+  function applySoraTheme() {
+    var page = $("mascotPageScreen");
+    if (page) page.setAttribute("data-sora-theme", soraTheme);
+    document.querySelectorAll("[data-sora-theme-btn]").forEach(function (btn) {
+      var on = btn.getAttribute("data-sora-theme-btn") === soraTheme;
+      btn.classList.toggle("sel", on);
+      btn.setAttribute("aria-pressed", String(on));
+    });
+  }
   function tvThemeById(id) {
     for (var i = 0; i < TV_THEMES.length; i++) if (TV_THEMES[i].id === id) return TV_THEMES[i];
     return TV_THEMES[0];
@@ -5625,6 +6880,8 @@
     pacePageScreen.classList.toggle("active", name === "pace");
     themePageScreen.classList.toggle("active", name === "themes");
     mascotPageScreen.classList.toggle("active", name === "mascot");
+    playPageScreen.classList.toggle("active", name === "play");
+    document.body.classList.toggle("retro-thin", name === "mascot" || name === "play");
     setupPageScreen.classList.toggle("active", name === "setup");
     settingsPageScreen.classList.toggle("active", name === "settings");
     gameScreen.classList.toggle("active", name === "game");
@@ -7104,9 +8361,67 @@
     updateThemeUI();
     showScreen("themes");
   });
+  // temas do tamagotchi moram nas configurações, junto dos outros temas
+  (function () {
+    var row = document.querySelector(".sora-theme-row");
+    var body = $("soraThemeSettingsBody");
+    if (!row || !body) return;
+    var label = row.previousElementSibling;
+    if (label && label.classList.contains("menu-label")) label.remove();
+    body.appendChild(row);
+  })();
+  function showMascotView(view) {
+    $("mascotMoreView").hidden = view !== "more";
+    $("mascotMoreBtn").hidden = view !== "main";
+    if (view === "main") {
+      $("mascotSheet").scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      tone(1046.5, 0.09, "square", 0.045);
+      buzz(10);
+      $("mascotMoreView").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+  function showMascotMore(open) { showMascotView(open ? "more" : "main"); }
+  // minigames moram na página HORA DE BRINCAR, fora do cantinho
+  (function () {
+    var grid = document.querySelector(".mini-grid");
+    var arena = document.querySelector(".mini-arena");
+    var body = $("playBody");
+    if (!grid || !body) return;
+    var label = grid.previousElementSibling;
+    if (label && label.classList.contains("menu-label")) body.appendChild(label);
+    body.appendChild(grid);
+    if (arena) body.appendChild(arena);
+  })();
+  function openPlayPage() {
+    renderTama();
+    $("playCoins").textContent = tama.coins;
+    showScreen("play");
+    playPageScreen.scrollTo(0, 0);
+    tone(1046.5, 0.09, "square", 0.045);
+    buzz(10);
+  }
+  (function () {
+    var demo = $("mascotDemoBtn");
+    var anchor = $("playToMascotBtn");
+    if (demo && anchor) anchor.parentNode.insertBefore(demo, anchor);
+  })();
+  $("openPlayBtn").addEventListener("click", openPlayPage);
+  $("mascotMoreBtn").addEventListener("click", openPlayPage);
+  $("playPageBack").addEventListener("click", function () { stopMiniGame(false); showScreen("menu"); refreshMenu(); });
+  $("playPageDone").addEventListener("click", function () { stopMiniGame(false); showScreen("menu"); refreshMenu(); });
+  $("playToMascotBtn").addEventListener("click", function () {
+    stopMiniGame(false);
+    renderTama();
+    showScreen("mascot");
+    showMascotView("main");
+    soraGreet();
+  });
   $("openMascotBtn").addEventListener("click", function () {
     renderTama();
     showScreen("mascot");
+    showMascotMore(false);
+    soraGreet();
   });
   ["pacePageBack", "pacePageDone", "themesPageBack", "themesPageDone",
    "mascotPageBack", "mascotPageDone"].forEach(function (id) {
@@ -7118,16 +8433,18 @@
   });
   // ---------- cantinho do Sora: tamagotchi + minigames ----------
   var mascotPhrases = [
-    "Miau! Cuida de mim e a gente brinca junto ♪",
-    "Meu nome mora dentro do jogo: PUL-SORA!",
-    "Meus olhos são carretéis: giram no ritmo da fita.",
-    "Brincar nos minigames me deixa feliz e rende moedas ♪",
-    "Se minha barriga esvaziar, uma sardinha resolve!",
-    "Nota longa é pra segurar… não solta antes da cauda acabar!",
-    "Rank S desbloqueia minha fita dourada. Você consegue?",
-    "Não rebobina meu rabo, por favor.",
-    "Depois de brincar, um cochilo recarrega minha energia.",
-    "Aperta o play que eu faço o resto ♪"
+    "Miau! Que bom te ver ♪",
+    "Meu nome mora no jogo: PUL-SORA!",
+    "Meus olhos são carretéis de fita.",
+    "Brinca comigo? Rende moedas ♪",
+    "Uma sardinha e eu viro outro gato.",
+    "Nota longa? Segura até o fim!",
+    "Rank S libera minha fita dourada!",
+    "Não rebobina meu rabo, tá?",
+    "Depois de brincar, um cochilo.",
+    "Aperta o play que eu danço ♪",
+    "Você cuida de mim, eu torço por você.",
+    "Hoje meu ronrono está em dó maior."
   ];
   var mascotPhraseIdx = 0;
   // sprites do Sora: a expressão segue o humor e o que você faz com ele
@@ -7145,9 +8462,15 @@
     bravo:      { src: "sora-sprites/sora-bravo.webp",      alt: "Sora bravo, com olhos vermelhos" }
   };
   var soraSpriteState = "pulando", soraActionUntil = 0, soraActionTimer = 0;
-  Object.keys(SORA_SPRITES).forEach(function (key) {
+  ["pulando", "apaixonado", "comendo", "banho", "dormindo"].forEach(function (key) {
     var preload = new Image();
     preload.src = SORA_SPRITES[key].src;
+  });
+  (window.requestIdleCallback || function (fn) { setTimeout(fn, 2500); })(function () {
+    Object.keys(SORA_SPRITES).forEach(function (key) {
+      var preload = new Image();
+      preload.src = SORA_SPRITES[key].src;
+    });
   });
   function setSoraSprite(state) {
     var sprite = SORA_SPRITES[state] || SORA_SPRITES.surpreso;
@@ -7195,7 +8518,15 @@
     var mood = soraMoodSprite();
     if (mood !== "pulando" && mood !== "apaixonado" && mood !== "surpreso") return;
     var stroll = ["andando", "correndo", "pulando", "surpreso"];
-    soraActionSprite(stroll[Math.floor(Math.random() * stroll.length)], 2100);
+    var pick = stroll[Math.floor(Math.random() * stroll.length)];
+    soraActionSprite(pick, 2100);
+    if (pick === "andando" || pick === "correndo") {
+      var btn = $("mascotPhotoBtn");
+      btn.classList.remove("walk-left", "walk-right");
+      void btn.offsetWidth;
+      btn.classList.add(Math.random() < 0.5 ? "walk-left" : "walk-right");
+      setTimeout(function () { btn.classList.remove("walk-left", "walk-right"); }, 2150);
+    }
   }, 7000);
   function soraAnim(cls) {
     var btn = $("mascotPhotoBtn");
@@ -7203,9 +8534,38 @@
     void btn.offsetWidth;
     btn.classList.add(cls || "wiggle");
   }
+  var soraTypeTimer = 0;
   function soraSay(text, anim) {
-    $("mascotBubble").textContent = text;
+    var bubble = $("mascotBubble");
+    clearInterval(soraTypeTimer);
+    bubble.setAttribute("aria-label", text);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      bubble.textContent = text;
+    } else {
+      var i = 0;
+      bubble.textContent = "";
+      soraTypeTimer = setInterval(function () {
+        i++;
+        bubble.textContent = text.slice(0, i);
+        if (i >= text.length) clearInterval(soraTypeTimer);
+      }, 16);
+    }
+    bubble.classList.remove("pop");
+    void bubble.offsetWidth;
+    bubble.classList.add("pop");
     soraAnim(anim);
+  }
+  function soraGreet() {
+    if (tama.sleeping) { soraSay("Zzz… o Sora está dormindo ☾"); return; }
+    if (tama.food < 30) { soraSay("Você voltou! Minha barriga roncou…"); soraActionSprite("tonto", 1800); return; }
+    if (tama.clean < 30) { soraSay("Oi… acho que preciso de um banho."); soraActionSprite("bravo", 1800); return; }
+    if (tama.energy < 30) { soraSay("Oi… estou meio sonolento hoje."); soraActionSprite("tonto", 1800); return; }
+    if (tama.happy < 35) { soraSay("Senti sua falta… fica um pouquinho?"); soraActionSprite("chorando", 1800); return; }
+    var h = new Date().getHours();
+    if (h >= 5 && h < 12) soraSay("Bom dia! Dormiu bem? Eu sonhei com fitas ♪", "bounce");
+    else if (h >= 12 && h < 18) soraSay("Boa tarde! Bora cuidar e brincar? ♪", "bounce");
+    else if (h >= 18 && h < 23) soraSay("Boa noite! Chegou pra me ver? ♪", "bounce");
+    else soraSay("Ainda acordado? Eu também… shhh ☾", "bounce");
   }
   function soraMeow() {
     if (!soundOn) return;
@@ -7225,8 +8585,37 @@
       osc.start(t); osc.stop(t + 0.5);
     } catch (e) {}
   }
-  $("mascotPhotoBtn").addEventListener("click", function () {
-    if (tama.sleeping) { soraSay("Zzz… só mais um pouquinho de cochilo…"); buzz(8); return; }
+  function spawnLcdFx(chars, rise) {
+    var sheet = $("mascotSheet");
+    if (!sheet) return;
+    for (var i = 0; i < 9; i++) {
+      var el = document.createElement("span");
+      el.className = "lcd-fx" + (rise ? " rise" : "");
+      el.textContent = chars[i % chars.length];
+      el.style.left = (34 + Math.random() * 32) + "%";
+      el.style.top = (rise ? 52 + Math.random() * 8 : 36 + Math.random() * 6) + "%";
+      el.style.animationDelay = (Math.random() * 0.35) + "s";
+      sheet.appendChild(el);
+      setTimeout(function (node) { node.remove(); }, 1700, el);
+    }
+  }
+  $("mascotPhotoBtn").addEventListener("click", function (e) {
+    if (tama.sleeping) { soraSay("Zzz… só mais um pouquinho…"); buzz(8); return; }
+    var r = this.getBoundingClientRect();
+    var x = r.width ? (e.clientX - r.left) / r.width : 0.5;
+    if (x < 0.28 || x > 0.72) {
+      var left = x < 0.28;
+      this.classList.remove("walk-left", "walk-right");
+      void this.offsetWidth;
+      this.classList.add(left ? "walk-left" : "walk-right");
+      var btn = this;
+      setTimeout(function () { btn.classList.remove("walk-left", "walk-right"); }, 2150);
+      soraActionSprite("andando", 2100);
+      tone(left ? 880 : 1174.7, 0.08, "square", 0.04);
+      buzz(8);
+      soraSay(left ? "Pra cá? Tá bom, estou indo!" : "Pra lá? Já cheguei ♪", "bounce");
+      return;
+    }
     petSora(true);
   });
   // ----- estado do Sora (fica salvo no aparelho) -----
@@ -7261,6 +8650,7 @@
     $("tamaXpText").textContent = tama.xp + " / " + xpNeed();
     $("tamaXpBar").style.width = Math.min(100, tama.xp / xpNeed() * 100) + "%";
     $("tamaCoins").textContent = tama.coins;
+    var pc = $("playCoins"); if (pc) pc.textContent = tama.coins;
     var mood = tamaMood();
     var pill = $("tamaMood");
     pill.textContent = mood.label;
@@ -7270,7 +8660,7 @@
     $("careSleepSub").textContent = tama.sleeping ? "energia " + tama.energy + "%" : "recarrega a energia";
     $("careSleepBtn").setAttribute("aria-pressed", String(tama.sleeping));
     ["careFeedBtn", "carePetBtn", "careBathBtn"].forEach(function (id) { $(id).disabled = tama.sleeping; });
-    if (tama.sleeping) { $("foodRow").hidden = true; $("careFeedBtn").classList.remove("open"); $("careFeedBtn").setAttribute("aria-expanded", "false"); }
+    if (tama.sleeping) { $("careFeedBtn").classList.remove("open"); $("careFeedBtn").setAttribute("aria-expanded", "false"); }
     Array.prototype.forEach.call(document.querySelectorAll(".food-btn"), function (btn) {
       btn.disabled = tama.sleeping || tama.coins < FOODS[btn.getAttribute("data-food")].price;
     });
@@ -7302,7 +8692,9 @@
       ensureCtx();
       [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach(function (fq, i) { tone(fq, 0.36, "triangle", 0.1, i * 0.13); });
       spawnHearts(12, "♪", "#e09a1f");
-      soraSay("Subi de nível! Agora sou nível " + tama.level + " e ganhei 15 moedas ♪", "bounce");
+      spawnLcdFx(["✦", "♪", "♥", "★"], false);
+      spawnHearts(12, "★", "#e8a13a");
+      soraSay("Subi pro nível " + tama.level + "! +15 moedas ♪", "bounce");
       soraActionSprite("apaixonado", 2600);
       buzz([20, 50, 20, 50, 40]);
       bumpCoins();
@@ -7330,7 +8722,7 @@
       if (tama.energy >= 100) {
         tama.sleeping = false;
         tama.happy = clampStat(tama.happy + 6);
-        soraSay("Acordei! Bateria cheia, carretéis girando. Vamos brincar? ♪", "bounce");
+        soraSay("Acordei com bateria cheia! Bora brincar? ♪", "bounce");
         soraActionSprite("pulando", 2000);
         soraMeow();
       }
@@ -7352,19 +8744,25 @@
 
   // ----- cuidados -----
   var FOODS = {
-    sardinha: { name: "Sardinha", price: 8, food: 35, happy: 3, say: "Nhac nhac! Sardinha é meu ponto fraco. Obrigado!" },
-    leite: { name: "Leite", price: 5, food: 20, happy: 6, say: "Lap lap lap… leite quentinho, que delícia!" },
-    biscoito: { name: "Biscoito de fita", price: 12, food: 25, happy: 12, say: "Biscoito em forma de fita! Crocante e musical ♪" }
+    sardinha: { name: "Sardinha", price: 8, food: 35, happy: 3, say: "Nhac! Sardinha é meu ponto fraco ♪" },
+    leite: { name: "Leite", price: 5, food: 20, happy: 6, say: "Lap lap… leite quentinho, delícia!" },
+    biscoito: { name: "Biscoito de fita", price: 12, food: 25, happy: 12, say: "Biscoito de fita! Crocante e musical ♪" }
   };
   var petPhrases = [
-    "Ronronron… adoro carinho atrás da orelha-alto-falante.",
-    "Isso! Meu motorzinho de fita até ronrona junto.",
-    "Você é meu humano favorito. Não conta pra ninguém.",
-    "Miau de felicidade! Continua, continua…"
+    "Ronronron… aí, atrás da orelha!",
+    "Meu motorzinho de fita ronrona junto.",
+    "Você é meu humano favorito ♪",
+    "Miau de felicidade! Continua…",
+    "Carinho é meu gênero musical favorito.",
+    "Pronto, agora estou afinado."
   ];
   var petIdx = 0;
   function petSora(fromPhoto) {
     tama.happy = clampStat(tama.happy + 6);
+    var ring = document.createElement("span");
+    ring.className = "pet-ring";
+    $("mascotSheet").appendChild(ring);
+    setTimeout(function () { ring.remove(); }, 800);
     soraActionSprite("apaixonado", 2000);
     spawnHearts(7);
     soraMeow();
@@ -7378,15 +8776,114 @@
     }
     gainXp(2);
   }
+  // botões físicos do aparelho: bip de tamagotchi + ação de cuidado
+  document.querySelectorAll("[data-device-btn]").forEach(function (btn) {
+    var holdTimer = 0, held = false;
+    btn.addEventListener("pointerdown", function () {
+      held = false;
+      if (btn.getAttribute("data-device-btn") !== "pet") return;
+      holdTimer = setTimeout(function () {
+        held = true;
+        tone(659.25, 0.12, "square", 0.05);
+        buzz([14, 40, 14]);
+        $("careSleepBtn").click();
+      }, 650);
+    });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) {
+      btn.addEventListener(ev, function () { clearTimeout(holdTimer); });
+    });
+    btn.addEventListener("click", function () {
+      if (held) { held = false; return; }
+      tone(1568, 0.07, "square", 0.05);
+      buzz(10);
+      if (tama.sleeping) { soraSay("Zzz… só mais cinco minutinhos… ☾", "shake-no"); return; }
+      var kind = btn.getAttribute("data-device-btn");
+      if (kind === "feed") {
+        $("careFeedBtn").click();
+        setTimeout(function () { $("foodRow").scrollIntoView({ behavior: "smooth", block: "center" }); }, 80);
+      } else if (kind === "pet") {
+        $("carePetBtn").click();
+      } else {
+        $("careBathBtn").click();
+      }
+    });
+  });
+  // relógio do LCD, igual ao aparelhinho de verdade
+  function tickLcdClock() {
+    var el = $("lcdClock");
+    if (!el) return;
+    var d = new Date();
+    el.textContent = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+  tickLcdClock();
+  setInterval(function () { if (screen === "mascot" && !document.hidden) tickLcdClock(); }, 20000);
+  // notinhas flutuando pelo fundo da página
+  (function () {
+    var page = $("mascotPageScreen");
+    if (!page) return;
+    return; // página limpa: sem notinhas flutuantes
+    page.style.position = "relative";
+    ["♪","♫","♪","♥","♬","♪"].forEach(function (ch, i) {
+      var el = document.createElement("span");
+      el.className = "page-note";
+      el.textContent = ch;
+      el.style.left = (6 + i * 16) + "%";
+      el.style.top = (18 + (i % 3) * 26) + "%";
+      el.style.fontSize = (17 + (i % 3) * 6) + "px";
+      el.style.animationDelay = (i * 1.15) + "s";
+      page.appendChild(el);
+    });
+  })();
+  // brilhinhos ao redor do aparelho + Zzz flutuando ao dormir
+  (function () {
+    var sheet = $("mascotSheet");
+    if (!sheet) return;
+    var spots = [[6,18,20],[90,14,16],[3,52,15],[93,48,21],[12,84,14],[86,82,17]];
+    spots.forEach(function (sp, i) {
+      var el = document.createElement("span");
+      el.className = "device-sparkle";
+      el.textContent = "✦";
+      el.style.left = sp[0] + "%";
+      el.style.top = sp[1] + "%";
+      el.style.fontSize = sp[2] + "px";
+      el.style.animationDelay = (i * 0.45) + "s";
+      sheet.appendChild(el);
+    });
+    setInterval(function () {
+      if (screen !== "mascot" || !tama.sleeping || document.hidden) return;
+      var z = document.createElement("span");
+      z.className = "zzz-float";
+      z.textContent = "Z";
+      z.style.left = (58 + Math.random() * 10) + "%";
+      z.style.top = (38 + Math.random() * 6) + "%";
+      z.style.fontSize = (18 + Math.random() * 14) + "px";
+      sheet.appendChild(z);
+      setTimeout(function () { z.remove(); }, 2900);
+    }, 1500);
+  })();
+  // o aparelho inclina de leve seguindo o dedo/mouse
+  (function () {
+    var sheet = $("mascotSheet");
+    if (!sheet || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    sheet.addEventListener("pointermove", function (e) {
+      var r = sheet.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      sheet.style.transform = "perspective(900px) rotateY(" + (x * 5).toFixed(2) + "deg) rotateX(" + (-y * 4).toFixed(2) + "deg)";
+    });
+    sheet.addEventListener("pointerleave", function () { sheet.style.transform = ""; });
+  })();
   $("careFeedBtn").addEventListener("click", function () {
+    if (!$("mascotMoreView").hidden) { showMascotView("main"); return; }
+    showMascotMore(true);
     var row = $("foodRow");
-    var open = row.hidden;
-    row.hidden = !open;
+    var open = true;
+    row.hidden = false;
     this.classList.toggle("open", open);
     this.setAttribute("aria-expanded", String(open));
     if (open) {
       ensureCtx(); tone(880, 0.12, "sine", 0.06);
-      soraSay(tama.food < 30 ? "Minha barriga está roncando igual fita rebobinando… escolhe aí!" : "Hmm, o que tem de bom hoje?");
+      soraSay(tama.food < 30 ? "Barriga roncando… escolhe aí, rápido!" : "Hmm, o que tem de bom hoje?");
       row.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   });
@@ -7395,13 +8892,13 @@
       var f = FOODS[btn.getAttribute("data-food")];
       if (tama.sleeping) return;
       if (tama.coins < f.price) {
-        soraSay("Faltam moedas ♪… brinca num minigame comigo que a gente ganha!", "shake-no");
+        soraSay("Faltam moedas ♪ Bora ganhar num minigame?", "shake-no");
         soraActionSprite("bravo", 1500);
         buzz([16, 40, 16]);
         return;
       }
       if (tama.food > 92) {
-        soraSay("Barriga cheia demais! Guarda pra depois, tá?", "shake-no");
+        soraSay("Barriga cheia! Guarda pra depois, tá?", "shake-no");
         soraActionSprite("tonto", 1500);
         return;
       }
@@ -7412,6 +8909,7 @@
       ensureCtx();
       [659.25, 783.99, 1046.5].forEach(function (fq, i) { tone(fq, 0.22, "triangle", 0.08, i * 0.1); });
       spawnHearts(6, "♪", "#e8542f");
+      spawnLcdFx(["♪", "♥", "♫"], false);
       soraSay(f.say, "bounce");
       soraActionSprite("comendo", 2800);
       buzz(16);
@@ -7422,7 +8920,7 @@
   $("careBathBtn").addEventListener("click", function () {
     if (tama.sleeping) return;
     if (tama.clean > 92) {
-      soraSay("Já estou limpinho e cheirando a fita nova!", "shake-no");
+      soraSay("Já estou limpinho, cheirando a fita nova!", "shake-no");
       soraActionSprite("pulando", 1400);
       return;
     }
@@ -7432,7 +8930,8 @@
     ensureCtx();
     [1046.5, 1318.5, 1568].forEach(function (fq, i) { tone(fq, 0.2, "sine", 0.06, i * 0.11); });
     spawnHearts(10, "○", "#2e7da4");
-    soraSay("Banho de gato tocador: espuma nos carretéis, mas valeu. Limpinho!", "bounce");
+    spawnLcdFx(["○", "◌", "○"], true);
+    soraSay("Espuma nos carretéis… mas estou limpinho!", "bounce");
     soraActionSprite("banho", 2800);
     buzz([12, 40, 12]);
     gainXp(4);
@@ -7443,10 +8942,10 @@
     ensureCtx();
     tone(tama.sleeping ? 392 : 783.99, 0.3, "sine", 0.07);
     if (tama.sleeping) {
-      soraSay("Boa noite… rebobina meus sonhos, tá? Zzz…");
+      soraSay("Boa noite… rebobina meus sonhos? Zzz…");
     } else {
       tama.happy = clampStat(tama.happy + 3);
-      soraSay("Acordei! Que horas são? Hora de brincar ♪", "bounce");
+      soraSay("Acordei! Hora de brincar ♪", "bounce");
       soraMeow();
     }
     buzz(14);
@@ -7545,7 +9044,7 @@
       var leveled = gainXp(xp);
       if (!leveled) {
         soraActionSprite(score >= 60 ? "apaixonado" : "pulando", 2400);
-        soraSay(score >= 150 ? "Uau! Você é um maestro! Brincar com você é o melhor ♪"
+        soraSay(score >= 150 ? "Uau, maestro! Você arrasou ♪"
           : score >= 60 ? "Mandou bem! Adorei brincar com você ♪"
           : "Foi divertido! Na próxima a gente faz mais pontos.", "bounce");
       }
@@ -7562,7 +9061,7 @@
       return;
     }
     if (tama.energy < 12) {
-      soraSay("Estou sem energia pra brincar… um cochilo ou uma comidinha me levantam!", "shake-no");
+      soraSay("Sem energia… um cochilo me levanta!", "shake-no");
       soraActionSprite("tonto", 1800);
       $("mascotSheet").scrollIntoView({ behavior: "smooth", block: "center" });
       buzz([16, 40, 16]);
@@ -7704,7 +9203,7 @@
         $("memoryStatus").textContent = "Ops, era outra nota!";
         tone(196, 0.45, "sawtooth", 0.08);
         buzz([30, 40, 30]);
-        soraSay("Quase! Minha melodia era traiçoeira mesmo. Tenta de novo?", "shake-no");
+        soraSay("Quase! Minha melodia era traiçoeira…", "shake-no");
         soraActionSprite("chorando", 1800);
         miniLater(function () { finishMiniGame(true); }, 950);
       }
@@ -7943,6 +9442,9 @@
       t.setAttribute("aria-checked", String(videoOn));
     });
     gameScreen.classList.toggle("video-on", videoOn);
+    var rt = $("retroToggle");
+    if (rt) { rt.classList.toggle("on", retroOn); rt.setAttribute("aria-checked", String(retroOn)); }
+    document.body.classList.toggle("retro-on", retroOn);
     syncPaceUI();
   }
   function toggleSound() {
@@ -7958,6 +9460,14 @@
   }
   $("soundToggle").addEventListener("click", toggleSound);
   $("menuSoundToggle").addEventListener("click", toggleSound);
+  $("retroToggle").addEventListener("click", function () {
+    retroOn = !retroOn;
+    syncSettings();
+    saveGame();
+    ensureCtx(); tone(retroOn ? 659.25 : 440, 0.12, "square", 0.05);
+    buzz(12);
+    toast(retroOn ? "Imersão retrô ligada 📺" : "Imersão retrô desligada");
+  });
   videoToggle.addEventListener("click", toggleVideo);
   $("menuVideoToggle").addEventListener("click", toggleVideo);
 
@@ -8361,9 +9871,9 @@
         v: 1, savedAt: Date.now(),
         difficulty: difficulty, gameMode: gameMode,
         noteSpeed: noteSpeed, offsetMs: offsetMs,
-        soundOn: soundOn, videoOn: videoOn, crtOn: crtOn,
+        soundOn: soundOn, videoOn: videoOn, crtOn: crtOn, retroOn: retroOn,
         cassetteTheme: cassetteTheme, unlockedThemes: unlockedThemes,
-        tvTheme: tvTheme,
+        tvTheme: tvTheme, soraTheme: soraTheme,
         runHistory: runHistory, records: records, lastResult: lastResult,
         tama: tama
       }));
@@ -8383,11 +9893,13 @@
           if (typeof d.soundOn === "boolean") soundOn = d.soundOn;
           if (typeof d.videoOn === "boolean") videoOn = d.videoOn;
           if (typeof d.crtOn === "boolean") crtOn = d.crtOn;
+          if (typeof d.retroOn === "boolean") retroOn = d.retroOn;
           if (d.unlockedThemes && typeof d.unlockedThemes === "object") {
             THEMES.forEach(function (t) { if (d.unlockedThemes[t.id]) unlockedThemes[t.id] = true; });
           }
           if (d.cassetteTheme && unlockedThemes[d.cassetteTheme]) cassetteTheme = d.cassetteTheme;
           if (d.tvTheme && tvThemeById(d.tvTheme).id === d.tvTheme) tvTheme = d.tvTheme;
+          if (d.soraTheme && soraThemeById(d.soraTheme).id === d.soraTheme) soraTheme = d.soraTheme;
           if (d.runHistory && typeof d.runHistory === "object") {
             ["finished", "zenFinished", "desafioFinished", "bestRankIdx"].forEach(function (k) {
               if (isFinite(d.runHistory[k])) runHistory[k] = d.runHistory[k];
@@ -8481,6 +9993,19 @@
   wrapEl.setAttribute("data-theme", cassetteTheme);
   syncChromeColor();
   applyTvTheme();
+  applySoraTheme();
+  document.querySelectorAll("[data-sora-theme-btn]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-sora-theme-btn");
+      if (soraThemeById(id).id !== id) return;
+      soraTheme = id;
+      applySoraTheme();
+      saveGame();
+      tone(1318.5, 0.09, "square", 0.045);
+      buzz(10);
+      toast("Tema " + soraThemeById(id).name + " no cantinho 🎨");
+    });
+  });
   updateThemeUI();
   updateTvThemeUI();
   updateHud();
@@ -8515,5 +10040,6 @@
   });
 })();
 </script>
+<div id="retroOverlay" aria-hidden="true"></div>
 </body>
 </html>
