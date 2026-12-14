@@ -26,6 +26,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png sora-512.webp _site/
+          cp -r sora-sprites _site/
       - uses: actions/configure-pages@v5
         with:
           enablement: true
