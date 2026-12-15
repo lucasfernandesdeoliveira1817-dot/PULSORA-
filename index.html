@@ -5338,7 +5338,7 @@
 
     <div class="menu-label"><span>MEMÓRIA</span></div>
     <div class="page-card">
-      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes, o Sora e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>PULSORA v1.1.4</b> · Cantinho na TV, visual VHS e música em segundo plano.</p>
+      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes, o Sora e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>PULSORA v1.1.5</b> · Música em segundo plano corrigida e botão voltar.</p>
       <button class="big-btn" id="wipeSaveBtn" style="width:100%;margin-top:12px">APAGAR MEMÓRIA</button>
     </div>
 
@@ -5679,10 +5679,6 @@
     </div>
     <p class="theme-hint" id="tvThemeHint"></p>
 
-    <div class="menu-label tv-theme-label"><span>TAMAGOTCHI DO SORA</span><span class="diff-hint">5 temas</span></div>
-    <p class="tv-theme-sub">Muda as cores do cantinho e do aparelhinho do Sora.</p>
-    <div id="soraThemeSettingsBody"></div>
-
     <button class="big-btn green page-done" id="themesPageDone">VOLTAR AO MENU</button>
     <p class="menu-foot">O tema da fita muda as cores do menu, do player e do palco · o tema da TV muda a moldura do CRT · tudo fica salvo neste aparelho</p>
   </section>
@@ -5802,15 +5798,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12.5" rx="2.5" fill="#c98a4b"/><rect x="5.5" y="9" width="13" height="4.6" rx="2.3" fill="#8a5a28"/><circle cx="8.2" cy="11.3" r="1.7" fill="#f7e3c2"/><circle cx="15.8" cy="11.3" r="1.7" fill="#f7e3c2"/><circle cx="12" cy="16.2" r="1.1" fill="#6e4416"/></svg>
         <span class="f-name">Biscoito de fita</span><span class="f-desc">barriga +25 · alegria +12</span><span class="f-price">12 ♪</span>
       </button>
-    </div>
-
-    <div class="menu-label"><span>TEMA DO CANTINHO</span><span class="diff-hint">personalize a página</span></div>
-    <div class="sora-theme-row" role="group" aria-label="Tema da página do Sora">
-      <button class="sora-theme-btn sel" data-sora-theme-btn="rosa" aria-pressed="true"><span class="st-swatch" aria-hidden="true"></span>AMARELO ROSA</button>
-      <button class="sora-theme-btn" data-sora-theme-btn="menta" aria-pressed="false"><span class="st-swatch" aria-hidden="true"></span>VERDE MENTA</button>
-      <button class="sora-theme-btn" data-sora-theme-btn="lilas" aria-pressed="false"><span class="st-swatch" aria-hidden="true"></span>LILÁS SONHO</button>
-      <button class="sora-theme-btn" data-sora-theme-btn="ceu" aria-pressed="false"><span class="st-swatch" aria-hidden="true"></span>AZUL CÉU</button>
-      <button class="sora-theme-btn" data-sora-theme-btn="noite" aria-pressed="false"><span class="st-swatch" aria-hidden="true"></span>NOITE NEON</button>
     </div>
 
     <div class="menu-label"><span>MINIGAMES COM O SORA</span><span class="diff-hint">moedas ♪ + XP</span></div>
@@ -8131,8 +8118,12 @@
   }
 
   // ---------- telas ----------
+  var navFromPop = false;
   function showScreen(name) {
     if (name !== "player" && playerIsFullscreen()) exitPlayerFullscreen();
+    if (!navFromPop && name !== screen) {
+      try { history.pushState({ pulsoraScreen: name }, ""); } catch (e) {}
+    }
     screen = name;
     menuScreen.classList.toggle("active", name === "menu");
     playerPageScreen.classList.toggle("active", name === "player");
@@ -8148,6 +8139,14 @@
     if (name === "game") { resize(); startDraw(); }
     else stopDraw();
   }
+
+  window.addEventListener("popstate", function (ev) {
+    var target = (ev.state && ev.state.pulsoraScreen) || "menu";
+    if (screen === "game" && target !== "game") pausePlayback();
+    navFromPop = true;
+    showScreen(target);
+    navFromPop = false;
+  });
 
   var DIFF_LABELS = { facil: "FÁCIL", normal: "NORMAL", dificil: "DIFÍCIL" };
 
