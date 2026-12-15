@@ -5338,7 +5338,7 @@
 
     <div class="menu-label"><span>MEMÓRIA</span></div>
     <div class="page-card">
-      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes, o Sora e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>PULSORA v1.1.9</b> · Segundo plano sem som duplicado e versão correta no Android.</p>
+      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes, o Sora e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>PULSORA v1.1.10</b> · Segundo plano sincronizado com o player.</p>
       <button class="big-btn" id="wipeSaveBtn" style="width:100%;margin-top:12px">APAGAR MEMÓRIA</button>
     </div>
 
@@ -7128,10 +7128,18 @@
     return mode === "demo" ? previewDemoPlaying : (!previewAudio.paused && !previewAudio.ended);
   }
   function applyPreviewVolume() {
+    // só a música de arquivo sai pelo player nativo; a demo toca na tela
+    var nativeSound = bgPlayOn && mode === "file" && !!nativeBridge();
     previewAudio.volume = previewVolume;
-    previewAudio.muted = previewMuted || (bgPlayOn && !!nativeBridge());
+    previewAudio.muted = previewMuted || nativeSound;
     previewVideo.muted = true; // vídeo é só imagem; o som sai pelo <audio>
-    if (previewGain && actx) previewGain.gain.value = (previewMuted || (bgPlayOn && nativeBridge())) ? 0 : previewVolume;
+    if (previewGain && actx) previewGain.gain.value = previewMuted ? 0 : previewVolume;
+    var nb = nativeBridge();
+    var nativeVol = previewMuted ? 0 : previewVolume;
+    if (nb && nb.setVolume && applyPreviewVolume._nativeVol !== nativeVol) {
+      applyPreviewVolume._nativeVol = nativeVol;
+      try { nb.setVolume(nativeVol); } catch (e) {}
+    }
     playerVolVal.textContent = Math.round(previewVolume * 100) + "%";
     playerMuteBtn.classList.toggle("on", previewMuted);
     playerMuteBtn.setAttribute("aria-pressed", String(previewMuted));
@@ -7443,17 +7451,28 @@
   }
 
   var nativePreparedId = null;
+  var nativeGeneration = 0; // pausar/parar/trocar invalida um preparo em andamento
   var bgPlayOn = true;
   try { bgPlayOn = localStorage.getItem("pulsora-bgplay") !== "0"; } catch (e) {}
   function nativeBridge() { return window.PulsoraNative || null; }
+  function nativePause() {
+    nativeGeneration++;
+    var nb = nativeBridge();
+    if (nb) { try { nb.pause(); } catch (e) {} }
+  }
   async function nativePlayCurrent() {
     var nb = nativeBridge();
     var it = playlist[playlistIndex];
     if (!bgPlayOn || !nb || !it || it.kind !== "file" || !it.file) return false;
+    var gen = ++nativeGeneration;
     try {
       if (nativePreparedId !== it.id) {
         nb.begin(it.name || "musica");
         var buf = new Uint8Array(await it.file.arrayBuffer());
+        // pausou, parou, entrou no jogo ou trocou de música enquanto preparava:
+        // não começa a tocar sozinho depois
+        if (gen !== nativeGeneration || !bgPlayOn || !previewWantedPlaying ||
+            playlist[playlistIndex] !== it) return false;
         var CH = 262144;
         for (var off = 0; off < buf.length; off += CH) {
           var part = buf.subarray(off, Math.min(buf.length, off + CH));
@@ -7479,6 +7498,7 @@
     if (!hasPreview()) { toast("Escolha uma música primeiro"); return; }
     tvTuningBurst(true);
     if (mode === "demo") {
+      nativePause(); // a demo toca na tela; nada do nativo por cima
       if (previewDemoOffset >= previewDuration() - 0.05) previewDemoOffset = 0;
       startPreviewDemo();
       updatePlayerUI();
@@ -7500,13 +7520,15 @@
     } else {
       previewAudio.pause();
       previewVideo.pause();
-      if (nativeBridge()) nativeBridge().pause();
+      nativePause();
     }
     updatePlayerUI();
   }
   function stopPreview() {
     previewWantedPlaying = false;
-    // para a prévia e volta ao começo (ao trocar de música ou entrar no jogo)
+    // para a prévia e volta ao começo (ao trocar de música ou entrar no jogo);
+    // o som nativo para junto, senão continua tocando por cima do jogo
+    nativePause();
     stopPreviewDemo();
     previewDemoOffset = 0;
     if (!previewAudio.paused) previewAudio.pause();
@@ -7524,6 +7546,11 @@
     } else {
       try { previewAudio.currentTime = t; } catch (e) {}
       try { previewVideo.currentTime = t; } catch (e) {}
+      // com o 2º PLANO ligado quem toca é o nativo: ele pula junto
+      var nb = nativeBridge(), it = playlist[playlistIndex];
+      if (bgPlayOn && nb && it && nativePreparedId === it.id) {
+        try { nb.seek(t); } catch (e) {}
+      }
     }
     updatePlayerProgress();
   }
@@ -9527,12 +9554,18 @@
     try { localStorage.setItem("pulsora-bgplay", bgPlayOn ? "1" : "0"); } catch (e) {}
     syncBgBtn();
     if (bgPlayOn) {
-      previewAudio.muted = !!nativeBridge();
+      applyPreviewVolume();
       if (previewWantedPlaying) nativePlayCurrent();
       toast("Segundo plano ligado 🎧");
     } else {
-      if (nativeBridge()) nativeBridge().pause();
-      previewAudio.muted = false;
+      // a tela continua do mesmo ponto em que o nativo estava
+      var nb = nativeBridge(), it = playlist[playlistIndex];
+      if (nb && it && nativePreparedId === it.id) {
+        try { previewAudio.currentTime = nb.position(); } catch (e) {}
+        try { previewVideo.currentTime = previewAudio.currentTime; } catch (e) {}
+      }
+      nativePause();
+      applyPreviewVolume();
       toast("Segundo plano desligado");
     }
   });
