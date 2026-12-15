@@ -4396,6 +4396,713 @@
     #mascotPageScreen:has(.mascot-sheet.sleeping)::before,
     #mascotPageScreen:has(.mascot-sheet.sleeping)::after { animation: none; }
   }
+
+  /* ===== Cantinho novo: TV de tubo com a casinha do Sora ===== */
+  #mascotPageScreen .tama-device,
+  #mascotPageScreen .tama-chain { display: none; }
+  #mascotPageScreen .mascot-sheet {
+    position: relative;
+    margin: 34px auto 6px;
+    width: min(94%, 420px);
+    aspect-ratio: 1 / 1.02;
+    border-radius: 34px;
+    background:
+      linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,0) 40%),
+      repeating-linear-gradient(92deg, rgba(255,220,180,.05) 0 2px, rgba(255,220,180,0) 2px 8px),
+      radial-gradient(ellipse at center, #4a3423 0%, #2e1f14 62%, #170f08 100%);
+    border: 4px solid #120b06;
+    box-shadow:
+      inset 0 2px 0 rgba(255,230,200,.25),
+      inset 0 -8px 18px rgba(0,0,0,.55),
+      0 10px 0 rgba(20,12,6,.55),
+      0 22px 34px rgba(60,40,20,.35);
+  }
+  /* antena */
+  #mascotPageScreen .mascot-sheet::after {
+    content: ""; position: absolute; left: 50%; top: -52px; z-index: -1;
+    width: 190px; height: 60px; transform: translateX(-50%);
+    background:
+      linear-gradient(58deg, transparent 49.4%, #6b6f76 49.4% 50.6%, transparent 50.6%),
+      linear-gradient(-58deg, transparent 49.4%, #6b6f76 49.4% 50.6%, transparent 50.6%);
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,.3));
+  }
+  #mascotPageScreen .tama-brand {
+    display: block; position: absolute; left: 0; right: 0; bottom: 3.2%;
+    text-align: center; font-family: Anton, sans-serif; letter-spacing: 4px;
+    color: #e8d9b8; font-size: 17px; text-shadow: 0 2px 0 rgba(0,0,0,.6);
+  }
+  #mascotPageScreen .tama-led {
+    display: block; position: absolute; right: 7%; bottom: 4.6%;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #ff3b30; box-shadow: 0 0 10px rgba(255,59,48,.95);
+  }
+  /* tela da TV: casinha do Sora */
+  #mascotPageScreen .mascot-photo-btn {
+    left: 7%; margin-left: 0; top: 6.5%;
+    width: 86%; height: 76%;
+    border-radius: 46px / 54px;
+    overflow: hidden;
+    background:
+      repeating-linear-gradient(0deg, rgba(30,20,10,.13) 0 1px, rgba(30,20,10,0) 1px 4px),
+      repeating-linear-gradient(90deg, rgba(255,60,60,.05) 0 1px, rgba(60,255,120,.04) 1px 2px, rgba(60,90,255,.05) 2px 3px),
+      radial-gradient(ellipse at center, rgba(0,0,0,0) 58%, rgba(0,0,0,.42) 100%),
+      linear-gradient(#f6d9a8 0 62%, #c98d5a 62% 64%, #a96f3f 64% 100%);
+    box-shadow:
+      inset 0 0 0 3px rgba(0,0,0,.55),
+      inset 0 0 44px rgba(60,35,10,.55),
+      0 0 0 2px rgba(255,230,190,.18);
+    display: grid; place-items: end center;
+  }
+  #mascotPageScreen .lcd-scene { display: block; }
+  #mascotPageScreen .lcd-scene::before {
+    content: "♪ SORA"; left: 6%; top: 7%;
+    background: rgba(255,248,235,.92); color: #8a4d6e;
+    border: 2.5px solid rgba(122,47,71,.85);
+  }
+  #mascotPageScreen .lcd-scene::after {
+    content: ""; left: auto; right: 7%; top: 6%;
+    width: 64px; height: 64px; border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 42%, #fff3b0 0 30%, rgba(255,243,176,0) 31%),
+      linear-gradient(#9fd8ef, #dff4ff);
+    border: 4px solid #8a5a33;
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.5);
+  }
+  #mascotPageScreen .mascot-photo {
+    width: 62%; height: auto; margin-bottom: 4%;
+    filter: saturate(1.05) contrast(1.04) drop-shadow(0 8px 8px rgba(80,50,20,.4));
+  }
+  #mascotPageScreen .mascot-sheet.sleeping .mascot-photo-btn {
+    background:
+      repeating-linear-gradient(0deg, rgba(20,20,60,.16) 0 1px, rgba(20,20,60,0) 1px 4px),
+      radial-gradient(ellipse at center, rgba(0,0,0,0) 52%, rgba(0,0,20,.55) 100%),
+      linear-gradient(#3d4470 0 62%, #2c3157 62% 64%, #232847 64% 100%);
+  }
+  #mascotPageScreen .mascot-bubble {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    bottom: -64px; width: min(92%, 360px); z-index: 7;
+  }
+  #mascotPageScreen .mascot-sheet { margin-bottom: 78px; }
+  /* botões físicos viram botões da TV */
+  #mascotPageScreen .device-btn {
+    top: auto; bottom: 2.2%; width: 34px; height: 34px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #5a5e66, #23252a 72%);
+    border: 2px solid #0c0d10;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.35), 0 4px 0 rgba(0,0,0,.6);
+  }
+  #mascotPageScreen .device-btn[data-device-btn="feed"] { left: 10%; }
+  #mascotPageScreen .device-btn[data-device-btn="pet"] { left: 21%; top: auto; }
+  #mascotPageScreen .device-btn[data-device-btn="bath"] { left: 32%; }
+  /* cuidados viram controle remoto */
+  #mascotPageScreen .care-grid {
+    background: linear-gradient(165deg, #34373e, #17181d);
+    border: 3px solid #0b0c0f; border-radius: 34px;
+    padding: 16px 14px; gap: 12px;
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.22),
+      inset 0 -8px 16px rgba(0,0,0,.6),
+      0 8px 0 rgba(10,10,14,.55),
+      0 18px 28px rgba(0,0,0,.3);
+  }
+  #mascotPageScreen .care-btn {
+    border-radius: 999px; border: 2px solid rgba(0,0,0,.55);
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.45),
+      inset 0 -3px 0 rgba(0,0,0,.35),
+      0 5px 0 rgba(0,0,0,.65);
+    color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.5);
+  }
+  #mascotPageScreen .care-btn:active {
+    transform: translateY(4px);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.3), 0 1px 0 rgba(0,0,0,.65);
+  }
+  #mascotPageScreen .care-btn[data-care="sleep"] {
+    background: radial-gradient(circle at 35% 30%, #ff7a6e, #c81e12 75%);
+  }
+
+  #mascotPageScreen .lcd-scene { background: transparent; }
+  #mascotPageScreen .lcd-scene::before { width: auto; height: auto; padding: 3px 8px; font-size: 13px; }
+  #mascotPageScreen .tama-brand { z-index: 6; }
+  #mascotPageScreen .mascot-sheet::after { top: -40px; height: 46px; }
+
+  #mascotPageScreen .tama-brand { top: auto; }
+  #mascotPageScreen .lcd-scene::before { right: auto; }
+
+  /* controle remoto de verdade: botões deitados, 2x2 */
+  #mascotPageScreen .care-grid {
+    grid-template-columns: 1fr 1fr;
+    border-radius: 40px;
+    padding: 20px 18px 22px;
+    gap: 14px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255,255,255,.14), rgba(255,255,255,0) 55%),
+      linear-gradient(170deg, #3a3e47, #141519 70%);
+  }
+  #mascotPageScreen .care-btn {
+    min-height: 74px;
+    border-radius: 24px;
+    flex-direction: row;
+    gap: 8px;
+    font-size: 15px;
+    letter-spacing: .4px;
+    padding: 10px 8px;
+  }
+  #mascotPageScreen .care-btn svg { width: 24px; height: 24px; flex: none; }
+  #mascotPageScreen .care-btn small { display: none; }
+  #mascotPageScreen .care-btn[data-care="feed"] { background: linear-gradient(#ff9a66, #e8542f); }
+  #mascotPageScreen .care-btn[data-care="pet"] { background: linear-gradient(#ff8fb8, #d63a6e); }
+  #mascotPageScreen .care-btn[data-care="bath"] { background: linear-gradient(#6fc6e2, #2e7da4); }
+  /* comidinhas com profundidade de tecla */
+  #mascotPageScreen .food-btn {
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.6),
+      inset 0 -3px 0 rgba(0,0,0,.18),
+      0 6px 0 rgba(90,60,30,.45),
+      0 10px 16px rgba(0,0,0,.18);
+    transition: transform .07s ease, box-shadow .07s ease;
+  }
+  #mascotPageScreen .food-btn:active {
+    transform: translateY(5px);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.4), 0 1px 0 rgba(90,60,30,.45);
+  }
+
+  /* cartões de status em VHS com profundidade */
+  #mascotPageScreen .tstat-pet {
+    border-radius: 18px;
+    background:
+      linear-gradient(165deg, rgba(255,255,255,.75), rgba(255,255,255,0) 45%),
+      linear-gradient(#fdf6e3, #f3e5c3);
+    border: 3px solid #4a3428;
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.9),
+      inset 0 -4px 0 rgba(120,85,40,.28),
+      inset 2px 0 0 rgba(255,255,255,.4),
+      inset -2px 0 0 rgba(120,85,40,.18),
+      0 7px 0 rgba(74,52,40,.85),
+      0 13px 20px rgba(60,40,20,.28);
+  }
+  #mascotPageScreen .tstat-pet .ts-ico {
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.55),
+      inset 0 -3px 0 rgba(0,0,0,.28),
+      0 4px 0 rgba(0,0,0,.35);
+  }
+  #mascotPageScreen .tstat-pet .ts-bar {
+    box-shadow: inset 0 3px 6px rgba(60,40,20,.4), inset 0 -1px 0 rgba(255,255,255,.6);
+    border: 2px solid rgba(74,52,40,.55);
+  }
+  #mascotPageScreen .tama-hud > div {
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.8),
+      inset 0 -4px 0 rgba(120,85,40,.25),
+      0 6px 0 rgba(74,52,40,.8),
+      0 11px 18px rgba(60,40,20,.25);
+  }
+
+  /* casinha fixa na TV: quem anda é só o Sora */
+  #mascotPageScreen .mascot-photo-btn { transition: none; }
+  #mascotPageScreen .mascot-photo-btn.walk-left,
+  #mascotPageScreen .mascot-photo-btn.walk-right { transform: none; }
+  #mascotPageScreen .mascot-photo { transition: transform 2.1s ease-in-out; }
+  #mascotPageScreen .mascot-photo-btn.walk-left .mascot-photo { transform: translateX(-34%); }
+  #mascotPageScreen .mascot-photo-btn.walk-right .mascot-photo { transform: translateX(34%); }
+
+  /* TV e cenário mais caprichados, sem nome na TV */
+  #mascotPageScreen .tama-brand { display: none; }
+  #mascotPageScreen .mascot-sheet {
+    background:
+      linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,0) 38%),
+      repeating-linear-gradient(92deg, rgba(255,220,180,.07) 0 2px, rgba(255,220,180,0) 2px 9px),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.12) 0 1px, rgba(0,0,0,0) 1px 6px),
+      radial-gradient(ellipse at center, #5a3d26 0%, #36220f 60%, #1a0f06 100%);
+  }
+  /* grade do alto-falante */
+  #mascotPageScreen .tama-chain {
+    display: block; position: absolute; right: 6%; bottom: 2.4%;
+    width: 74px; height: 30px; border-radius: 8px;
+    background-image: radial-gradient(circle, rgba(0,0,0,.75) 2.2px, rgba(255,230,190,.18) 2.6px, transparent 3.2px);
+    background-size: 10px 10px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,.6);
+  }
+  /* casinha detalhada */
+  #mascotPageScreen .mascot-photo-btn {
+    background:
+      repeating-linear-gradient(0deg, rgba(30,20,10,.12) 0 1px, rgba(30,20,10,0) 1px 4px),
+      repeating-linear-gradient(90deg, rgba(255,60,60,.05) 0 1px, rgba(60,255,120,.04) 1px 2px, rgba(60,90,255,.05) 2px 3px),
+      radial-gradient(ellipse 46% 13% at 50% 93%, rgba(214,90,110,.85) 58%, rgba(214,90,110,0) 60%),
+      radial-gradient(ellipse 40% 10% at 50% 93%, rgba(255,214,190,.9) 55%, rgba(255,214,190,0) 57%),
+      repeating-linear-gradient(90deg, rgba(90,50,20,.35) 0 2px, rgba(90,50,20,0) 2px 46px),
+      linear-gradient(#8a5a33 0 3%, rgba(138,90,51,0) 3%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.16) 0 6px, rgba(255,255,255,0) 6px 12px),
+      linear-gradient(#f8e2b8 0 60%, #d9a86c 60% 62.5%, #b57e46 62.5% 100%);
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 62.5%, 0 60%, 0 0, 0 0;
+    background-size: auto, auto, auto, auto, 100% 37.5%, 100% 6%, 100% 60%, auto;
+    background-repeat: repeat, repeat, no-repeat, no-repeat, repeat-x, no-repeat, repeat, no-repeat;
+  }
+  #mascotPageScreen .lcd-scene::before {
+    content: "♪"; font-size: 20px; padding: 8px 13px;
+    background: linear-gradient(#fff8eb, #ffe3ec);
+    border-radius: 6px; transform: rotate(-5deg);
+    box-shadow: 0 4px 8px rgba(90,50,20,.35);
+  }
+  #mascotPageScreen .lcd-scene::after {
+    width: 78px; height: 78px;
+    background:
+      radial-gradient(circle at 50% 40%, #fff3b0 0 26%, rgba(255,243,176,0) 27%),
+      radial-gradient(ellipse 30px 12px at 32% 68%, rgba(255,255,255,.95) 60%, rgba(255,255,255,0) 61%),
+      radial-gradient(ellipse 36px 14px at 66% 76%, rgba(255,255,255,.9) 60%, rgba(255,255,255,0) 61%),
+      linear-gradient(#8fd0ee, #e2f6ff);
+    border: 5px solid #7a4a26;
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.55), 0 5px 10px rgba(90,50,20,.3);
+  }
+  #mascotPageScreen .tama-chain { top: auto; left: auto; }
+
+  /* TV cinza retrô com adesivos, tipo referência */
+  #mascotPageScreen .mascot-sheet {
+    border-radius: 26px;
+    border: 4px solid #555b63;
+    background:
+      radial-gradient(circle 17px at 12% 96%, #ffd23f 58%, rgba(255,210,63,0) 60%),
+      radial-gradient(circle 13px at 24% 97%, #e8542f 58%, rgba(232,84,47,0) 60%),
+      radial-gradient(ellipse 30px 17px at 88% 95%, #2e7da4 58%, rgba(46,125,164,0) 60%),
+      radial-gradient(circle 11px at 93% 8%, #d63a6e 58%, rgba(214,58,110,0) 60%),
+      linear-gradient(160deg, rgba(255,255,255,.35), rgba(255,255,255,0) 42%),
+      linear-gradient(#c9ced6, #9aa1ab 55%, #767e89);
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.7),
+      inset 0 -10px 20px rgba(40,45,55,.45),
+      0 12px 0 #5a3a22,
+      0 26px 36px rgba(30,30,40,.4);
+  }
+  #mascotPageScreen .mascot-photo-btn {
+    border-radius: 30px / 38px;
+    box-shadow:
+      inset 0 0 0 4px rgba(20,22,28,.75),
+      inset 0 0 44px rgba(60,35,10,.55),
+      0 0 0 3px rgba(255,255,255,.35);
+  }
+  #mascotPageScreen .device-btn {
+    background: radial-gradient(circle at 35% 30%, #e8ecf1, #8b939e 75%);
+    border-color: #4c525b;
+  }
+  #mascotPageScreen .tama-chain {
+    background-image: radial-gradient(circle, rgba(30,34,42,.8) 2px, rgba(255,255,255,.35) 2.5px, transparent 3px);
+  }
+
+  /* página refeita com a foto da TV retrô */
+  #mascotPageScreen .mascot-sheet {
+    width: min(100%, 460px);
+    aspect-ratio: 576 / 1024;
+    margin: 10px auto 84px;
+    border: none; border-radius: 22px;
+    background: url("sora-tv.webp") center / cover no-repeat;
+    box-shadow: 0 18px 34px rgba(30,25,20,.4);
+  }
+  #mascotPageScreen .mascot-sheet::after,
+  #mascotPageScreen .tama-chain,
+  #mascotPageScreen .tama-led,
+  #mascotPageScreen .device-btn { display: none; }
+  #mascotPageScreen .mascot-photo-btn {
+    left: 18.05%; top: 33.5%;
+    width: 63.65%; height: 26.27%;
+    margin-left: 0;
+    border-radius: 6px;
+  }
+  #mascotPageScreen .mascot-photo { width: 54%; margin-bottom: 2%; }
+  #mascotPageScreen .mascot-bubble { bottom: -76px; }
+
+  /* fundo estante + TV separada por cima */
+  #mascotPageScreen .mascot-sheet {
+    aspect-ratio: 941 / 1672;
+    background: url("sora-shelf.webp") center / cover no-repeat;
+  }
+  #mascotPageScreen .tama-device {
+    display: block; position: absolute; z-index: 2;
+    left: 4%; top: 31%; width: 92%;
+    content: url("sora-tv2.webp");
+    filter: drop-shadow(0 14px 18px rgba(0,0,0,.45));
+    animation: none;
+  }
+  #mascotPageScreen .mascot-photo-btn {
+    z-index: 3;
+    left: 16.4%; top: 35.3%;
+    width: 68%; height: 29.3%;
+    border-radius: 18px / 24px;
+  }
+  #mascotPageScreen .tama-device { inset: auto; height: auto; object-fit: fill; }
+  #mascotPageScreen .tama-device { left: 4%; top: 31%; right: auto; bottom: auto; }
+  #mascotPageScreen .mascot-photo-btn { left: 13.2%; width: 73.6%; }
+
+  /* fundo da estante preenchendo a página inteira */
+  #mascotPageScreen {
+    background-image: url("sora-shelf.webp");
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+  }
+  #mascotPageScreen .mascot-sheet {
+    background: none;
+    box-shadow: none;
+    aspect-ratio: auto;
+    height: 58vh;
+    min-height: 420px;
+    width: min(100%, 460px);
+  }
+  #mascotPageScreen .tama-device {
+    left: 3%; top: 6%; width: 94%;
+  }
+  #mascotPageScreen .mascot-photo-btn {
+    left: 15.5%; top: 13.5%;
+    width: 69%; height: 58%;
+  }
+  #mascotPageScreen .mascot-photo-btn { left: 18.5%; top: 11.5%; width: 63%; height: 43%; }
+  #mascotPageScreen .mascot-photo-btn { left: 14%; width: 72%; }
+
+  /* visual da página combinando com o fundo da estante */
+  #mascotPageScreen h2 {
+    color: #ffe9b8;
+    text-shadow: 0 3px 0 rgba(60,35,10,.85), 0 6px 14px rgba(0,0,0,.5);
+  }
+  #mascotPageScreen .player-back-btn {
+    background: linear-gradient(#8a5a33, #5f3a1e);
+    color: #ffe9b8; border: 3px solid #3a2113;
+    box-shadow: inset 0 2px 0 rgba(255,230,190,.5), 0 6px 0 rgba(40,22,8,.85), 0 10px 16px rgba(0,0,0,.4);
+  }
+  #mascotPageScreen .tama-hud > div,
+  #mascotPageScreen .tstat-pet {
+    background:
+      linear-gradient(165deg, rgba(255,255,255,.14), rgba(255,255,255,0) 45%),
+      linear-gradient(#2e5d4b, #1d4033);
+    border: 3px solid #5f3a1e;
+    color: #fdf3d8;
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.25),
+      inset 0 -4px 0 rgba(0,0,0,.35),
+      0 7px 0 rgba(58,33,19,.9),
+      0 13px 20px rgba(0,0,0,.4);
+  }
+  #mascotPageScreen .tl-lbl, #mascotPageScreen .tc-lbl,
+  #mascotPageScreen .xp-top, #mascotPageScreen .ts-name { color: #ffd9a0; }
+  #mascotPageScreen .tl-val, #mascotPageScreen .tc-val,
+  #mascotPageScreen .ts-val, #mascotPageScreen .xp-top b { color: #fff8e6; }
+  #mascotPageScreen .mascot-bubble {
+    background: linear-gradient(#fff8e6, #f3e2ba);
+    border: 3px solid #5f3a1e; color: #3a2a18;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.8), 0 7px 0 rgba(58,33,19,.85), 0 14px 22px rgba(0,0,0,.4);
+  }
+  #mascotPageScreen .care-grid {
+    background:
+      linear-gradient(170deg, rgba(255,255,255,.12), rgba(255,255,255,0) 40%),
+      linear-gradient(#6b4423, #42270f);
+    border: 3px solid #2b1808;
+    box-shadow:
+      inset 0 2px 0 rgba(255,230,190,.4),
+      inset 0 -8px 16px rgba(0,0,0,.5),
+      0 9px 0 rgba(35,19,6,.9),
+      0 20px 30px rgba(0,0,0,.45);
+  }
+  #mascotPageScreen .menu-label,
+  #mascotPageScreen .player-page-sub { color: #ffe9b8; text-shadow: 0 2px 6px rgba(0,0,0,.7); }
+  #mascotPageScreen .food-btn {
+    background: linear-gradient(#fff3d6, #ecd9ae);
+    border: 3px solid #5f3a1e;
+  }
+
+  #mascotPageScreen .tama-hud .tl-lbl, #mascotPageScreen .tama-hud .tc-lbl,
+  #mascotPageScreen .tama-hud .xp-top span, #mascotPageScreen .tstat-pet .ts-name { color: #ffd9a0 !important; }
+  #mascotPageScreen .tama-hud .tl-val, #mascotPageScreen .tama-hud .tc-val,
+  #mascotPageScreen .tama-hud .xp-top b, #mascotPageScreen .tstat-pet .ts-val { color: #fff8e6 !important; }
+  #mascotPageScreen .player-page-head h2 { color: #ffe9b8 !important; }
+
+  /* casinha preenchendo a tela da TV sem bordas brancas */
+  #mascotPageScreen .mascot-photo-btn {
+    left: 12.6%; top: 10.6%;
+    width: 74.8%; height: 45.5%;
+    border-radius: 22px / 30px;
+  }
+  #mascotPageScreen .mascot-photo-btn { left: 11.7%; width: 76.6%; }
+
+  /* dentro da TV: quarto retrô da imagem */
+  #mascotPageScreen .mascot-photo-btn {
+    background:
+      repeating-linear-gradient(0deg, rgba(20,30,40,.14) 0 1px, rgba(20,30,40,0) 1px 4px),
+      radial-gradient(ellipse at center, rgba(0,0,0,0) 60%, rgba(0,0,0,.35) 100%),
+      url("sora-room.webp") center 62% / cover no-repeat;
+  }
+  #mascotPageScreen .lcd-scene::before,
+  #mascotPageScreen .lcd-scene::after { display: none; }
+  #mascotPageScreen .mascot-sheet.sleeping .mascot-photo-btn {
+    background:
+      repeating-linear-gradient(0deg, rgba(10,10,50,.2) 0 1px, rgba(10,10,50,0) 1px 4px),
+      linear-gradient(rgba(20,25,80,.45), rgba(20,25,80,.45)),
+      url("sora-room.webp") center 62% / cover no-repeat;
+  }
+  #mascotPageScreen .mascot-photo { width: 37%; margin-bottom: 3%; }
+  #mascotPageScreen .mascot-photo-btn { border-radius: 4px; }
+  #mascotPageScreen .mascot-photo-btn { left: 10.4%; top: 9.6%; width: 79.2%; height: 47.4%; border-radius: 2px; }
+
+  /* TV por cima do quartinho, tela transparente */
+  #mascotPageScreen .tama-device { z-index: 4; pointer-events: none; }
+  #mascotPageScreen .mascot-photo-btn { z-index: 3; }
+  #mascotPageScreen .mascot-photo { margin-bottom: 9%; }
+
+  /* balão de fala ajustado ao novo cantinho */
+  #mascotPageScreen .mascot-bubble {
+    bottom: -58px;
+    width: min(86%, 330px);
+    padding: 12px 18px;
+    font-size: 19px;
+    line-height: 1.25;
+    border-radius: 22px;
+  }
+  #mascotPageScreen .mascot-bubble::before {
+    content: ""; display: block;
+    position: absolute; left: 50%; top: -11px;
+    width: 20px; height: 20px;
+    transform: translateX(-50%) rotate(45deg);
+    background: #fff3d6;
+    border-left: 3px solid #5f3a1e;
+    border-top: 3px solid #5f3a1e;
+    border-radius: 4px 0 0 0;
+  }
+  #mascotPageScreen .mascot-bubble { bottom: -26px; }
+  #mascotPageScreen .mascot-sheet { margin-bottom: 52px; }
+  #mascotPageScreen .mascot-bubble { bottom: 6px; z-index: 8; }
+  #mascotPageScreen .mascot-sheet { margin-bottom: 26px; }
+
+  /* balão no fluxo, colado na TV sem sobrepor os status */
+  #mascotPageScreen .mascot-bubble {
+    position: relative; bottom: auto; z-index: 8;
+    margin: -34px auto 14px;
+    height: auto; min-height: 0;
+  }
+  #mascotPageScreen .mascot-sheet { margin-bottom: 0; }
+
+  #mascotPageScreen .mascot-bubble {
+    margin: -86px auto 14px;
+    left: 50%; transform: translateX(-50%);
+    width: min(84%, 320px);
+  }
+  #mascotPageScreen .mascot-bubble { left: auto; transform: none; margin-left: auto; margin-right: auto; }
+
+  /* balão no meio, logo abaixo da TV */
+  #mascotPageScreen .mascot-bubble {
+    position: absolute;
+    left: 50%; top: auto; bottom: 4%;
+    transform: translateX(-50%);
+    margin: 0;
+    width: min(84%, 320px);
+  }
+
+  /* balão de fala fixo, sem flutuar */
+  #mascotPageScreen .mascot-sheet { animation: none; }
+  #mascotPageScreen .mascot-bubble { animation: none; }
+
+  /* balão totalmente fixo nas ações */
+  #mascotPageScreen .mascot-bubble {
+    height: 78px;
+    display: flex; align-items: center; justify-content: center;
+    animation: none !important;
+    transform: translateX(-50%) !important;
+  }
+  #mascotPageScreen .mascot-bubble.pop { animation: none !important; }
+
+  /* player: botões VHS preto e branco */
+  .player-controls {
+    background: linear-gradient(#2b2b2e, #171719);
+    border: 3px solid #000;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.14), inset 0 -10px 22px rgba(0,0,0,.7), 0 10px 24px rgba(0,0,0,.45);
+  }
+  .player-controls button {
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, rgba(255,255,255,0) 1px 4px),
+      linear-gradient(#55565c, #33343a 55%, #232428);
+    color: #fff;
+    border: 2px solid #0c0c0e;
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.4),
+      inset 0 -5px 0 rgba(0,0,0,.55),
+      0 6px 0 #0a0a0c,
+      0 11px 16px rgba(0,0,0,.5);
+    text-shadow: 0 2px 3px rgba(0,0,0,.8);
+  }
+  .player-controls button:active {
+    transform: translateY(5px);
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.3),
+      inset 0 -2px 0 rgba(0,0,0,.55),
+      0 1px 0 #0a0a0c,
+      0 4px 8px rgba(0,0,0,.5);
+  }
+  .player-controls button.on,
+  .player-controls button.playing-key {
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.06) 0 1px, rgba(0,0,0,0) 1px 4px),
+      linear-gradient(#ffffff, #d9d9de 55%, #b9bbc2);
+    color: #111;
+    text-shadow: none;
+    transform: translateY(4px);
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.9),
+      inset 0 -3px 0 rgba(0,0,0,.3),
+      0 2px 0 #0a0a0c,
+      0 6px 12px rgba(0,0,0,.5);
+  }
+
+  .player-controls button span, .player-controls button small { color: inherit; opacity: 1; }
+  .player-controls button#playerPlay {
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, rgba(255,255,255,0) 1px 4px),
+      linear-gradient(#55565c, #33343a 55%, #232428);
+    color: #fff;
+  }
+  .player-controls button#playerPlay.on {
+    background: linear-gradient(#ffffff, #d9d9de 55%, #b9bbc2);
+    color: #111;
+  }
+
+  /* cantinho preto e branco estilo VHS */
+  #mascotPageScreen h2, #mascotPageScreen .player-page-head h2 {
+    color: #fff !important;
+    text-shadow: 0 3px 0 #000, 0 6px 14px rgba(0,0,0,.6);
+  }
+  #mascotPageScreen .player-back-btn {
+    background: linear-gradient(#55565c, #2c2d31);
+    color: #fff; border: 2px solid #000;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.4), 0 6px 0 #0a0a0c, 0 10px 16px rgba(0,0,0,.5);
+  }
+  #mascotPageScreen .tama-hud > div,
+  #mascotPageScreen .tstat-pet {
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, rgba(255,255,255,0) 1px 4px),
+      linear-gradient(#3a3b40, #1d1e21);
+    border: 2px solid #000;
+    color: #fff;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.35), inset 0 -4px 0 rgba(0,0,0,.6), 0 7px 0 #0a0a0c, 0 13px 20px rgba(0,0,0,.5);
+  }
+  #mascotPageScreen .tama-hud .tl-lbl, #mascotPageScreen .tama-hud .tc-lbl,
+  #mascotPageScreen .tama-hud .xp-top span, #mascotPageScreen .tstat-pet .ts-name { color: #cfd0d6 !important; }
+  #mascotPageScreen .tama-hud .tl-val, #mascotPageScreen .tama-hud .tc-val,
+  #mascotPageScreen .tama-hud .xp-top b, #mascotPageScreen .tstat-pet .ts-val { color: #fff !important; }
+  #mascotPageScreen .mascot-bubble {
+    background: linear-gradient(#ffffff, #e3e3e8);
+    border: 2.5px solid #000; color: #111;
+    box-shadow: inset 0 2px 0 #fff, 0 7px 0 #0a0a0c, 0 14px 22px rgba(0,0,0,.5);
+  }
+  #mascotPageScreen .mascot-bubble::before {
+    background: #fff; border-left-color: #000; border-top-color: #000;
+  }
+  #mascotPageScreen .care-grid {
+    background: linear-gradient(#2b2b2e, #141416);
+    border: 3px solid #000;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.14), inset 0 -8px 16px rgba(0,0,0,.7), 0 9px 0 #0a0a0c, 0 20px 30px rgba(0,0,0,.5);
+  }
+  #mascotPageScreen .care-btn {
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, rgba(255,255,255,0) 1px 4px),
+      linear-gradient(#55565c, #33343a 55%, #232428) !important;
+    color: #fff !important;
+    border: 2px solid #000 !important;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.4), inset 0 -5px 0 rgba(0,0,0,.55), 0 6px 0 #0a0a0c, 0 11px 16px rgba(0,0,0,.5) !important;
+    text-shadow: 0 2px 3px rgba(0,0,0,.8);
+  }
+  #mascotPageScreen .care-btn:active {
+    transform: translateY(5px);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.3), 0 1px 0 #0a0a0c, 0 4px 8px rgba(0,0,0,.5) !important;
+  }
+  #mascotPageScreen .care-btn span, #mascotPageScreen .care-btn small { color: inherit; opacity: 1; }
+  #mascotPageScreen .food-btn {
+    background: linear-gradient(#55565c, #2c2d31);
+    border: 2px solid #000; color: #fff;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.35), 0 6px 0 #0a0a0c;
+  }
+  #mascotPageScreen .menu-label { color: #fff; }
+
+  /* hora de brincar preto e branco VHS */
+  #playPageScreen {
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, rgba(255,255,255,0) 1px 4px),
+      radial-gradient(ellipse at top, #3a3b40, #141416 70%);
+  }
+  #playPageScreen h2, #playPageScreen .player-page-head h2 {
+    color: #fff !important; text-shadow: 0 3px 0 #000, 0 6px 14px rgba(0,0,0,.6);
+  }
+  #playPageScreen .player-back-btn, #playPageScreen .big-btn, #playPageScreen .mini-btn {
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, rgba(255,255,255,0) 1px 4px),
+      linear-gradient(#55565c, #33343a 55%, #232428) !important;
+    color: #fff !important;
+    border: 2px solid #000 !important;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.4), inset 0 -5px 0 rgba(0,0,0,.55), 0 6px 0 #0a0a0c, 0 11px 16px rgba(0,0,0,.5) !important;
+    text-shadow: 0 2px 3px rgba(0,0,0,.8);
+  }
+  #playPageScreen .big-btn:active, #playPageScreen .mini-btn:active { transform: translateY(5px); }
+  #playPageScreen .menu-label, #playPageScreen .player-page-sub,
+  #playPageScreen .mini-msg, #playPageScreen .sticker-count { color: #e8e8ec; }
+  #playPageScreen .mini-stage, #playPageScreen .sticker-grid, #playPageScreen .play-coins {
+    background: linear-gradient(#2b2b2e, #171719);
+    border: 3px solid #000;
+    color: #fff;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.14), inset 0 -8px 18px rgba(0,0,0,.65), 0 9px 0 #0a0a0c, 0 18px 28px rgba(0,0,0,.45);
+  }
+  #playPageScreen .sticker-card {
+    background: linear-gradient(#45464d, #26272b);
+    border: 2px solid #000; color: #fff;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.3), 0 5px 0 #0a0a0c;
+  }
+
+  #playPageScreen .mini-card {
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, rgba(255,255,255,0) 1px 4px),
+      linear-gradient(#45464d, #26272b) !important;
+    border: 2px solid #000 !important; color: #fff !important;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.35), 0 6px 0 #0a0a0c, 0 11px 16px rgba(0,0,0,.5) !important;
+  }
+  #playPageScreen .mini-card.sel {
+    background: linear-gradient(#ffffff, #d9d9de) !important; color: #111 !important;
+    transform: translateY(4px);
+  }
+  #playPageScreen .mini-card small, #playPageScreen .mini-card span { color: inherit; opacity: .85; }
+  #playPageScreen .mini-arena {
+    background: linear-gradient(#2b2b2e, #171719) !important;
+    border: 3px solid #000 !important; color: #fff;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.14), 0 9px 0 #0a0a0c, 0 18px 28px rgba(0,0,0,.45) !important;
+  }
+  #playPageScreen .mini-stage { background: linear-gradient(#3a3b40, #1d1e21) !important; color: #fff; }
+  #playPageScreen .mini-msg, #playPageScreen .mini-msg b { color: #f2f2f5; }
+  #playPageScreen .mini-start {
+    background: linear-gradient(#ffffff, #d9d9de) !important; color: #111 !important;
+    border: 2px solid #000 !important;
+    box-shadow: inset 0 2px 0 #fff, 0 6px 0 #0a0a0c, 0 11px 16px rgba(0,0,0,.5) !important;
+  }
+  #playPageScreen .mini-foot button, #playPageScreen .mini-hud span {
+    background: linear-gradient(#55565c, #2c2d31) !important; color: #fff !important;
+    border: 2px solid #000 !important;
+  }
+
+  /* hora de brincar mais limpa */
+  #playPageScreen { background: #191a1c; }
+  #playPageScreen .mini-card, #playPageScreen .big-btn,
+  #playPageScreen .player-back-btn, #playPageScreen .mini-btn {
+    background: #26272b !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 4px 0 #0a0a0c !important;
+  }
+  #playPageScreen .mini-card.sel, #playPageScreen .mini-start {
+    background: #f4f4f6 !important;
+    box-shadow: inset 0 1px 0 #fff, 0 3px 0 #0a0a0c !important;
+  }
+  #playPageScreen .mini-arena, #playPageScreen .sticker-grid {
+    background: #202124 !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 5px 0 #0a0a0c !important;
+  }
+  #playPageScreen .mini-stage { background: #2b2c30 !important; }
+  #playPageScreen .play-coins { box-shadow: 0 4px 0 #0a0a0c; }
+
+  #playPageScreen .mini-card, #playPageScreen .mini-card * { color: #f4f4f6 !important; }
+  #playPageScreen .mini-card small { color: #b9bbc2 !important; }
+  #playPageScreen .mini-card.sel, #playPageScreen .mini-card.sel * { color: #141416 !important; }
+  #playPageScreen .mini-card.sel small { color: #55565c !important; }
+  #playPageScreen .mini-hud, #playPageScreen .mini-hud * { color: #f4f4f6 !important; }
 </style>
 
 <link rel="manifest" href="manifest.webmanifest" />
@@ -4631,7 +5338,7 @@
 
     <div class="menu-label"><span>MEMÓRIA</span></div>
     <div class="page-card">
-      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes, o Sora e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>PULSORA v1.1.3</b> · Botões com profundidade, 10 TVs e Sora mais vivo.</p>
+      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes, o Sora e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>PULSORA v1.1.4</b> · Cantinho na TV, visual VHS e música em segundo plano.</p>
       <button class="big-btn" id="wipeSaveBtn" style="width:100%;margin-top:12px">APAGAR MEMÓRIA</button>
     </div>
 
@@ -6746,7 +7453,9 @@
     }, 560);
     if (withSound) playTuningNoise();
   }
+  var previewWantedPlaying = false;
   function playPreview() {
+    previewWantedPlaying = true;
     if (!hasPreview()) { toast("Escolha uma música primeiro"); return; }
     tvTuningBurst(true);
     if (mode === "demo") {
@@ -6763,6 +7472,7 @@
     }
   }
   function pausePreview() {
+    previewWantedPlaying = false;
     if (mode === "demo") {
       previewDemoOffset = previewCurrent();
       stopPreviewDemo();
@@ -6773,6 +7483,7 @@
     updatePlayerUI();
   }
   function stopPreview() {
+    previewWantedPlaying = false;
     // para a prévia e volta ao começo (ao trocar de música ou entrar no jogo)
     stopPreviewDemo();
     previewDemoOffset = 0;
@@ -7876,6 +8587,17 @@
 
   document.addEventListener("visibilitychange", function () {
     if (document.hidden && state === "playing") pausePlayback();
+    // music player em segundo plano: o vídeo pausa, o áudio do mp4/mp3 continua
+    if (document.hidden) {
+      if (!previewVideo.paused) previewVideo.pause();
+      if (previewWantedPlaying && previewAudio.paused && !previewAudio.ended) {
+        var rp = previewAudio.play();
+        if (rp && rp.catch) rp.catch(function () {});
+      }
+      updateMediaSession();
+    } else {
+      syncPreviewVideo();
+    }
   });
 
   // ---------- carregar a música atual da fila ----------
@@ -9099,9 +9821,6 @@
         if (i >= text.length) clearInterval(soraTypeTimer);
       }, 16);
     }
-    bubble.classList.remove("pop");
-    void bubble.offsetWidth;
-    bubble.classList.add("pop");
     soraAnim(anim);
   }
   function soraGreet() {
