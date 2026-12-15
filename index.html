@@ -5338,7 +5338,7 @@
 
     <div class="menu-label"><span>MEMÓRIA</span></div>
     <div class="page-card">
-      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes, o Sora e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>PULSORA v1.1.6</b> · Correção de travamentos em segundo plano.</p>
+      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes, o Sora e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>PULSORA v1.1.7</b> · Player nativo em segundo plano.</p>
       <button class="big-btn" id="wipeSaveBtn" style="width:100%;margin-top:12px">APAGAR MEMÓRIA</button>
     </div>
 
@@ -7440,6 +7440,36 @@
     }, 560);
     if (withSound) playTuningNoise();
   }
+
+  var nativePreparedId = null;
+  function nativeBridge() { return window.PulsoraNative || null; }
+  async function nativePlayCurrent() {
+    var nb = nativeBridge();
+    var it = playlist[playlistIndex];
+    if (!nb || !it || it.kind !== "file" || !it.file) return false;
+    try {
+      if (nativePreparedId !== it.id) {
+        nb.begin(it.name || "musica");
+        var buf = new Uint8Array(await it.file.arrayBuffer());
+        var CH = 262144;
+        for (var off = 0; off < buf.length; off += CH) {
+          var part = buf.subarray(off, Math.min(buf.length, off + CH));
+          var bin = "";
+          for (var i = 0; i < part.length; i += 32768) {
+            bin += String.fromCharCode.apply(null, part.subarray(i, Math.min(part.length, i + 32768)));
+          }
+          nb.chunk(btoa(bin));
+        }
+        nativePreparedId = it.id;
+        nb.play(previewAudio.currentTime || 0);
+      } else {
+        nb.seek(previewAudio.currentTime || 0);
+        nb.resume();
+      }
+      previewAudio.volume = 0;
+      return true;
+    } catch (e) { return false; }
+  }
   var previewWantedPlaying = false;
   function playPreview() {
     previewWantedPlaying = true;
@@ -7454,6 +7484,7 @@
       previewVideo.loop = false;
       var p = previewAudio.play();
       if (p && p.catch) p.catch(function () { toast("Não consegui tocar a prévia agora"); });
+      nativePlayCurrent();
       syncPreviewVideo();
       updatePlayerUI();
     }
@@ -7466,6 +7497,7 @@
     } else {
       previewAudio.pause();
       previewVideo.pause();
+      if (nativeBridge()) nativeBridge().pause();
     }
     updatePlayerUI();
   }
@@ -8595,6 +8627,10 @@
       }
       updateMediaSession();
     } else {
+      var nb2 = nativeBridge();
+      if (nb2 && nativePreparedId !== null && previewWantedPlaying) {
+        try { previewAudio.currentTime = nb2.position(); } catch (e) {}
+      }
       syncPreviewVideo();
     }
   });
