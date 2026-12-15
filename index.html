@@ -5300,6 +5300,12 @@
           <span class="knob"></span>
         </button>
       </div>
+      <div class="setting-row light">
+        <span>Segundo plano<span class="row-note">música continua fora do app</span></span>
+        <button class="toggle on" id="bgToggle" role="switch" aria-checked="true" aria-label="Segundo plano ligado ou desligado">
+          <span class="knob"></span>
+        </button>
+      </div>
       <div class="setting-row light disabled" id="menuVideoRow">
         <span>Vídeo de fundo<span class="row-note">só com mp4</span></span>
         <button class="toggle on" id="menuVideoToggle" role="switch" aria-checked="true" aria-label="Vídeo de fundo ligado ou desligado" disabled>
@@ -5338,7 +5344,7 @@
 
     <div class="menu-label"><span>MEMÓRIA</span></div>
     <div class="page-card">
-      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes, o Sora e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>PULSORA v1.1.10</b> · Segundo plano sincronizado com o player.</p>
+      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes, o Sora e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>PULSORA v1.1.11</b> · Notificação de mídia e segundo plano nas configurações.</p>
       <button class="big-btn" id="wipeSaveBtn" style="width:100%;margin-top:12px">APAGAR MEMÓRIA</button>
     </div>
 
@@ -5431,7 +5437,6 @@
         <button id="playerStop" disabled aria-label="Parar e voltar ao começo" title="Parar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg><span class="btn-lbl">PARAR</span></button>
         <button id="playerLoop" disabled aria-label="Repetir: desligado. Toque para repetir a fila inteira" title="Repetir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg><span class="btn-lbl" id="playerLoopLabel">REPETIR · DESL</span><span class="rep-one" id="playerLoopOne" hidden>1</span></button>
         <button id="playerCrt" class="on" aria-pressed="true" aria-label="Filtro CRT fraco ligado. Toque para desligar" title="Filtro CRT fraco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg><span class="btn-lbl">CRT</span></button>
-        <button id="playerBg" class="on" aria-pressed="true" aria-label="Segundo plano ligado" title="Tocar em segundo plano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg><span class="btn-lbl" id="playerBgLabel">2º PLANO</span></button>
         <button id="playerFull" aria-pressed="false" aria-label="Ver o player em tela cheia" title="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg><span class="btn-lbl" id="playerFullLabel">TELA CHEIA</span></button>
       </div>
       <div class="player-volrow">
@@ -7467,7 +7472,7 @@
     var gen = ++nativeGeneration;
     try {
       if (nativePreparedId !== it.id) {
-        nb.begin(it.name || "musica");
+        nb.begin(it.name || "musica"); if (nb.setMeta) nb.setMeta(it.name || "PULSORA", previewAudio.duration || 0);
         var buf = new Uint8Array(await it.file.arrayBuffer());
         // pausou, parou, entrou no jogo ou trocou de música enquanto preparava:
         // não começa a tocar sozinho depois
@@ -9542,12 +9547,11 @@
     updatePlayerUI();
     saveGame();
   });
-  var playerBgBtn = $("playerBg");
+  var playerBgBtn = $("bgToggle");
   function syncBgBtn() {
     if (!playerBgBtn) return;
     playerBgBtn.classList.toggle("on", bgPlayOn);
-    playerBgBtn.setAttribute("aria-pressed", bgPlayOn ? "true" : "false");
-    $("playerBgLabel").textContent = bgPlayOn ? "2º PLANO" : "2º PLANO DESL";
+    playerBgBtn.setAttribute("aria-checked", String(bgPlayOn));
   }
   if (playerBgBtn) playerBgBtn.addEventListener("click", function () {
     bgPlayOn = !bgPlayOn;
@@ -11510,5 +11514,13 @@
 })();
 </script>
 <div id="retroOverlay" aria-hidden="true"></div>
+
+<script>
+window.__pulsoraMediaAction = function (action) {
+  var map = { next: "playerNext", prev: "playerPrev", playpause: "playerPlay" };
+  var b = document.getElementById(map[action] || "");
+  if (b && !b.disabled) b.click();
+};
+</script>
 </body>
 </html>
