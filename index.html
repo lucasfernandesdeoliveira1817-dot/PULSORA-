@@ -5338,7 +5338,7 @@
 
     <div class="menu-label"><span>MEMÓRIA</span></div>
     <div class="page-card">
-      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes, o Sora e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>PULSORA v1.1.8</b> · Botão de segundo plano, sem som duplicado.</p>
+      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes, o Sora e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>PULSORA v1.1.9</b> · Segundo plano sem som duplicado e versão correta no Android.</p>
       <button class="big-btn" id="wipeSaveBtn" style="width:100%;margin-top:12px">APAGAR MEMÓRIA</button>
     </div>
 
@@ -7129,10 +7129,9 @@
   }
   function applyPreviewVolume() {
     previewAudio.volume = previewVolume;
-    previewAudio.muted = bgPlayOn && !!nativeBridge();
-    previewAudio.muted = previewMuted;
+    previewAudio.muted = previewMuted || (bgPlayOn && !!nativeBridge());
     previewVideo.muted = true; // vídeo é só imagem; o som sai pelo <audio>
-    if (previewGain && actx) previewGain.gain.value = previewMuted ? 0 : previewVolume;
+    if (previewGain && actx) previewGain.gain.value = (previewMuted || (bgPlayOn && nativeBridge())) ? 0 : previewVolume;
     playerVolVal.textContent = Math.round(previewVolume * 100) + "%";
     playerMuteBtn.classList.toggle("on", previewMuted);
     playerMuteBtn.setAttribute("aria-pressed", String(previewMuted));
