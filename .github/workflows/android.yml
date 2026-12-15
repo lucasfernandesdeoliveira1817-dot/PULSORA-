@@ -240,6 +240,13 @@ jobs:
           manifest.write_text(m)
           print("Serviço de música em segundo plano aplicado")
           PYEOF
+      - name: Definir versão do APK
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          CODE=$(echo "$VER" | awk -F. '{printf "%d%02d%02d", $1, $2, $3}')
+          sed -i "s/versionCode [0-9]*/versionCode $CODE/" android/app/build.gradle
+          sed -i "s/versionName \"[^\"]*\"/versionName \"$VER\"/" android/app/build.gradle
+          grep -E "versionCode|versionName" android/app/build.gradle
       - name: Compilar APK
         working-directory: android
         run: ./gradlew assembleDebug
