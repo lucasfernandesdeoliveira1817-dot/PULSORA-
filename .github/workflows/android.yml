@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -279,7 +279,7 @@ jobs:
                   "import android.os.Bundle;\nimport android.content.Intent;\nimport android.os.Build;")
               src = src.replace("        hideSystemBars();\n    }",
                   "        hideSystemBars();\n"
-                  "        if (getBridge() != null && getBridge().getWebView() != null) getBridge().getWebView().addJavascriptInterface(new NativePlayer(this, getBridge().getWebView()), \"PulsoraNative\");\n"
+                  "        if (getBridge() != null && getBridge().getWebView() != null) getBridge().getWebView().addJavascriptInterface(new NativePlayer(this, getBridge().getWebView()), \"SonoraNative\");\n"
                   "        if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{\"android.permission.POST_NOTIFICATIONS\"}, 7);\n"
                   "    }\n"
                   "    @Override public void onPause() {\n"
@@ -362,15 +362,3 @@ jobs:
         with:
           name: pulsora-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-      - name: Recompilar APK com SONORA e voltar nativo
-        working-directory: android
-        run: ./gradlew assembleDebug
-
-      - name: Publicar APK na release v2.0.1
-        if: contains(github.event.head_commit.message, 'publicar apk na release v2.0.1')
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk sonora.apk
-          gh release create v2.0.1 sonora.apk --title "v2.0.1 – SONORA" --notes "SONORA v2.0.1" --latest || gh release upload v2.0.1 sonora.apk --clobber
-          gh release edit v2.0.1 --title "v2.0.1 – SONORA" --latest
