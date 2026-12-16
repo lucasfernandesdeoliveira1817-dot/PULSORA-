@@ -5327,7 +5327,7 @@
 
     <div class="menu-label"><span>MEMÓRIA</span></div>
     <div class="page-card">
-      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes, o Sora e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>SONORA v1.1.11</b> · Notificação de mídia e segundo plano nas configurações.</p>
+      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>SONORA v2.0.0</b> · Notificação de mídia e segundo plano nas configurações.</p>
       <button class="big-btn" id="wipeSaveBtn" style="width:100%;margin-top:12px">APAGAR MEMÓRIA</button>
     </div>
 
@@ -5364,7 +5364,6 @@
         </div>
       </div>
       <p>No <b>MUSIC PLAYER</b> você monta a fila (fica <b>salva no aparelho</b>), ouve em segundo plano e liga a tecla <b>CRT</b> pra virar TV de tubo. Nas <b>Configurações</b> tem a <b>imersão retrô</b> pra todas as páginas, temas e calibragem do toque.</p>
-      <p>E não esquece do <b>Sora</b> 🐾 — cuide dele no cantinho e brinque nos minigames pra ganhar moedas.</p>
       <button class="big-btn green" id="helpClose">ENTENDI</button>
     </div>
 
@@ -7442,7 +7441,7 @@
   var nativeGeneration = 0; // pausar/parar/trocar invalida um preparo em andamento
   var bgPlayOn = true;
   bgPlayOn = false;
-  function nativeBridge() { return window.SonoraNative || null; }
+  function nativeBridge() { return window.SonoraNative || window.PulsoraNative || null; }
   function nativePause() {
     nativeGeneration++;
     var nb = nativeBridge();
