@@ -5172,21 +5172,13 @@
     </div>
 
     <nav class="home-nav" aria-label="Páginas do PULSORA">
-      <button class="nav-entry" id="openMascotBtn" aria-label="Abrir o cantinho do Sora: cuide dele e jogue minigames">
+      <button class="nav-entry" id="openMascotBtn" aria-label="Abrir o Tamagotchi">
         <span class="nav-icon analog-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="15.6" rx="4.6" ry="3.8" fill="currentColor" stroke="none"/><circle cx="5.4" cy="11.4" r="2" fill="currentColor" stroke="none"/><circle cx="9" cy="7.6" r="2.2" fill="currentColor" stroke="none"/><circle cx="15" cy="7.6" r="2.2" fill="currentColor" stroke="none"/><circle cx="18.6" cy="11.4" r="2" fill="currentColor" stroke="none"/></svg></span>
         <span class="nav-texts">
-          <span class="nav-title">CANTINHO DO SORA</span>
+          <span class="nav-title">TAMAGOTCHI</span>
           <span class="nav-sub" id="mascotEntrySub">Cuide dele, alimente e jogue minigames</span>
         </span>
         <span class="nav-status" id="mascotEntryStatus" aria-hidden="true">♥</span>
-        <span class="nav-arrow" aria-hidden="true">›</span>
-      </button>
-      <button class="nav-entry" id="openPlayBtn" aria-label="Abrir a hora de brincar: minigames e comidinha com o Sora">
-        <span class="nav-icon analog-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11V5.4"/><circle cx="12" cy="4" r="2.3" fill="currentColor" stroke="none"/><path d="M4 20.5h16l-2.2-5.6a3.4 3.4 0 0 0-3.2-2.2h-5.2a3.4 3.4 0 0 0-3.2 2.2z"/><circle cx="9.4" cy="17.4" r="1" fill="currentColor" stroke="none"/><circle cx="14.6" cy="17.4" r="1" fill="currentColor" stroke="none"/></svg></span>
-        <span class="nav-texts">
-          <span class="nav-title">HORA DE BRINCAR</span>
-          <span class="nav-sub">Minigames e comidinha com o Sora</span>
-        </span>
         <span class="nav-arrow" aria-hidden="true">›</span>
       </button>
       <button class="nav-entry" id="settingsBtn" aria-label="Abrir a página de configurações">
@@ -5302,7 +5294,7 @@
       </div>
       <div class="setting-row light">
         <span>Segundo plano<span class="row-note">música continua fora do app</span></span>
-        <button class="toggle on" id="bgToggle" role="switch" aria-checked="true" aria-label="Segundo plano ligado ou desligado">
+        <button class="toggle" id="bgToggle" role="switch" aria-checked="false" aria-label="Segundo plano ligado ou desligado">
           <span class="knob"></span>
         </button>
       </div>
@@ -7458,7 +7450,7 @@
   var nativePreparedId = null;
   var nativeGeneration = 0; // pausar/parar/trocar invalida um preparo em andamento
   var bgPlayOn = true;
-  try { bgPlayOn = localStorage.getItem("pulsora-bgplay") !== "0"; } catch (e) {}
+  bgPlayOn = false;
   function nativeBridge() { return window.PulsoraNative || null; }
   function nativePause() {
     nativeGeneration++;
@@ -8197,6 +8189,7 @@
     pacePageScreen.classList.toggle("active", name === "pace");
     themePageScreen.classList.toggle("active", name === "themes");
     mascotPageScreen.classList.toggle("active", name === "mascot");
+    document.getElementById("tamagotchiScreen").classList.toggle("active", name === "tamagotchiScreen");
     playPageScreen.classList.toggle("active", name === "play");
     document.body.classList.toggle("retro-thin", name === "mascot" || name === "play");
     document.body.classList.toggle("retro-game", name === "game");
@@ -8207,6 +8200,14 @@
     else stopDraw();
   }
 
+
+  try{history.replaceState({pulsoraScreen:"menu"},"");}catch(e){}
+  if(window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App){
+    Capacitor.Plugins.App.addListener("backButton",function(){
+      if(screen!=="menu"){showScreen("menu");refreshMenu();}
+      else Capacitor.Plugins.App.exitApp();
+    });
+  }
   window.addEventListener("popstate", function (ev) {
     var target = (ev.state && ev.state.pulsoraScreen) || "menu";
     if (screen === "game" && target !== "game") pausePlayback();
@@ -9555,7 +9556,7 @@
   }
   if (playerBgBtn) playerBgBtn.addEventListener("click", function () {
     bgPlayOn = !bgPlayOn;
-    try { localStorage.setItem("pulsora-bgplay", bgPlayOn ? "1" : "0"); } catch (e) {}
+    
     syncBgBtn();
     if (bgPlayOn) {
       applyPreviewVolume();
@@ -9774,7 +9775,7 @@
     var anchor = $("playToMascotBtn");
     if (demo && anchor) anchor.parentNode.insertBefore(demo, anchor);
   })();
-  $("openPlayBtn").addEventListener("click", openPlayPage);
+  if($("openPlayBtn"))$("openPlayBtn").addEventListener("click", openPlayPage);
   $("mascotMoreBtn").addEventListener("click", openPlayPage);
   $("playPageBack").addEventListener("click", function () { stopMiniGame(false); showScreen("menu"); refreshMenu(); });
   $("playPageDone").addEventListener("click", function () { stopMiniGame(false); showScreen("menu"); refreshMenu(); });
@@ -9786,11 +9787,9 @@
     soraGreet();
   });
   $("openMascotBtn").addEventListener("click", function () {
-    renderTama();
-    showScreen("mascot");
-    showMascotMore(false);
-    soraGreet();
+    showScreen("tamagotchiScreen");
   });
+  window.addEventListener("message",function(e){if(e.data==="tama-voltar"){showScreen("menu");refreshMenu();}});
   ["pacePageBack", "pacePageDone", "themesPageBack", "themesPageDone",
    "mascotPageBack", "mascotPageDone"].forEach(function (id) {
     $(id).addEventListener("click", function () {
@@ -11522,5 +11521,8 @@ window.__pulsoraMediaAction = function (action) {
   if (b && !b.disabled) b.click();
 };
 </script>
-</body>
+<section class="screen" id="tamagotchiScreen" aria-label="Tamagotchi" style="padding:0;position:fixed;inset:0;z-index:60;background:#b9b795">
+
+<iframe src="tamagotchi.html" title="Tamagotchi" style="width:100%;height:100dvh;border:0;display:block;flex:1"></iframe>
+</section></body>
 </html>
