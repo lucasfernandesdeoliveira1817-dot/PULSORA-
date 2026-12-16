@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -22,7 +22,7 @@ jobs:
           [ -f icon-192.png ] || base64 -d icon-192.png.b64 > icon-192.png
           [ -f icon-512.png ] || base64 -d icon-512.png.b64 > icon-512.png
           mkdir -p www
-          cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png sora-512.webp sora-device.webp sora-tv.webp sora-shelf.webp sora-tv2.webp sora-room.webp www/
+          cp index.html tamagotchi.html manifest.webmanifest sw.js icon-192.png icon-512.png sora-512.webp sora-device.webp sora-tv.webp sora-shelf.webp sora-tv2.webp sora-room.webp www/
           cp -r sora-sprites www/
       - name: Instalar Capacitor e criar projeto Android
         run: |
@@ -327,3 +327,11 @@ jobs:
         with:
           name: pulsora-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Publicar APK na release v1.2.1
+        if: contains(github.event.head_commit.message, 'publicar pulsora.apk na release v1.2.1')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk pulsora.apk
+          gh release view v1.2.1 >/dev/null 2>&1 || gh release create v1.2.1 --title "v1.2.1 – Tamagotchi detalhado e segundo plano só ao ativar" --notes "PULSORA v1.2.1 – Tamagotchi detalhado e segundo plano só ao ativar. Baixe o pulsora.apk abaixo e instale no Android." --latest
+          gh release upload v1.2.1 pulsora.apk --clobber
