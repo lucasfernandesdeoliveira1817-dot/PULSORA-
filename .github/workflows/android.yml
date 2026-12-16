@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -362,3 +362,14 @@ jobs:
         with:
           name: pulsora-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Recompilar APK com nome SONORA
+        working-directory: android
+        run: ./gradlew assembleDebug
+      - name: Publicar APK na release v2.0.2
+        if: contains(github.event.head_commit.message, 'publicar apk na release v2.0.2')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk sonora.apk
+          gh release create v2.0.2 sonora.apk --title "v2.0.2 – SONORA" --notes "SONORA v2.0.2" --latest || gh release upload v2.0.2 sonora.apk --clobber
+          gh release edit v2.0.2 --title "v2.0.2 – SONORA" --latest
