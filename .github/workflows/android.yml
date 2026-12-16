@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -22,7 +22,7 @@ jobs:
           [ -f icon-192.png ] || base64 -d icon-192.png.b64 > icon-192.png
           [ -f icon-512.png ] || base64 -d icon-512.png.b64 > icon-512.png
           mkdir -p www
-          cp index.html tamagotchi.html manifest.webmanifest sw.js icon-192.png icon-512.png sora-512.webp sora-device.webp sora-tv.webp sora-shelf.webp sora-tv2.webp sora-room.webp www/
+          cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png sora-512.webp sora-device.webp sora-tv.webp sora-shelf.webp sora-tv2.webp sora-room.webp www/
           cp -r sora-sprites www/
       - name: Instalar Capacitor e criar projeto Android
         run: |
@@ -256,6 +256,22 @@ jobs:
               "OyB9IH0gY2F0Y2ggKEV4Y2VwdGlvbiBlKSB7fQogICAgICAgIHRyeSB7IGlmIChvdXQgIT0gbnVsbCkgeyBvdXQuY2xvc2UoKTsg"
               "b3V0ID0gbnVsbDsgfSB9IGNhdGNoIChFeGNlcHRpb24gZSkge30KICAgIH0KfQo="
           ))
+          _np = pkg / "NativePlayer.java"
+          _s = _np.read_text()
+          if "setBackground" not in _s:
+              _s = _s.rstrip()
+              assert _s.endswith("}")
+              _s = _s[:-1] + """
+              @JavascriptInterface public void setBackground(boolean on) {
+                  Intent svc = new Intent(ctx, MusicService.class);
+                  if (on) {
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) ctx.startForegroundService(svc);
+                      else ctx.startService(svc);
+                  } else ctx.stopService(svc);
+              }
+          }
+          """
+              _np.write_text(_s)
           main = pkg / "MainActivity.java"
           src = main.read_text()
           if "MusicService" not in src:
@@ -264,9 +280,7 @@ jobs:
               src = src.replace("        hideSystemBars();\n    }",
                   "        hideSystemBars();\n"
                   "        if (getBridge() != null && getBridge().getWebView() != null) getBridge().getWebView().addJavascriptInterface(new NativePlayer(this, getBridge().getWebView()), \"PulsoraNative\");\n"
-                  "        Intent svc = new Intent(this, MusicService.class);\n"
                   "        if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{\"android.permission.POST_NOTIFICATIONS\"}, 7);\n"
-                  "        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(svc); else startService(svc);\n"
                   "    }\n"
                   "    @Override public void onPause() {\n"
                   "        super.onPause();\n"
@@ -313,12 +327,3 @@ jobs:
         with:
           name: pulsora-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-
-      - name: Publicar pulsora.apk na release v1.2.0
-        if: contains(github.event.head_commit.message, 'publicar pulsora.apk na release v1.2.0')
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk pulsora.apk
-          gh release view v1.2.0 >/dev/null 2>&1 || gh release create v1.2.0 --title 'v1.2.0 – Tamagotchi no lugar do Cantinho' --notes 'O Cantinho deu lugar ao Tamagotchi: cuide do Sora no menu TAMAGOTCHI. APK Android abaixo (pulsora.apk) ou jogue no navegador: https://lucasfernandesdeoliveira1817-dot.github.io/PULSORA-/'
-          gh release upload v1.2.0 pulsora.apk --clobber
