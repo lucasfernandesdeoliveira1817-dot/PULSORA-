@@ -22,7 +22,7 @@ jobs:
           [ -f icon-192.png ] || base64 -d icon-192.png.b64 > icon-192.png
           [ -f icon-512.png ] || base64 -d icon-512.png.b64 > icon-512.png
           mkdir -p www
-          cp index.html  manifest.webmanifest sw.js icon-192.png icon-512.png sora-512.webp sora-device.webp sora-tv.webp sora-shelf.webp sora-tv2.webp sora-room.webp www/
+          cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png sora-512.webp sora-device.webp sora-tv.webp sora-shelf.webp sora-tv2.webp sora-room.webp www/
           cp -r sora-sprites www/
       - name: Instalar Capacitor e criar projeto Android
         run: |
@@ -322,16 +322,55 @@ jobs:
       - name: Compilar APK
         working-directory: android
         run: ./gradlew assembleDebug
+      - name: Nome SONORA e botão voltar nativo
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib, re
+          # nome do app
+          for fp in [pathlib.Path("android/app/src/main/res/values/strings.xml"),
+                     pathlib.Path("android/app/src/main/AndroidManifest.xml")]:
+              if fp.exists():
+                  t = fp.read_text().replace("PULSORA", "SONORA")
+                  fp.write_text(t)
+          main = pathlib.Path("android/app/src/main/java/com/lucasfernandes/pulsora/MainActivity.java")
+          src = main.read_text()
+          if "onBackPressed" not in src:
+              src = src.replace("import android.os.Bundle;",
+                  "import android.os.Bundle;\nimport android.webkit.ValueCallback;")
+              src = src.rstrip()
+              assert src.endswith("}")
+              src = src[:-1] + """
+              @Override public void onBackPressed() {
+                  if (getBridge() != null && getBridge().getWebView() != null) {
+                      getBridge().getWebView().evaluateJavascript(
+                          "window.__sonoraBack ? window.__sonoraBack() : 'exit'",
+                          new ValueCallback<String>() {
+                              @Override public void onReceiveValue(String v) {
+                                  if (v != null && v.contains("exit")) finish();
+                              }
+                          });
+                  } else finish();
+              }
+          }
+          """
+              main.write_text(src)
+          print("SONORA + voltar nativo aplicado")
+          PYEOF
+
       - name: Guardar APK para baixar
         uses: actions/upload-artifact@v4
         with:
           name: pulsora-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-      - name: Publicar APK na release v2.0.0
-        if: contains(github.event.head_commit.message, 'publicar apk na release v2.0.0')
+      - name: Recompilar APK com SONORA e voltar nativo
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: Publicar APK na release v2.0.1
+        if: contains(github.event.head_commit.message, 'publicar apk na release v2.0.1')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cp android/app/build/outputs/apk/debug/app-debug.apk sonora.apk
-          gh release view v2.0.0 >/dev/null 2>&1 || gh release create v2.0.0 --title "v2.0.0 – SONORA" --notes "SONORA v2.0.0 – SONORA. Baixe o sonora.apk abaixo e instale no Android." --latest
-          gh release upload v2.0.0 sonora.apk --clobber
+          gh release create v2.0.1 sonora.apk --title "v2.0.1 – SONORA" --notes "SONORA v2.0.1" --latest || gh release upload v2.0.1 sonora.apk --clobber
+          gh release edit v2.0.1 --title "v2.0.1 – SONORA" --latest
