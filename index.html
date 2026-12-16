@@ -8193,6 +8193,12 @@
 
   try{history.replaceState({sonoraScreen:"menu"},"");}catch(e){}
   var _lastBack=0;
+  window.__sonoraBack=function(){
+    if(screen!=="menu"){showScreen("menu");refreshMenu();_lastBack=0;return "menu";}
+    if(Date.now()-_lastBack<2000)return "exit";
+    _lastBack=Date.now();toast("Aperte voltar de novo pra sair");return "wait";
+  };
+
   if(window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App){
     Capacitor.Plugins.App.addListener("backButton",function(){
       if(screen!=="menu"){showScreen("menu");refreshMenu();_lastBack=0;}
