@@ -9556,7 +9556,7 @@
   }
   if (playerBgBtn) playerBgBtn.addEventListener("click", function () {
     bgPlayOn = !bgPlayOn;
-    
+    try { var _nb = nativeBridge(); if (_nb && _nb.setBackground) _nb.setBackground(bgPlayOn); } catch (e) {}
     syncBgBtn();
     if (bgPlayOn) {
       applyPreviewVolume();

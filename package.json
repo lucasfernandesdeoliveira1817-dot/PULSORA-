@@ -1,6 +1,6 @@
 {
   "name": "pulsora",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "PULSORA \u2014 jogo de ritmo com o Sora, o Cassette Cat",
   "dependencies": {

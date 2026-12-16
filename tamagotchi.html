@@ -198,6 +198,22 @@ background:linear-gradient(#2e2e2e,#0d0d0d)!important;color:#fff!important;
 border:1px solid #444!important;box-shadow:0 5px 0 #000,inset 0 1px 0 rgba(255,255,255,.25)!important;
 letter-spacing:.08em}
 .ss button:active,.ss label:active{transform:translateY(4px);box-shadow:0 1px 0 #000!important}
+.shell{padding-top:34px!important}
+.shell{padding-top:72px!important;min-height:100dvh;box-sizing:border-box;
+display:flex;flex-direction:column}
+.ss{margin-top:auto}
+.shell{padding-top:150px!important}
+.ss button,.ss label{
+background:linear-gradient(#5a5a5a,#2c2c2c 55%,#1c1c1c)!important;color:#fff!important;
+border:1px solid #111!important;border-radius:12px!important;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -8px 14px rgba(0,0,0,.45),0 4px 0 #000!important;
+padding:16px 6px 12px!important}
+.ss button:active,.ss label:active{transform:translateY(3px)}
+.ss{background:#0d0d0d;border-radius:16px;padding:12px 12px 16px!important;
+margin:10px 10px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.ss button,.ss label{
+background:linear-gradient(#c9c7a4,#8f8f6d 55%,#6b6b50)!important;color:#2b2a1a!important;
+border-color:#3f3e2c!important}
 </style>
 </head>
 <body>
@@ -340,6 +356,38 @@ function scene(){
  if(s.cena==7){for(let i=0;i<5;i++){const X=i*27,H=34+(i%3)*16;R(1,X,90-H,24,H);for(let j=0;j<4;j++)for(let k=0;k<3;k++)R((f/8+i+j+k)%4<2?3:2,X+4+k*7,94-H+j*10,4,5)}R(0,0,90,128,3)}
  if(s.cena==8){R(2,0,90,128,22);for(let i=0;i<128;i+=10)R(1,i,92,6,2);R(1,88,52,34,38);R(0,84,44,42,10);R(3,98,66,14,24);R(0,102,52,6,6);for(let i=0;i<3;i++){R(1,8+i*22,84,3,8);R(2,4+i*22,76,11,9)}}
  if(s.cena==9){R(1,0,0,128,90);for(let i=0;i<40;i++)R(3,(i*31+f*2)%128,(i*17+f*5)%80,1,2);for(let i=0;i<30;i+=4){R(0,64-8-i,90-i,16+i*2,4)}R(3,58,34,12,8);R(2,60,42,3,20);R(2,66,42,3,14);R(0,0,90,128,22)}
+
+ // detalhes extras dos mapas
+ if(!game){
+  if(s.cena==0){for(let i=0;i<14;i++){const X=(i*17)%128;R(1,X,88,1,4);R(2,X-2,86,5,2)}}
+  if(s.cena==1){for(let i=0;i<6;i++)R(3,(i*23+f)%128,82+i%2*5,10,1)}
+  if(s.cena==2){for(let i=0;i<20;i++)R(3,(i*13+f)%128,(i*7+f*2)%70,1,2)}
+  if(s.cena==4){for(let i=0;i<10;i++)R(3,(i*19)%128,30+(i%3)*12,2,2)}
+  if(s.cena==5){for(let i=0;i<26;i++)R(3,(i*29+f)%128,(i*11)%80,1,1)}
+ }
+
+ if(!game){
+  // pássaros e nuvens em cenários abertos
+  if([0,1,4,8].includes(s.cena)){
+   for(let i=0;i<3;i++){const X=((f*1+i*43)%140)-6,Y=18+i*9;
+    R(0,X,Y,3,1);R(0,X+4,Y,3,1);R(0,X+2,Y-1,3,1)}
+  }
+ 
+ if(s.cena==3&&!game){
+  // janela com cortina, quadro, estante, abajur, tapete, relógio
+  R(0,6,10,30,34);R(3,9,13,24,28);R(1,6,10,6,34);R(1,30,10,6,34);R(0,19,13,2,28);
+  R(0,46,12,22,16);R(2,49,15,16,10);R(0,52,18,4,4);R(0,60,20,5,3);
+  R(1,76,8,26,4);for(let i=0;i<5;i++)R(i%2?0:2,78+i*5,0,3,8);
+  R(0,112,14,3,18);R(3,108,8,11,8);R(0,110,10,7,4);
+  R(2,34,92,60,8);R(1,40,94,48,4);
+  R(0,88,34,14,14);R(3,90,36,10,10);R(0,94,38,2,5);R(0,94,42,4,2);
+ }
+ if(s.cena==3){R(2,96,58,24,32);R(0,100,62,16,20);R(3,104,66,8,6)}
+  if(s.cena==6){for(let i=0;i<4;i++){R(3,12+i*30,84,8,6);R(0,15+i*30,80,2,2)}}
+  if(s.cena==7){R(0,0,86,128,2);for(let i=0;i<8;i++)R(3,6+i*16,87,8,1)}
+  if(s.cena==8){for(let i=0;i<5;i++){R(3,8+i*24,70,10,6);R(0,11+i*24,72,2,2)}}
+  if(s.cena==9){for(let i=0;i<12;i++)R(3,(i*23+f*3)%128,60+(i*9+f)%34,2,2)}
+ }
  if(s.cena==3){R(2,0,0,128,90);for(let i=0;i<128;i+=16)R(1,i,0,1,90);R(0,86,24,30,28);R(3,88,26,26,24);R(0,100,26,2,24);R(1,0,90,128,22);R(2,30,96,68,10)}
 }
 function jump(){const g=game;if(g&&g.t=='jump'&&!g.y){g.v=7;beep(392,587)}}
@@ -524,7 +572,7 @@ function ciclo(){
 }
 setInterval(ciclo,30000);ciclo();
 // céu conforme a hora: sol/lua atravessando a tela
-const _sky=sky;sky=function(n){
+const _sky=sky;sky=function(n){if(s.cena==3)return;
  const agora=new Date(),hr=agora.getHours()+agora.getMinutes()/60;
  const dia=hr>=6&&hr<18,t=dia?(hr-6)/12:((hr+24-18)%24)/12;
  const X=8+t*104,Y=34-Math.sin(t*Math.PI)*22;
@@ -696,6 +744,13 @@ document.getElementById('voltarBtn').onclick=()=>parent.postMessage('tama-voltar
  const g=c.getContext('2d');g.fillStyle='#2b2a1a';rects.forEach(r=>g.fillRect(...r));b.prepend(c)});
 document.querySelectorAll('.ss button,.ss label').forEach(b=>{b.style.fontFamily="'Press Start 2P',monospace";b.style.fontSize='12px'});
 document.querySelectorAll('.ss canvas,.ss .simb').forEach(e=>e.remove());
+
+[['voltarBtn','←'],['snd','♪']].forEach(([id,ic])=>{const b=document.getElementById(id);
+ if(b&&!b.querySelector('.bic')){const s=document.createElement('span');s.className='bic';
+ s.style.cssText='display:block;font-size:20px;line-height:1;margin-bottom:6px';s.textContent=ic;b.prepend(s)}});
+{const l=document.querySelector('.ss label');
+ if(l&&!l.querySelector('.bic')){const s=document.createElement('span');s.className='bic';
+ s.style.cssText='display:block;font-size:20px;line-height:1;margin-bottom:6px';s.textContent='▣';l.prepend(s)}}
 tick();setInterval(tick,3000);(function loop(){draw();effects();requestAnimationFrame(loop)})();
 </script>
 </body>
