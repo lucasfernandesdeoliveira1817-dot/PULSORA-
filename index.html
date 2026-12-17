@@ -1109,17 +1109,6 @@
     box-shadow: 0 3px 0 var(--accent-deep);
   }
   .pl-empty button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--accent-deep); }
-  .pl-saved {
-    margin-top: 9px; padding: 8px 11px; border-radius: 11px;
-    background: rgba(63,208,124,.13); border: 1px solid rgba(63,208,124,.32);
-    color: rgba(220,250,232,.92); font-size: 12.5px; font-weight: 700;
-    line-height: 1.35; text-align: center;
-  }
-  .pl-saved.error {
-    background: rgba(255,106,77,.14); border-color: rgba(255,106,77,.42);
-    color: rgba(255,226,218,.95);
-  }
-  .pl-saved[hidden] { display: none; }
   @media (prefers-reduced-motion: reduce) { .pl-eq.playing i { animation: none; transform: scaleY(.7);  }}
 
   .status {
@@ -2529,8 +2518,8 @@
       0 5px 0 rgba(0,0,0,.45);
   }
 
-  /* cartão da música e aviso de salvas com profundidade */
-  .pl-main, .pl-saved {
+  /* cartão da música com profundidade */
+  .pl-main {
     box-shadow:
       inset 0 2px 0 rgba(255,255,255,.28),
       inset 0 -3px 0 rgba(0,0,0,.32),
@@ -2666,7 +2655,513 @@
   .player-controls button#playerPlay.on {
     background: linear-gradient(#ffffff, #d9d9de 55%, #b9bbc2);
     color: #111;
-  }</style>
+  }
+  /* ============================================================
+     HORIZONTAL (celular deitado): menu em duas colunas, player
+     com a fila ao lado e páginas largas e compactas
+     ============================================================ */
+  @media (orientation: landscape) and (max-height: 560px) {
+    .wrap {
+      --content-max: 1020px;
+      --gutter: 18px;
+      --pad-t: calc(14px + env(safe-area-inset-top, 0px));
+      --pad-b: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    }
+    .notch { height: 14px; }
+    .player-page-head { margin-top: 0; }
+    .player-page-head h2 { font-size: 34px; }
+    .player-page-head h2.page-title-long { font-size: 30px; }
+    .player-page-sub { margin: 2px 0 8px; font-size: 15px; }
+    .menu-label { margin-top: 10px; }
+    .menu-foot { display: none; }
+    .page-done { margin-top: 12px; }
+
+    /* menu: fita à esquerda, páginas e ações à direita */
+    #menuScreen.active {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+      grid-template-areas:
+        "head head"
+        "cassette nav"
+        "player actions";
+      column-gap: 16px; row-gap: 10px;
+      align-content: start;
+      overflow-y: auto;
+    }
+    #menuScreen .notch { display: none; }
+    #menuScreen .menu-head { grid-area: head; margin: 0; text-align: left; }
+    #menuScreen .menu-head h1 { font-size: 40px; letter-spacing: 7px; text-align: left; }
+    #menuScreen .menu-head p { font-size: 15px; margin-top: 0; }
+    #menuScreen .cassette-frame { grid-area: cassette; padding: 12px 14px 6px; }
+    #menuScreen .player-entry { grid-area: player; margin-top: 0; }
+    #menuScreen .home-nav { grid-area: nav; margin-top: 0; gap: 8px; }
+    #menuScreen .nav-entry { padding: 10px 12px; }
+    #menuScreen .menu-actions { grid-area: actions; margin-top: 0; }
+    #menuScreen .play-big, #menuScreen .demo-btn { min-height: 48px; }
+
+    /* player: TV à esquerda, fila à direita */
+    #playerPageScreen .player {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      grid-template-areas:
+        "phead playlist"
+        "screen playlist"
+        "title playlist"
+        "wave playlist"
+        "controls playlist"
+        "controls2 playlist"
+        "vol playlist";
+      column-gap: 16px; row-gap: 6px;
+      align-items: start;
+    }
+    #playerPageScreen .player-head { grid-area: phead; }
+    #playerPageScreen .player-screen { grid-area: screen; aspect-ratio: 16 / 8.2; }
+    #playerPageScreen .player-title { grid-area: title; }
+    #playerPageScreen .player-waverow { grid-area: wave; }
+    #playerPageScreen .player-controls { grid-area: controls; }
+    #playerPageScreen .player-controls.secondary { grid-area: controls2; }
+    #playerPageScreen .player-volrow { grid-area: vol; }
+    #playerPageScreen .playlist {
+      grid-area: playlist; margin-top: 0; height: 100%;
+      display: flex; flex-direction: column; min-height: 0;
+    }
+    #playerPageScreen .pl-list { flex: 1; min-height: 0; max-height: none; overflow-y: auto; }
+    #playerPageScreen .player-page-actions { margin-top: 10px; }
+
+    /* partida (preparar): estatísticas e escolhas compactas */
+    #setupPageScreen .track-stats { margin-top: 6px; }
+    #setupPageScreen .status { margin: 8px 0 2px; }
+    #setupPageScreen .setup-actions { margin-top: 12px; }
+
+    /* temas: listas em duas colunas */
+    #themePageScreen .theme-preview { max-width: 540px; margin-left: auto; margin-right: auto; width: 100%; }
+    #themePageScreen .theme-row, #themePageScreen .tv-theme-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+
+    /* ajuda e tutorial: duas colunas de passos */
+    .help-overlay { padding-top: 22px; }
+    .help-overlay .legend {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px;
+      width: min(920px, 100%);
+    }
+    .help-overlay > p { width: min(920px, 100%); }
+
+    /* overlays do jogo (pause/resultado) compactos */
+    .game-overlay { gap: 8px; padding: 16px; }
+
+    /* compacto pra caber sem rolar nas telas principais */
+    .wrap { --pad-t: calc(10px + env(safe-area-inset-top, 0px)); }
+    .notch { display: none; }
+    .player-back-btn { padding: 8px 14px; font-size: 15px; }
+    #menuScreen .menu-head .head-texts {
+      display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+    }
+    #menuScreen .menu-head h1 { font-size: 36px; }
+    #menuScreen .cassette-frame { padding: 10px 12px 4px; }
+    #menuScreen .tape { padding: 10px 14px 8px; }
+    #menuScreen .window-row { margin-top: 8px; }
+    #menuScreen .reel { width: 54px; height: 54px; }
+    #menuScreen .brand-row { margin-top: 6px; }
+    #menuScreen .nav-entry { padding: 8px 12px; }
+    #menuScreen .nav-icon { width: 40px; height: 40px; }
+    #menuScreen .menu-actions { flex-direction: row; }
+    #menuScreen .play-big { flex: 1.25; }
+    #menuScreen .demo-btn { flex: 1; }
+    #menuScreen .player-entry { min-height: 58px; }
+
+    #playerPageScreen .player-page-sub { display: none; }
+    #playerPageScreen .player {
+      height: calc(100dvh - 128px);
+      grid-template-rows: auto minmax(0, 1fr) auto auto auto auto auto;
+      padding: 10px 14px;
+    }
+    #playerPageScreen .player-screen { aspect-ratio: auto; height: 100%; min-height: 0; }
+    #playerPageScreen .player-title { font-size: 17px; margin: 0; }
+    #playerPageScreen .player-controls button { min-height: 44px; padding: 4px 2px; }
+    #playerPageScreen .player-volrow { margin-top: 0; }
+    #playerPageScreen .playlist, #playerPageScreen .pl-item, #playerPageScreen .pl-main { min-width: 0; }
+    #playerPageScreen .pl-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #playerPageScreen .pl-tool { width: 34px; flex: none; }
+    #playerPageScreen .player-page-actions button { min-height: 46px; }
+
+    #setupPageScreen .player-page-sub { margin-bottom: 0; font-size: 16px; }
+    #setupPageScreen .best { min-height: 0; margin: 0; font-size: 14px; }
+    #setupPageScreen .tstat { padding: 6px 4px; }
+    #setupPageScreen .tstat .v { font-size: 21px; }
+    #setupPageScreen .status { font-size: 15px; margin: 6px 0 0; }
+    #setupPageScreen .diff button, #setupPageScreen .mode-btn { min-height: 56px; padding: 6px 4px; }
+    #setupPageScreen .mode-desc { display: none; }
+    #setupPageScreen .setup-actions { display: flex; gap: 10px; margin-top: 10px; }
+    #setupPageScreen .setup-actions .play-big { flex: 1.4; min-height: 50px; }
+    #setupPageScreen .setup-actions .setup-change { flex: 1; min-height: 50px; }
+
+    .setting-row { padding: 9px 2px; }
+    .page-card { padding: 12px 16px; }
+    #themePageScreen .theme-preview .tape { padding: 10px 14px 8px; }
+    #themePageScreen .theme-btn, #themePageScreen .tv-theme-btn { padding: 10px 12px; }
+
+    /* menu: botões de ação sem quebrar o texto */
+    #menuScreen .play-big { font-size: 19px; white-space: nowrap; }
+    #menuScreen .demo-btn { font-size: 15px; white-space: nowrap; padding: 0 8px; }
+    #menuScreen .play-big, #menuScreen .demo-btn { min-width: 0; overflow: hidden; }
+
+    /* player deitado: TV alta à esquerda, controles à direita, fila embaixo */
+    #playerPageScreen .player {
+      height: calc(100dvh - 112px);
+      grid-template-columns: 1.05fr .95fr;
+      grid-template-areas:
+        "phead phead"
+        "screen title"
+        "screen wave"
+        "screen controls"
+        "screen controls2"
+        "playlist playlist";
+      grid-template-rows: auto auto auto auto auto minmax(0, 1fr);
+    }
+    #playerPageScreen .player-volrow { display: none; }
+    #playerPageScreen .player-screen { height: 100%; min-height: 120px; }
+    #playerPageScreen .player-waverow canvas { height: 42px; }
+    #playerPageScreen .playlist { min-height: 0; }
+    #playerPageScreen .pl-list { max-height: none; }
+    #playerPageScreen .pl-item { padding: 6px 8px; }
+
+    /* partida deitada: tudo à vista, JOGAR sem rolar */
+    #setupPageScreen .player-page-head h2 { font-size: 30px; }
+    #setupPageScreen .status { display: none; }
+    #setupPageScreen .tstat { padding: 4px; }
+    #setupPageScreen .tstat .v { font-size: 18px; }
+    #setupPageScreen .menu-label { margin-top: 6px; font-size: 13px; }
+    #setupPageScreen .diff button, #setupPageScreen .mode-btn { min-height: 48px; }
+    #setupPageScreen .setup-actions { margin-top: 8px; }
+    #setupPageScreen .setup-actions .play-big,
+    #setupPageScreen .setup-actions .setup-change { min-height: 46px; }
+
+    #setupPageScreen .setup-actions { flex-direction: row; }
+    #playerPageScreen .player-head { display: none; }
+    #playerPageScreen .player { height: calc(100dvh - 104px); }
+    #playerPageScreen .player-screen { min-height: 96px; }
+    #playerPageScreen .player-controls button { min-height: 42px; }
+    #playerPageScreen .player-waverow canvas { height: 36px; }
+    #playerPageScreen .player-page-actions button { min-height: 42px; }
+    #playerPageScreen .pl-empty { padding: 8px 10px; font-size: 14px; }
+    #playerPageScreen .pl-empty button { margin-top: 6px; padding: 8px 14px; }
+
+    /* player deitado em 3 colunas: TV | controles | fila */
+    #playerPageScreen .player {
+      grid-template-columns: .95fr 1.05fr .82fr;
+      grid-template-areas:
+        "screen title playlist"
+        "screen wave playlist"
+        "screen controls playlist"
+        "screen controls2 playlist";
+      grid-template-rows: auto auto 1fr 1fr;
+    }
+    #playerPageScreen .player-controls { align-self: center; }
+    #playerPageScreen .pl-tool { width: 28px; }
+    #playerPageScreen .pl-clear { padding: 6px 10px; font-size: 13px; }
+
+    #playerPageScreen .player {
+      height: calc(100dvh - 126px);
+      grid-template-columns: .82fr 1fr .98fr;
+    }
+    #playerPageScreen .pl-title { font-size: 14px; }
+    #playerPageScreen .pl-tool { width: 26px; }
+
+    #playerPageScreen .player { grid-template-columns: 1.08fr .86fr .94fr; }
+    #playerPageScreen .player-page-actions {
+      display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 10px;
+    }
+    .help-overlay h2 { font-size: 30px; margin: 0; }
+    .help-overlay > p { font-size: 15.5px; margin: 6px 0; }
+    .help-overlay .lrow { padding: 9px 12px; font-size: 15px; }
+
+    #playerPageScreen { padding-top: var(--pad-t); }
+    #playerPageScreen .player-page-actions button.main { grid-column: auto; }
+  }
+
+  /* deitado no navegador: a barra de endereço come a altura,
+     então aperta tudo pra caber em ~300px de altura útil */
+  @media (orientation: landscape) and (max-height: 360px) {
+    .wrap {
+      --gutter: 12px;
+      --pad-l: max(12px, calc(env(safe-area-inset-left, 0px) + 6px));
+      --pad-r: max(12px, calc(env(safe-area-inset-right, 0px) + 6px));
+      --pad-t: calc(8px + env(safe-area-inset-top, 0px));
+      --pad-b: calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+    #menuScreen { row-gap: 8px; column-gap: 12px; }
+    #menuScreen .menu-head h1 { font-size: 28px; letter-spacing: 5px; }
+    #menuScreen .menu-head p { font-size: 13.5px; }
+    #menuScreen .cassette-frame { padding: 8px 10px 2px; }
+    #menuScreen .tape { padding: 8px 12px 6px; }
+    #menuScreen .reel { width: 40px; height: 40px; }
+    #menuScreen .window-row { margin-top: 6px; }
+    #menuScreen .brand-row { display: none; }
+    #menuScreen .nav-entry { padding: 6px 10px; }
+    #menuScreen .nav-icon { width: 34px; height: 34px; }
+    #menuScreen .nav-sub { display: none; }
+    #menuScreen .nav-title { font-size: 16px; }
+    #menuScreen .player-entry { min-height: 48px; }
+    #menuScreen .play-big, #menuScreen .demo-btn { min-height: 44px; }
+    #menuScreen .play-big { font-size: 16px; }
+    #menuScreen .demo-btn { font-size: 13.5px; }
+
+    .player-page-head h2 { font-size: 26px; }
+    .player-back-btn { padding: 6px 12px; font-size: 14px; }
+    #playerPageScreen .player { height: calc(100dvh - 100px); padding: 8px 12px; }
+    #playerPageScreen .player-title { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #playerPageScreen .player-controls button { min-height: 38px; }
+    #playerPageScreen .player-page-actions button { min-height: 40px; }
+    #playerPageScreen .player-page-actions { margin-top: 8px; }
+
+    #setupPageScreen .player-page-sub { font-size: 14px; }
+    #setupPageScreen .best { font-size: 12.5px; }
+    #setupPageScreen .diff button, #setupPageScreen .mode-btn { min-height: 42px; }
+    #setupPageScreen .setup-actions .play-big,
+    #setupPageScreen .setup-actions .setup-change { min-height: 42px; }
+
+    /* pause e resultado cabendo na altura do navegador */
+    .game-overlay { gap: 6px; padding: 10px 16px; }
+    .game-overlay h2 { font-size: 26px; margin: 0; }
+    .game-overlay .track { margin: 0; font-size: 14px; }
+    .game-overlay .col { gap: 6px; }
+    .game-overlay .big-btn { min-height: 42px; padding: 8px 18px; font-size: 16px; }
+    .game-overlay .setting-row { padding: 5px 12px; min-height: 0; }
+    .help-overlay { padding-top: 14px; }
+
+    #menuScreen .play-big, #menuScreen .demo-btn { min-width: 0; overflow: hidden; }
+    #menuScreen .demo-btn { font-size: 12.5px; }
+    #playerPageScreen .player { height: calc(100dvh - 92px); }
+    #playerPageScreen .player-waverow canvas { height: 28px; }
+    #playerPageScreen .player-controls button { min-height: 34px; }
+    #playerPageScreen .player-page-actions button { min-height: 38px; }
+
+    /* botões grandes de volta: economiza na fita e nos respiros */
+    #menuScreen .menu-head h1 { font-size: 25px; }
+    #menuScreen .menu-head p { display: none; }
+    #menuScreen .reel { width: 34px; height: 34px; }
+    #menuScreen .tape { padding: 7px 12px 5px; }
+    #menuScreen .nav-entry { padding: 8px 12px; min-height: 52px; }
+    #menuScreen .nav-icon { width: 36px; height: 36px; }
+    #menuScreen .nav-title { font-size: 17px; }
+    #menuScreen .player-entry { min-height: 54px; }
+    #menuScreen .play-big, #menuScreen .demo-btn { min-height: 52px; }
+    #menuScreen .play-big { font-size: 15px; letter-spacing: .5px; flex: 1.35; }
+    #menuScreen .demo-btn { font-size: 12.5px; letter-spacing: .3px; }
+    #playerPageScreen .player { height: calc(100dvh - 102px); }
+    #playerPageScreen .player-controls button { min-height: 44px; }
+    #playerPageScreen .player-page-actions button { min-height: 47px; }
+    #playerPageScreen .player-waverow canvas { height: 24px; }
+    .game-overlay .big-btn { min-height: 50px; font-size: 17px; }
+    #setupPageScreen .diff button, #setupPageScreen .mode-btn { min-height: 48px; }
+    #setupPageScreen .setup-actions .play-big,
+    #setupPageScreen .setup-actions .setup-change { min-height: 48px; }
+
+    /* player: TV esticada, botões menores (ordem igual) */
+    #playerPageScreen .player { height: calc(100dvh - 96px); }
+    #playerPageScreen .player-controls button { min-height: 38px; }
+    #playerPageScreen .player-page-actions button { min-height: 42px; }
+    #playerPageScreen .player-screen { min-height: 0; }
+
+    /* player: tudo encaixado no painel preto, nada vazando */
+    #playerPageScreen .player {
+      height: calc(100dvh - 92px);
+      row-gap: 4px;
+      background: linear-gradient(#242426, #141415);
+    }
+    #playerPageScreen .player-controls {
+      padding: 6px; gap: 6px; align-self: start;
+      background: linear-gradient(#1b1b1d, #101011);
+    }
+    #playerPageScreen .player-controls button { min-height: 34px; }
+    #playerPageScreen .player-page-actions { margin-top: 7px; }
+    #playerPageScreen .player-page-actions button { min-height: 40px; }
+    #playerPageScreen .player-title { font-size: 14.5px; }
+
+    /* painel preto maior pra baixo */
+    #playerPageScreen .player { height: calc(100dvh - 80px); }
+    #playerPageScreen .player-page-actions { margin-top: 6px; }
+    #playerPageScreen .player-page-actions button { min-height: 38px; }
+  }
+
+  /* pause deitado organizado: botões à esquerda, ajustes à direita */
+  @media (orientation: landscape) and (max-height: 560px) {
+    #pauseOverlay {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      grid-template-areas:
+        "ptitle ptitle"
+        "pcol prow1"
+        "pcol prow2"
+        "pcol prow3"
+        "pcol prow4";
+      column-gap: 18px; row-gap: 7px;
+      align-content: center; justify-content: center;
+      padding: 12px max(18px, env(safe-area-inset-right, 0px)) 12px max(18px, env(safe-area-inset-left, 0px));
+      overflow: hidden;
+    }
+    #pauseOverlay[hidden] { display: none; }
+    #pauseOverlay > h2 { grid-area: ptitle; font-size: 28px; margin: 0; }
+    #pauseOverlay .track { display: none; }
+    #pauseOverlay .col {
+      grid-area: pcol; width: 100%; max-width: 340px;
+      justify-self: end; align-self: center; gap: 8px;
+    }
+    #pauseOverlay .col .big-btn { min-height: 46px; padding: 9px 16px; font-size: 16.5px; }
+    #pauseOverlay .setting-row {
+      width: 100%; max-width: 400px; justify-self: start;
+      min-height: 42px; padding: 5px 12px; margin: 0;
+      font-size: 15.5px;
+    }
+    #pauseOverlay .setting-row:nth-of-type(2) { grid-area: prow1; }
+    #pauseOverlay .setting-row:nth-of-type(3) { grid-area: prow2; }
+    #pauseOverlay .setting-row:nth-of-type(4) { grid-area: prow3; }
+    #pauseOverlay .setting-row:nth-of-type(5) { grid-area: prow4; }
+    #pauseOverlay .toggle { width: 50px; height: 29px; flex: none; }
+    #pauseOverlay .adj button { width: 36px; height: 36px; }
+  }
+
+  /* jogo deitado: combo e textos menores */
+  @media (orientation: landscape) and (max-height: 560px) {
+    .hud { top: calc(10px + env(safe-area-inset-top, 0px)); }
+    .hud .val { font-size: 22px; }
+    .hud .lbl { font-size: 10.5px; letter-spacing: 2px; }
+    .hud .sub { font-size: 11.5px; }
+    .judge { font-size: 30px; top: 22%; }
+    .judge-sub { font-size: 12.5px; top: calc(22% + 38px); }
+    .combo-big { font-size: 17px; top: calc(22% + 58px); }
+    .banner { font-size: 32px; }
+    .pause-btn { width: 44px; height: 44px; }
+    .fever-bar span { font-size: 11px; }
+  }
+
+  @media (orientation: landscape) and (max-height: 560px) {
+    .mode-pill { top: calc(52px + env(safe-area-inset-top, 0px)); font-size: 9.5px; padding: 2px 8px; letter-spacing: 1.4px; }
+  }
+  /* tela cheia da TV melhorada: vídeo preenche, título+progresso embaixo,
+     controles somem sozinhos e voltam ao tocar */
+  .player-full-ui {
+    position: absolute; z-index: 6; left: 0; right: 0; bottom: 0;
+    display: none; padding: 26px max(18px, env(safe-area-inset-right, 0px))
+      calc(14px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
+    background: linear-gradient(transparent, rgba(0,0,0,.72));
+    color: #f6f3ea; pointer-events: none;
+    transition: opacity .35s;
+  }
+  .player-screen:fullscreen .player-full-ui,
+  .player-screen:-webkit-full-screen .player-full-ui,
+  .player-screen.fake-fullscreen .player-full-ui { display: block; }
+  .player-full-ui .pfu-title {
+    font-size: 16px; font-weight: 700; letter-spacing: .4px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    text-shadow: 0 2px 8px rgba(0,0,0,.9);
+  }
+  .player-full-ui .pfu-bar {
+    margin-top: 8px; height: 5px; border-radius: 999px;
+    background: rgba(255,255,255,.28); overflow: hidden;
+  }
+  .player-full-ui .pfu-bar i {
+    display: block; height: 100%; width: 0%;
+    background: var(--accent); border-radius: 999px;
+  }
+  .player-full-ui .pfu-time {
+    margin-top: 5px; font-size: 12.5px; font-weight: 700;
+    color: rgba(246,243,234,.88); letter-spacing: .6px;
+  }
+  .player-screen.ui-hidden .player-full-ui,
+  .player-screen.ui-hidden .player-full-exit { opacity: 0; pointer-events: none; }
+  .player-full-exit { transition: opacity .35s; }
+  @media (orientation: landscape) {
+    .player-screen:fullscreen video,
+    .player-screen:-webkit-full-screen video,
+    .player-screen.fake-fullscreen video { object-fit: cover; }
+  }
+
+  /* X da tela cheia: pílula de vidro "SAIR ×" */
+  .player-full-exit {
+    width: auto; height: 40px; padding: 0 16px 0 14px;
+    border-radius: 999px; display: none; place-items: center;
+    font-size: 14px; font-weight: 800; letter-spacing: 1.6px;
+    background: rgba(16,16,18,.55);
+    border: 1px solid rgba(255,255,255,.35);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .player-full-exit:active { transform: scale(.96); }
+  /* controles da tela cheia: voltar 10s, play/pause, avançar 10s */
+  .pfu-controls {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    margin-top: 10px; pointer-events: auto;
+  }
+  .pfu-controls button {
+    width: 54px; height: 54px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.35);
+    background: rgba(16,16,18,.55); color: #f6f3ea;
+    backdrop-filter: blur(6px);
+    font-size: 15px; font-weight: 800; letter-spacing: .4px;
+    display: grid; place-items: center; padding: 0;
+    box-shadow: 0 6px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .pfu-controls button:active { transform: scale(.94); }
+  .pfu-controls .pfu-play {
+    width: 66px; height: 66px; font-size: 24px;
+    background: linear-gradient(#35c96f, #1d9e4b);
+    border-color: rgba(255,255,255,.45);
+  }
+  .player-full-ui .pfu-bar { pointer-events: auto; cursor: pointer; height: 8px; }
+
+  /* configurações deitadas: duas colunas organizadas */
+  @media (orientation: landscape) and (max-height: 560px) {
+    #settingsPageScreen.active {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        "shead shead"
+        "slab1 slab2"
+        "scard1 spages"
+        "slab3 slab4"
+        "snav scard2"
+        "sdone sdone";
+      column-gap: 16px; row-gap: 6px;
+      align-content: start;
+      overflow-y: auto;
+    }
+    #settingsPageScreen .notch,
+    #settingsPageScreen .player-page-sub { display: none; }
+    #settingsPageScreen .player-page-head { grid-area: shead; margin: 0; }
+    #settingsPageScreen .player-page-head h2 { font-size: 26px; }
+    #settingsPageScreen > :nth-child(4) { grid-area: slab1; }
+    #settingsPageScreen > :nth-child(5) { grid-area: scard1; }
+    #settingsPageScreen > :nth-child(6) { grid-area: slab2; }
+    #settingsPageScreen > :nth-child(7) { grid-area: spages; }
+    #settingsPageScreen > :nth-child(8) { grid-area: slab3; }
+    #settingsPageScreen > :nth-child(9) { grid-area: snav; }
+    #settingsPageScreen > :nth-child(10) { grid-area: slab4; }
+    #settingsPageScreen > :nth-child(11) { grid-area: scard2; }
+    #settingsPageScreen > :nth-child(12) { grid-area: sdone; }
+    #settingsPageScreen .menu-label { margin: 4px 2px 0; }
+    #settingsPageScreen .page-card { padding: 10px 14px; }
+    #settingsPageScreen .setting-row { min-height: 44px; padding: 6px 2px; }
+    #settingsPageScreen .menu-pages { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    #settingsPageScreen .page-entry { padding: 10px 12px; min-height: 0; }
+    #settingsPageScreen .nav-entry { padding: 9px 12px; }
+    #settingsPageScreen .nav-sub { display: none; }
+    #settingsPageScreen .page-note { font-size: 13px; line-height: 1.45; }
+    #settingsPageScreen #wipeSaveBtn { min-height: 44px; margin-top: 8px !important; }
+    #settingsPageScreen .page-done { min-height: 46px; margin-top: 4px; }
+  }
+
+  /* topo do jogo deitado sem sobreposição */
+  @media (orientation: landscape) and (max-height: 560px) {
+    .fever-bar { top: auto; bottom: 0; height: 7px; }
+    .fever-bar span { display: none; }
+    .hud { top: calc(14px + env(safe-area-inset-top, 0px)); }
+    .pause-btn { top: calc(12px + env(safe-area-inset-top, 0px)); width: 40px; height: 40px; }
+    .pause-btn svg { width: 17px; height: 17px; }
+    .mode-pill { top: calc(58px + env(safe-area-inset-top, 0px)); }
+  }
+</style>
 
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="description" content="SONORA — jogo de ritmo. Escolha um mp3 ou mp4 e jogue no ritmo da sua música." />
@@ -2892,7 +3387,7 @@
 
     <div class="menu-label"><span>MEMÓRIA</span></div>
     <div class="page-card">
-      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>SONORA v2.0.3</b> · Notificação de mídia e segundo plano nas configurações.</p>
+      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>SONORA v2.0.4</b> · Notificação de mídia e segundo plano nas configurações.</p>
       <button class="big-btn" id="wipeSaveBtn" style="width:100%;margin-top:12px">APAGAR MEMÓRIA</button>
     </div>
 
@@ -2989,7 +3484,17 @@
         </span>
         <div class="crt-overlay" aria-hidden="true"></div>
         <div class="tuning-static" aria-hidden="true"></div>
-        <button class="player-full-exit" id="playerFullExit" aria-label="Sair da tela cheia" title="Sair da tela cheia">×</button>
+        <div class="player-full-ui" aria-hidden="true">
+          <div class="pfu-title" id="pfuTitle"></div>
+          <div class="pfu-bar"><i id="pfuBar"></i></div>
+          <div class="pfu-controls">
+            <button id="pfuBack" aria-label="Voltar 10 segundos">↺10</button>
+            <button id="pfuPlay" class="pfu-play" aria-label="Tocar ou pausar">❚❚</button>
+            <button id="pfuFwd" aria-label="Avançar 10 segundos">10↻</button>
+          </div>
+          <div class="pfu-time" id="pfuTime">0:00 / 0:00</div>
+        </div>
+        <button class="player-full-exit" id="playerFullExit" aria-label="Sair da tela cheia" title="Sair da tela cheia">SAIR&nbsp;×</button>
       </div>
       <div class="player-title" id="playerTitle">Nenhuma música escolhida</div>
       <div class="player-waverow">
@@ -3034,7 +3539,6 @@
           <button id="plAddEmpty">+ ADICIONAR MÚSICAS</button>
         </div>
         <ol class="pl-list" id="plList"></ol>
-        <div class="pl-saved" id="plSaved" hidden></div>
       </div>
     </section>
 
@@ -3482,7 +3986,6 @@
   var playerPrevBtn = $("playerPrev"), playerNextBtn = $("playerNext"), playerShuffleBtn = $("playerShuffle");
   var playerLoopLabel = $("playerLoopLabel"), playerLoopOne = $("playerLoopOne");
   var plList = $("plList"), plEmpty = $("plEmpty"), plTotal = $("plTotal"), plClearBtn = $("plClear");
-  var plSaved = $("plSaved");
   var miniPlayer = $("miniPlayer"), miniTransport = $("miniTransport");
   var miniPlayBtn = $("miniPlay"), miniPrevBtn = $("miniPrev"), miniNextBtn = $("miniNext");
   var miniProgress = $("miniProgress");
@@ -4634,13 +5137,20 @@
     }
     if (screen === "player") drawWave();
     if (miniProgress) miniProgress.style.width = dur > 0 ? Math.min(100, (cur / dur) * 100) + "%" : "0%";
+    var pfuBar = $("pfuBar"), pfuTime = $("pfuTime");
+    if (pfuBar) pfuBar.style.width = dur > 0 ? Math.min(100, (cur / dur) * 100) + "%" : "0%";
+    if (pfuTime) pfuTime.textContent = fmtTime(cur) + " / " + fmtTime(dur);
   }
   function updatePlayerUI() {
     var has = hasPreview();
     var playing = has && previewIsPlaying();
     var dur = previewDuration();
     playerScreen.classList.toggle("playing", playing);
+    var pfuPlay = $("pfuPlay");
+    if (pfuPlay) pfuPlay.textContent = playing ? "❚❚" : "▶";
     playerTitle.textContent = currentName || "Nenhuma música escolhida";
+    var pfuTitle = $("pfuTitle");
+    if (pfuTitle) pfuTitle.textContent = currentName || "";
     var posTxt = playlist.length > 1 && playlistIndex >= 0
       ? (playlistIndex + 1) + "/" + playlist.length + " · " : "";
     playerKind.textContent = currentItem() && currentItem().bad ? posTxt + "NÃO LEU"
@@ -4975,28 +5485,7 @@
       addedAt: it.addedAt || Date.now(), blob: it.file
     };
   }
-  function updateSavedMusicUI() {
-    if (!plSaved) return;
-    var files = playlist.filter(function (it) { return it.kind === "file"; });
-    if (!files.length) { plSaved.hidden = true; plSaved.textContent = ""; return; }
-    var saving = files.some(function (it) { return it.savedState === "saving"; });
-    var failed = files.some(function (it) { return it.savedState === "error"; });
-    var saved = files.filter(function (it) { return it.savedState === "saved"; });
-    var bytes = saved.reduce(function (sum, it) { return sum + (it.file ? it.file.size : 0); }, 0);
-    plSaved.hidden = false;
-    plSaved.classList.toggle("error", failed);
-    if (saving) {
-      plSaved.textContent = "💾 Salvando no aparelho…";
-    } else if (failed && !saved.length) {
-      plSaved.textContent = "⚠ Não consegui salvar as músicas neste aparelho (espaço ou navegador). Elas tocam agora, mas não voltam ao reabrir.";
-    } else if (failed) {
-      plSaved.textContent = "💾 " + saved.length + (saved.length === 1 ? " música salva" : " músicas salvas") +
-        " neste aparelho · " + fmtSize(bytes) + " — mas alguma não coube salvar.";
-    } else {
-      plSaved.textContent = "💾 " + saved.length + (saved.length === 1 ? " música salva" : " músicas salvas") +
-        " neste aparelho · " + fmtSize(bytes) + " — voltam ao reabrir.";
-    }
-  }
+  function updateSavedMusicUI() {}
   function persistQueueMeta() {
     var order = playlist.filter(function (it) { return it.kind === "file" && it.savedId; })
       .map(function (it) { return it.savedId; });
@@ -6424,6 +6913,7 @@
 
   // ---------- desenho ----------
   var W = 0, H = 0, DPR = 1, noteScale = 1;
+  var PW = 0, PX = 0; // largura/posição da pista (centralizada no horizontal)
   var pulseGrad = null, laneGrads = [null, null, null, null];
   function resize() {
     var dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -6431,12 +6921,16 @@
     if (r.width === W && r.height === H && dpr === DPR && W) return;
     DPR = dpr;
     W = r.width; H = r.height;
+    // deitado, a pista fica no meio com largura de celular grande:
+    // os polegares alcançam as 4 colunas sem espalhar pela tela toda
+    PW = Math.min(W, Math.max(430, H * 1.55));
+    PX = (W - PW) / 2;
     canvas.width = Math.round(W * DPR);
     canvas.height = Math.round(H * DPR);
     pulseGrad = null; laneGrads = [null, null, null, null];
     // notas e alvos crescem junto com a tela (tablet) e encolhem
     // um pouco em telas baixas (celular deitado)
-    noteScale = Math.max(0.78, Math.min(1.85, Math.min(W / 400, H / 620)));
+    noteScale = Math.max(0.8, Math.min(1.85, Math.min(PW / 400, H / 560)));
   }
   window.addEventListener("resize", resize);
   window.addEventListener("orientationchange", function () { setTimeout(resize, 60); });
@@ -6445,7 +6939,7 @@
   function targetY() {
     return H - Math.max(62, Math.min(150, 104 * Math.pow(noteScale, 0.55), H * 0.2));
   }
-  function laneX(lane) { return (W / 4) * (lane + 0.5); }
+  function laneX(lane) { return PX + (PW / 4) * (lane + 0.5); }
 
   var drawRaf = 0;
   function startDraw() {
@@ -6470,8 +6964,17 @@
     }
     ctx2d.setTransform(DPR, 0, 0, DPR, shX * DPR, shY * DPR);
     ctx2d.clearRect(-12, -12, W + 24, H + 24);
+    // laterais escurecidas fora da pista (celular deitado / tela larga)
+    if (PX > 6) {
+      ctx2d.fillStyle = "rgba(6,6,10,.42)";
+      ctx2d.fillRect(0, 0, PX, H);
+      ctx2d.fillRect(PX + PW, 0, W - PX - PW, H);
+      ctx2d.fillStyle = "rgba(255,255,255,.14)";
+      ctx2d.fillRect(PX - 1, 0, 2, H);
+      ctx2d.fillRect(PX + PW - 1, 0, 2, H);
+    }
     var ty = targetY();
-    var topY = Math.max(64, Math.min(128, H * 0.14));
+    var topY = Math.max(50, Math.min(128, H * 0.14));
 
     var cfg = effectiveCfg();
     var inSong = state === "playing" || state === "paused";
@@ -6733,7 +7236,7 @@
         }
         ctx2d.globalAlpha = glowA;
         ctx2d.fillStyle = laneGrads[lane];
-        ctx2d.fillRect(x2 - W / 8, topY, W / 4, ty - topY + 40);
+        ctx2d.fillRect(x2 - PW / 8, topY, PW / 4, ty - topY + 40);
         ctx2d.globalAlpha = 1;
       }
       var R = 30 * noteScale * (1 + pulse * 0.07 + flash * 0.12);
@@ -6765,7 +7268,8 @@
 
   function pointerLaneAt(e) {
     var r = gameScreen.getBoundingClientRect();
-    return Math.min(3, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * 4)));
+    var pw = PW || r.width, px = PW ? PX : 0;
+    return Math.min(3, Math.max(0, Math.floor(((e.clientX - r.left - px) / pw) * 4)));
   }
   gameScreen.addEventListener("pointerdown", function (e) {
     if (e.target.closest("button") || e.target.closest(".game-overlay")) return;
@@ -6865,7 +7369,14 @@
     if (previewIsPlaying()) pausePreview(); else playPreview();
   }
   playerPlayBtn.addEventListener("click", togglePreview);
-  playerScreen.addEventListener("click", togglePreview);
+  playerScreen.addEventListener("click", function () {
+    if (playerIsFullscreen() && playerScreen.classList.contains("ui-hidden")) {
+      pokeFullscreenUI();
+      return;
+    }
+    togglePreview();
+    if (playerIsFullscreen()) pokeFullscreenUI();
+  });
   playerBackBtn.addEventListener("click", function () { seekPreview(previewCurrent() - 10); });
   playerFwdBtn.addEventListener("click", function () { seekPreview(previewCurrent() + 10); });
   playerStopBtn.addEventListener("click", stopPreview);
@@ -6946,8 +7457,20 @@
   function playerIsFullscreen() {
     return playerFakeFullscreen || playerFullscreenElement() === playerScreen;
   }
+  var fullUiTimer = null;
+  function pokeFullscreenUI() {
+    playerScreen.classList.remove("ui-hidden");
+    if (fullUiTimer) clearTimeout(fullUiTimer);
+    if (playerIsFullscreen()) {
+      fullUiTimer = setTimeout(function () {
+        playerScreen.classList.add("ui-hidden");
+      }, 2800);
+    }
+  }
   function syncFullscreenUI() {
     var on = playerIsFullscreen();
+    if (on) pokeFullscreenUI();
+    else playerScreen.classList.remove("ui-hidden");
     playerScreen.classList.toggle("tube-fullscreen", on && crtOn);
     playerFullBtn.classList.toggle("on", on);
     playerFullBtn.setAttribute("aria-pressed", String(on));
@@ -7021,6 +7544,32 @@
     if (playerIsFullscreen()) exitPlayerFullscreen();
     else enterPlayerFullscreen();
   });
+  [["pfuBack", -10], ["pfuFwd", 10]].forEach(function (pair) {
+    var b = $(pair[0]);
+    if (b) b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      seekPreview(previewCurrent() + pair[1]);
+      pokeFullscreenUI();
+    });
+  });
+  var pfuPlayBtn = $("pfuPlay");
+  if (pfuPlayBtn) pfuPlayBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    togglePreview();
+    pokeFullscreenUI();
+  });
+  var pfuBarEl = $("pfuBar");
+  if (pfuBarEl && pfuBarEl.parentElement) {
+    pfuBarEl.parentElement.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var r = this.getBoundingClientRect();
+      var dur = previewDuration();
+      if (dur > 0 && r.width > 0) {
+        seekPreview(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * dur);
+      }
+      pokeFullscreenUI();
+    });
+  }
   playerFullExitBtn.addEventListener("click", function (e) {
     e.stopPropagation();
     exitPlayerFullscreen();
