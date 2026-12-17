@@ -110,6 +110,55 @@
     --panel:rgba(67,48,122,.16); --overlay:rgba(239,234,253,.97);
     --stage1:#37245e; --stage2:#150d2b;
   }
+
+  .wrap[data-theme="maracuja"] {
+    --bg1:#fdf3c9; --bg2:#f9e29a; --bg3:#f2cc66;
+    --ink:#4a3200; --muted:#6e520f; --faint:#93742c;
+    --accent:#e8a812; --accent-dark:#b57f06; --accent-deep:#7a5500; --accent-text:#8a5a00;
+    --band:#5c3a6e; --tape1:#fffbe8; --tape2:#fdf0b8; --frame:#5c430a;
+    --panel:rgba(92,67,10,.16); --overlay:rgba(253,243,201,.97);
+    --stage1:#4a3808; --stage2:#1f1602;
+  }
+  .wrap[data-theme="floresta"] {
+    --bg1:#dcead2; --bg2:#b9d3a8; --bg3:#93b87e;
+    --ink:#1d3319; --muted:#3c5a36; --faint:#5f7f57;
+    --accent:#4e9a3d; --accent-dark:#2e6b24; --accent-deep:#1a4715; --accent-text:#2e6b24;
+    --band:#2e2418; --tape1:#f4f8ec; --tape2:#ddeacb; --frame:#2e4423;
+    --panel:rgba(46,68,35,.16); --overlay:rgba(220,234,210,.97);
+    --stage1:#1d3319; --stage2:#0a1808;
+  }
+  .wrap[data-theme="vulcao"] {
+    --bg1:#3a2320; --bg2:#2a1714; --bg3:#180c0a;
+    --ink:#ffe9dd; --muted:#f0c4ae; --faint:#c08a72;
+    --accent:#ff6a2a; --accent-dark:#d94a08; --accent-deep:#8a2c04; --accent-text:#ffb08a;
+    --band:#0d0503; --tape1:#4a2c24; --tape2:#331c16; --frame:#c08a72;
+    --panel:rgba(255,255,255,.10); --card:rgba(255,255,255,.08);
+    --overlay:rgba(24,12,10,.97); --stage1:#3a1710; --stage2:#120604;
+  }
+  .wrap[data-theme="galaxia"] {
+    --bg1:#1b1e3d; --bg2:#12142c; --bg3:#0a0b1c;
+    --ink:#eef0ff; --muted:#c2c7f2; --faint:#8f96cf;
+    --accent:#6a7cff; --accent-dark:#4353d9; --accent-deep:#27338a; --accent-text:#aab4ff;
+    --band:#07081a; --tape1:#262a52; --tape2:#191c3a; --frame:#8f96cf;
+    --panel:rgba(255,255,255,.10); --card:rgba(255,255,255,.08);
+    --overlay:rgba(10,11,28,.97); --stage1:#1b1e4d; --stage2:#07081a;
+  }
+  .wrap[data-theme="cristal"] {
+    --bg1:#eef7fa; --bg2:#d9edf2; --bg3:#bcdfe8;
+    --ink:#173b45; --muted:#3c5f6b; --faint:#5f8271;
+    --accent:#2bb3c4; --accent-dark:#128294; --accent-deep:#0a5563; --accent-text:#0d6b7a;
+    --band:#0f3d4c; --tape1:#ffffff; --tape2:#e2f2f6; --frame:#17495a;
+    --panel:rgba(23,73,90,.14); --overlay:rgba(238,247,250,.97);
+    --stage1:#173d4d; --stage2:#081a24;
+  }
+  .wrap[data-theme="arcoiris"] {
+    --bg1:#fdf0f5; --bg2:#fde8d9; --bg3:#e3f2d9;
+    --ink:#3a2430; --muted:#64455a; --faint:#8a6a7d;
+    --accent:#e83e8c; --accent-dark:#c2186b; --accent-deep:#8c0f4d; --accent-text:#b3125f;
+    --band:#3a2430; --tape1:#ffffff; --tape2:#fdeef4; --frame:#5c3a4d;
+    --panel:rgba(92,58,77,.14); --overlay:rgba(253,240,245,.97);
+    --stage1:#3a2438; --stage2:#180a18;
+  }
   .wrap[data-theme="carbono"] {
     --bg1:#3a3d42; --bg2:#26282c; --bg3:#17181b;
     --ink:#f2f3f5; --muted:#c9ccd1; --faint:#9aa0a8;
@@ -981,7 +1030,7 @@
   /* ============================================================
      TELA DO PLAYER (página própria: ouvir a música / ver o vídeo)
      ============================================================ */
-  #playerPageScreen, #pacePageScreen, #themePageScreen, #setupPageScreen, #settingsPageScreen {
+  #playerPageScreen, #pacePageScreen, #themePageScreen, #setupPageScreen, #settingsPageScreen, #lojaPageScreen {
     padding: var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l);
     background-color: var(--bg2);
     background-image:
@@ -990,7 +1039,7 @@
     box-shadow: inset 0 0 0 1px rgba(60,55,40,.35), inset 0 2px 0 rgba(255,255,255,.5);
     overflow-y: auto;
   }
-  #playerPageScreen > *, #pacePageScreen > *, #themePageScreen > *, #setupPageScreen > *, #settingsPageScreen > * { flex: none; }
+  #playerPageScreen > *, #pacePageScreen > *, #themePageScreen > *, #setupPageScreen > *, #settingsPageScreen > *, #lojaPageScreen > * { flex: none; }
   .player-page-head {
     display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px;
   }
@@ -1499,6 +1548,12 @@
     radial-gradient(circle at 28% 70%, #bef264 0 4.5px, transparent 5.5px),
     radial-gradient(circle at 72% 70%, #bef264 0 4.5px, transparent 5.5px),
     linear-gradient(180deg, #0c0d0f 0 36%, #4a4e55 37%, #1d1f23 100%); }
+  .theme-btn[data-theme-btn="maracuja"] .swatch { background: linear-gradient(135deg,#f9e29a,#e8a812 55%,#5c3a6e); }
+  .theme-btn[data-theme-btn="floresta"] .swatch { background: linear-gradient(135deg,#b9d3a8,#4e9a3d 55%,#1a4715); }
+  .theme-btn[data-theme-btn="vulcao"] .swatch { background: linear-gradient(135deg,#ff6a2a,#8a2c04 55%,#180c0a); }
+  .theme-btn[data-theme-btn="galaxia"] .swatch { background: linear-gradient(135deg,#6a7cff,#27338a 55%,#07081a); }
+  .theme-btn[data-theme-btn="cristal"] .swatch { background: linear-gradient(135deg,#ffffff,#2bb3c4 55%,#0a5563); }
+  .theme-btn[data-theme-btn="arcoiris"] .swatch { background: linear-gradient(90deg,#ff5a5a,#ffb03a,#ffe93a,#3fd07c,#2bb3c4,#7c4dff,#e83e8c); }
   .theme-btn[data-theme-btn="retro"] .swatch { background:
     radial-gradient(circle at 28% 70%, #ff7ab8 0 4.5px, transparent 5.5px),
     radial-gradient(circle at 72% 70%, #5ee7ff 0 4.5px, transparent 5.5px),
@@ -1959,7 +2014,7 @@
   }
   .fever-bar i {
     display: block; height: 100%; width: 100%;
-    background: linear-gradient(90deg, #ffb03a, #ff6a4d, #ff4d8d);
+    background: linear-gradient(90deg, #b8860b, #ffd700, #fff3b0, #ffd700);
     transform: scaleX(0); transform-origin: left; will-change: transform;
   }
   .fever-bar span {
@@ -1971,12 +2026,12 @@
   @keyframes feverflow { from { filter: brightness(1); } to { filter: brightness(1.45); } }
   #gameScreen.fever::after {
     content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none;
-    box-shadow: inset 0 0 70px 18px rgba(255,120,40,.5);
+    box-shadow: inset 0 0 70px 18px rgba(255,200,40,.5);
     animation: feverglow .45s ease-in-out infinite alternate;
   }
   @keyframes feverglow {
-    from { box-shadow: inset 0 0 46px 10px rgba(255,120,40,.35); }
-    to { box-shadow: inset 0 0 84px 24px rgba(255,80,90,.6); }
+    from { box-shadow: inset 0 0 46px 10px rgba(255,200,40,.35); }
+    to { box-shadow: inset 0 0 84px 24px rgba(255,215,0,.6); }
   }
   .badges { display: flex; gap: 7px; flex-wrap: wrap; min-height: 0; }
   .badges:empty { display: none; }
@@ -2340,7 +2395,7 @@
   /* celular deitado / telas baixas: compacta sem cortar o jogo */
   @media (max-height: 560px) {
     .wrap { --pad-t: calc(38px + env(safe-area-inset-top, 0px)); }
-    #menuScreen, #playerPageScreen, #pacePageScreen, #themePageScreen, #setupPageScreen, #settingsPageScreen {
+    #menuScreen, #playerPageScreen, #pacePageScreen, #themePageScreen, #setupPageScreen, #settingsPageScreen, #lojaPageScreen {
       padding-top: var(--pad-t);
     }
     .notch { height: 26px; }
@@ -2455,7 +2510,7 @@
   /* ícones analógicos do menu */
   .analog-icon svg { width: 26px; height: 26px; display: block; }
   #menuScreen .pe-icon.analog-icon svg { width: 30px; height: 30px; }
-  #menuScreen .nav-icon.analog-icon { color: #5b4a38; }
+  #menuScreen .nav-icon.analog-icon { color: var(--accent-text); }
 
   /* barra em forma de onda do player */
   #playerWave {
@@ -2614,6 +2669,206 @@
     background:
       repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, rgba(0,0,0,0) 1px 3px),
       radial-gradient(ellipse at center, #ffb03a, #8a4d08 68%, #2b1802);
+  }
+
+
+  .player-screen.tv-turquesa { --tv-border:#07332e; --tv-frame-line:rgba(170,255,240,.3);
+    --tv-bezel-bg: radial-gradient(ellipse at center, #2ec4b6 0%, #128274 58%, #04231f 100%); }
+  .player-screen.crt.tv-turquesa { box-shadow: inset 0 0 0 1px var(--tv-frame-line), inset 0 0 54px rgba(0,0,0,.55), 0 0 0 2px rgba(46,196,182,.75), 0 8px 22px rgba(0,0,0,.3); }
+  .tv-theme-btn[data-tv-theme="turquesa"] .tv-swatch { background: radial-gradient(ellipse at center, #2ec4b6, #128274 58%, #04231f); }
+  .player-screen.tv-laranja70 { --tv-border:#4a2405; --tv-frame-line:rgba(255,220,180,.3);
+    --tv-bezel-bg: radial-gradient(ellipse at center, #f59a3c 0%, #c96a12 58%, #3d1e04 100%); }
+  .player-screen.crt.tv-laranja70 { box-shadow: inset 0 0 0 1px var(--tv-frame-line), inset 0 0 54px rgba(0,0,0,.55), 0 0 0 2px rgba(245,154,60,.75), 0 8px 22px rgba(0,0,0,.3); }
+  .tv-theme-btn[data-tv-theme="laranja70"] .tv-swatch { background: radial-gradient(ellipse at center, #f59a3c, #c96a12 58%, #3d1e04); }
+  .player-screen.tv-roxa { --tv-border:#24073d; --tv-frame-line:rgba(230,200,255,.3);
+    --tv-bezel-bg: radial-gradient(ellipse at center, #9d6bff 0%, #5e35c9 58%, #1c073d 100%); }
+  .player-screen.crt.tv-roxa { box-shadow: inset 0 0 0 1px var(--tv-frame-line), inset 0 0 54px rgba(0,0,0,.55), 0 0 0 2px rgba(157,107,255,.8), 0 0 24px rgba(157,107,255,.35), 0 8px 22px rgba(0,0,0,.3); }
+  .tv-theme-btn[data-tv-theme="roxa"] .tv-swatch { background: radial-gradient(ellipse at center, #9d6bff, #5e35c9 58%, #1c073d); }
+  .player-screen.tv-perola { --tv-border:#8a8f96; --tv-frame-line:rgba(90,95,105,.25);
+    --tv-bezel-bg: linear-gradient(145deg, #ffffff 0%, #e8ebef 45%, #b9bfc9 100%); }
+  .player-screen.crt.tv-perola { box-shadow: inset 0 0 0 1px var(--tv-frame-line), inset 0 0 54px rgba(90,95,105,.35), 0 0 0 2px rgba(230,235,240,.85), 0 8px 22px rgba(0,0,0,.3); }
+  .tv-theme-btn[data-tv-theme="perola"] .tv-swatch { background: linear-gradient(145deg, #ffffff, #e8ebef 45%, #b9bfc9); }
+  .player-screen.tv-arcoiris { --tv-border:#3a2430; --tv-frame-line:rgba(255,255,255,.35);
+    --tv-bezel-bg: linear-gradient(120deg, #ff5a5a, #ffb03a, #ffe93a, #3fd07c, #2bb3c4, #7c4dff, #e83e8c); }
+  .player-screen.crt.tv-arcoiris { box-shadow: inset 0 0 0 1px var(--tv-frame-line), inset 0 0 54px rgba(0,0,0,.45), 0 0 0 2px rgba(255,255,255,.6), 0 8px 22px rgba(0,0,0,.3); }
+  .tv-theme-btn[data-tv-theme="arcoiris"] .tv-swatch { background: linear-gradient(120deg, #ff5a5a, #ffb03a, #ffe93a, #3fd07c, #2bb3c4, #7c4dff, #e83e8c); }
+  .tv-theme-btn.locked .tv-swatch { filter: grayscale(.85) brightness(.75); }
+  .tv-theme-btn.locked .tv-name, .tv-theme-btn.locked .tv-desc { opacity: .65; }
+
+
+  .wrap[data-theme="ouropreto"] {
+    --bg1:#26221a; --bg2:#1a1712; --bg3:#100e0a;
+    --ink:#f7e8bb; --muted:#d9c48a; --faint:#a8905c;
+    --accent:#ffd700; --accent-dark:#d4a017; --accent-deep:#8a6208; --accent-text:#ffd700;
+    --band:#000; --tape1:#3a3424; --tape2:#26221a; --frame:#ffd700;
+    --panel:rgba(255,255,255,.10); --card:rgba(255,255,255,.08);
+    --overlay:rgba(16,14,10,.97); --stage1:#2a2410; --stage2:#0d0b04;
+  }
+  .wrap[data-theme="algodao"] {
+    --bg1:#ffeef7; --bg2:#ffd9ec; --bg3:#ffbfe0;
+    --ink:#57182b; --muted:#7d3549; --faint:#a05a6e;
+    --accent:#ff7fc4; --accent-dark:#e83e9b; --accent-deep:#b3126b; --accent-text:#c2187a;
+    --band:#7a2450; --tape1:#fff5fa; --tape2:#ffe0f0; --frame:#a03a72;
+    --panel:rgba(160,58,114,.14); --overlay:rgba(255,238,247,.97);
+    --stage1:#57182b; --stage2:#20060f;
+  }
+  .wrap[data-theme="cibernetica"] {
+    --bg1:#0d1b1e; --bg2:#081214; --bg3:#040a0b;
+    --ink:#d9fbff; --muted:#9adbe8; --faint:#5f9aa8;
+    --accent:#00e5ff; --accent-dark:#00b8d4; --accent-deep:#007a8a; --accent-text:#4deaff;
+    --band:#02181c; --tape1:#12333a; --tape2:#0b2228; --frame:#00e5ff;
+    --panel:rgba(255,255,255,.10); --card:rgba(255,255,255,.08);
+    --overlay:rgba(4,10,11,.97); --stage1:#0d2b33; --stage2:#03100f;
+  }
+  .wrap[data-theme="inverno"] {
+    --bg1:#e8f1f8; --bg2:#cfe2f2; --bg3:#aecfe8;
+    --ink:#17304a; --muted:#3c5a78; --faint:#5f7f9e;
+    --accent:#4a90d9; --accent-dark:#2a6bb3; --accent-deep:#174a80; --accent-text:#1d5c99;
+    --band:#0f2c4a; --tape1:#ffffff; --tape2:#e2eef8; --frame:#2a4a6e;
+    --panel:rgba(42,74,110,.14); --overlay:rgba(232,241,248,.97);
+    --stage1:#17304a; --stage2:#081624;
+  }
+  .theme-btn[data-theme-btn="ouropreto"] .swatch { background: linear-gradient(135deg,#ffd700,#8a6208 45%,#100e0a); }
+  .theme-btn[data-theme-btn="algodao"] .swatch { background: linear-gradient(135deg,#fff5fa,#ff7fc4 55%,#7a2450); }
+  .theme-btn[data-theme-btn="cibernetica"] .swatch { background: linear-gradient(135deg,#00e5ff,#007a8a 55%,#040a0b); }
+  .theme-btn[data-theme-btn="inverno"] .swatch { background: linear-gradient(135deg,#ffffff,#4a90d9 55%,#174a80); }
+  .player-screen.tv-ouropreto { --tv-border:#000; --tv-frame-line:rgba(255,215,0,.4);
+    --tv-bezel-bg: linear-gradient(145deg, #3a3424 0%, #14110a 50%, #000 100%); }
+  .player-screen.crt.tv-ouropreto { box-shadow: inset 0 0 0 1px var(--tv-frame-line), inset 0 0 54px rgba(0,0,0,.7), 0 0 0 2px rgba(255,215,0,.85), 0 0 26px rgba(255,215,0,.3), 0 8px 22px rgba(0,0,0,.3); }
+  .tv-theme-btn[data-tv-theme="ouropreto"] .tv-swatch { background: linear-gradient(145deg, #3a3424, #14110a 50%, #000); }
+  .player-screen.tv-cibernetica { --tv-border:#02181c; --tv-frame-line:rgba(0,229,255,.4);
+    --tv-bezel-bg: radial-gradient(ellipse at center, #12333a 0%, #081a1e 58%, #02090b 100%); }
+  .player-screen.crt.tv-cibernetica { box-shadow: inset 0 0 0 1px var(--tv-frame-line), inset 0 0 54px rgba(0,0,0,.7), 0 0 0 2px rgba(0,229,255,.85), 0 0 26px rgba(0,229,255,.35), 0 8px 22px rgba(0,0,0,.3); }
+  .tv-theme-btn[data-tv-theme="cibernetica"] .tv-swatch { background: radial-gradient(ellipse at center, #12333a, #081a1e 58%, #02090b); }
+  .player-screen.tv-algodao { --tv-border:#a03a72; --tv-frame-line:rgba(255,220,240,.4);
+    --tv-bezel-bg: radial-gradient(ellipse at center, #ffd9ec 0%, #ff9fd2 58%, #a03a72 100%); }
+  .player-screen.crt.tv-algodao { box-shadow: inset 0 0 0 1px var(--tv-frame-line), inset 0 0 54px rgba(160,58,114,.4), 0 0 0 2px rgba(255,159,210,.85), 0 8px 22px rgba(0,0,0,.3); }
+  .tv-theme-btn[data-tv-theme="algodao"] .tv-swatch { background: radial-gradient(ellipse at center, #ffd9ec, #ff9fd2 58%, #a03a72); }
+  .player-screen.tv-inverno { --tv-border:#2a4a6e; --tv-frame-line:rgba(220,240,255,.4);
+    --tv-bezel-bg: linear-gradient(145deg, #ffffff 0%, #cfe2f2 45%, #7aa8cf 100%); }
+  .player-screen.crt.tv-inverno { box-shadow: inset 0 0 0 1px var(--tv-frame-line), inset 0 0 54px rgba(42,74,110,.35), 0 0 0 2px rgba(190,220,245,.9), 0 8px 22px rgba(0,0,0,.3); }
+  .tv-theme-btn[data-tv-theme="inverno"] .tv-swatch { background: linear-gradient(145deg, #ffffff, #cfe2f2 45%, #7aa8cf); }
+  /* loja */
+  .loja-saldo { display:flex; align-items:center; gap:10px; background:linear-gradient(135deg,#fff3b0,#ffd700);
+    color:#4a3200; border:3px solid #b8860b; border-radius:16px; padding:12px 16px; font-weight:900; font-size:19px;
+    box-shadow:0 4px 14px rgba(184,134,11,.35); margin-bottom:12px; }
+  .loja-saldo small { font-weight:700; font-size:12.5px; opacity:.85; }
+  .loja-preco { align-self:flex-start; padding:5px 12px; border-radius:999px; white-space:nowrap;
+    font-size:12.5px; font-weight:900; letter-spacing:.6px; background:linear-gradient(135deg,#fff3b0,#ffd700);
+    color:#4a3200; border:2px solid #b8860b; }
+  .theme-btn.comprada .tstatus, .tv-theme-btn.comprada .tstatus { background:linear-gradient(var(--accent),var(--accent-dark)); color:#f4f2ea; }
+
+
+  .raridade { align-self:flex-start; padding:4px 10px; border-radius:999px; white-space:nowrap;
+    font-size:11px; font-weight:900; letter-spacing:1.2px; border:2px solid currentColor; }
+  .raridade.comum { color:#7a7a7a; background:rgba(122,122,122,.12); }
+  .raridade.raro { color:#2a6bb3; background:rgba(74,144,217,.14); }
+  .raridade.epico { color:#8a2be2; background:rgba(160,80,255,.14); }
+  .raridade.lendario { color:#b8860b; background:linear-gradient(135deg,rgba(255,243,176,.9),rgba(255,215,0,.35)); }
+
+
+  .raridade-legenda { display:flex; flex-wrap:wrap; gap:8px; margin:2px 0 14px; }
+
+
+  /* loja estilo music player: painel escuro VHS */
+  #lojaPageScreen .loja-saldo { background:linear-gradient(180deg,#2b2b2e,#101012); color:#f4f2ea;
+    border:2px solid #000; box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 6px 0 rgba(0,0,0,.35), 0 12px 22px rgba(0,0,0,.25);
+    border-radius:18px; }
+  #lojaPageScreen .loja-saldo small { color:#c9c9cf; }
+  #lojaPageScreen .theme-row, #lojaPageScreen .tv-theme-row {
+    display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  #lojaPageScreen .theme-btn, #lojaPageScreen .tv-theme-btn {
+    display:flex; flex-direction:column; align-items:stretch; gap:8px; text-align:left;
+    background:linear-gradient(180deg,#2b2b2e,#141416); color:#f4f2ea; border:2px solid #000; border-radius:18px;
+    padding:14px; box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 5px 0 rgba(0,0,0,.4), 0 10px 18px rgba(0,0,0,.22); }
+  #lojaPageScreen .theme-btn:active, #lojaPageScreen .tv-theme-btn:active { transform:translateY(3px); box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 2px 0 rgba(0,0,0,.4); }
+  #lojaPageScreen .swatch-wrap { width:100%; }
+  #lojaPageScreen .swatch { width:100%; height:64px; border-radius:12px; }
+  #lojaPageScreen .tv-swatch { width:100%; height:64px; border-radius:12px; }
+  #lojaPageScreen .tname, #lojaPageScreen .tv-name { color:#f4f2ea; font-size:16px; letter-spacing:.4px; }
+  #lojaPageScreen .tdesc, #lojaPageScreen .tv-desc { color:#b9b9c2; font-size:12.5px; }
+  #lojaPageScreen .raridade { align-self:flex-start; }
+  #lojaPageScreen .loja-preco, #lojaPageScreen .tstatus { align-self:stretch; text-align:center; }
+  #lojaPageScreen .theme-btn.locked .swatch, #lojaPageScreen .tv-theme-btn.locked .tv-swatch { filter:none; opacity:1; }
+  @media (orientation: landscape) {
+    #lojaPageScreen .theme-row, #lojaPageScreen .tv-theme-row { grid-template-columns:repeat(4,1fr); }
+  }
+
+
+  #lojaPageScreen { background:linear-gradient(180deg,#1c1c1f,#0c0c0e); }
+  #lojaPageScreen h2 { color:#f4f2ea; }
+  #lojaPageScreen .player-page-sub { color:#b9b9c2; }
+  #lojaPageScreen .menu-label span { color:#e8e6de; }
+  #lojaPageScreen .menu-label .diff-hint { color:#8f8f99; }
+  #lojaPageScreen .tdesc, #lojaPageScreen .tv-desc { display:none; }
+  #lojaPageScreen .theme-hint { color:#b9b9c2; }
+  #lojaPageScreen .menu-foot { color:#8f8f99; }
+
+
+  #lojaPageScreen .tstatus { position:static; align-self:stretch; text-align:center;
+    background:linear-gradient(135deg,#fff3b0,#ffd700); color:#4a3200; border:2px solid #b8860b;
+    font-size:13px; padding:7px 12px; }
+  #lojaPageScreen .theme-btn.sel .tstatus, #lojaPageScreen .tv-theme-btn.sel .tstatus {
+    background:linear-gradient(var(--accent),var(--accent-dark)); color:#f4f2ea; border-color:transparent; }
+  #lojaPageScreen { background:
+    radial-gradient(420px 300px at 15% 0%, rgba(255,127,196,.20), transparent 65%),
+    radial-gradient(420px 320px at 90% 25%, rgba(0,229,255,.16), transparent 65%),
+    radial-gradient(460px 340px at 20% 80%, rgba(255,215,0,.13), transparent 65%),
+    linear-gradient(180deg,#1c1c1f,#0c0c0e); }
+
+
+  .unlock-overlay { position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center;
+    background:rgba(8,8,10,.82); backdrop-filter:blur(6px); padding:24px; }
+  .unlock-overlay[hidden] { display:none; }
+  .unlock-card { width:min(340px,100%); text-align:center; color:#f4f2ea; border-radius:24px; padding:28px 24px 24px;
+    background:linear-gradient(180deg,#2b2b2e,#121214); border:2px solid rgba(255,215,0,.55);
+    box-shadow:0 0 0 4px rgba(255,215,0,.15), 0 24px 50px rgba(0,0,0,.55);
+    animation:unlockPop .55s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes unlockPop { 0%{transform:scale(.6) translateY(30px);opacity:0} 100%{transform:scale(1) translateY(0);opacity:1} }
+  .unlock-stars { color:#ffd700; font-size:22px; letter-spacing:8px; animation:unlockStars 1.2s ease-in-out infinite alternate; }
+  @keyframes unlockStars { from{opacity:.45; transform:scale(.94)} to{opacity:1; transform:scale(1.08)} }
+  .unlock-swatch { height:110px; border-radius:16px; margin:16px 0 18px; border:2px solid rgba(255,255,255,.25);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.35), 0 12px 24px rgba(0,0,0,.4);
+    animation:unlockShine 1.6s ease-in-out infinite alternate; }
+  @keyframes unlockShine { from{filter:brightness(.92)} to{filter:brightness(1.18)} }
+  .unlock-title { font-weight:900; letter-spacing:2px; color:#ffd700; margin:0; }
+  .unlock-name { font-size:26px; font-weight:900; margin:6px 0 2px; }
+  .unlock-sub { color:#b9b9c2; margin:0 0 18px; font-size:14px; }
+  .unlock-card .big-btn { width:100%; }
+
+
+  /* pagina de temas: so os liberados, pra usar */
+  #themePageScreen .theme-btn.locked, #themePageScreen .tv-theme-btn.locked { display:none; }
+  /* loja missoes: descricao da missao visivel */
+  #lojaPageScreen [data-missao="1"] .tdesc, #lojaPageScreen [data-missao="1"] .tv-desc {
+    display:block; color:#d8d8de; font-size:12.5px; line-height:1.45; }
+  #lojaPageScreen [data-missao="1"] .tstatus { background:rgba(255,255,255,.14); color:#f4f2ea; border-color:rgba(255,255,255,.3); }
+
+
+  .loja-filtros { display:flex; gap:8px; overflow-x:auto; padding:2px 2px 12px; scrollbar-width:none; }
+  .loja-filtros::-webkit-scrollbar { display:none; }
+  .loja-filtro { flex:none; padding:9px 16px; border-radius:999px; font-weight:900; letter-spacing:.8px; font-size:13px;
+    background:rgba(255,255,255,.10); color:#e8e6de; border:2px solid rgba(255,255,255,.25); }
+  .loja-filtro.sel { background:linear-gradient(135deg,#fff3b0,#ffd700); color:#4a3200; border-color:#b8860b; }
+  .loja-secao.oculta { display:none; }
+  #lojaPageScreen .menu-label { margin-top:18px; }
+
+
+  .loja-ico { width:17px; height:17px; vertical-align:-3px; margin-right:2px; }
+  #lojaPageScreen .menu-label { align-items:center; }
+  .loja-filtro { display:inline-flex; align-items:center; gap:6px; }
+
+
+  @media (orientation: landscape) {
+    #lojaPageScreen .player-page-sub { display:none; }
+    #lojaPageScreen .loja-saldo { padding:9px 14px; font-size:16px; margin-bottom:8px; }
+    #lojaPageScreen .raridade-legenda { margin-bottom:8px; }
+    #lojaPageScreen .loja-filtros { padding-bottom:8px; }
+    #lojaPageScreen .menu-label { margin-top:10px; }
+    #lojaPageScreen .theme-btn, #lojaPageScreen .tv-theme-btn { padding:10px; gap:6px; }
+    #lojaPageScreen .swatch, #lojaPageScreen .tv-swatch { height:44px; }
+    #lojaPageScreen .tname, #lojaPageScreen .tv-name { font-size:14px; }
+    #lojaPageScreen [data-missao="1"] .tdesc, #lojaPageScreen [data-missao="1"] .tv-desc { font-size:11.5px; }
   }
 
   /* player: botões VHS preto e branco */
@@ -3042,10 +3297,10 @@
     .hud .lbl { font-size: 10.5px; letter-spacing: 2px; }
     .hud .sub { font-size: 11.5px; }
     /* avisos no lado direito, fora da pista central */
-    .judge { font-size: 26px; top: 34%; left: auto; right: 6px; width: 21vw; }
-    .judge-sub { font-size: 12px; top: calc(34% + 36px); left: auto; right: 6px; width: 21vw; }
-    .combo-big { font-size: 16px; top: calc(34% + 56px); left: auto; right: 6px; width: 21vw; }
-    .banner { font-size: 28px; top: 16%; left: auto; right: 6px; width: 21vw; }
+    .judge { font-size: 21px; top: 36%; left: auto; right: 2px; width: 17vw; }
+    .judge-sub { font-size: 10.5px; top: calc(36% + 29px); left: auto; right: 2px; width: 17vw; }
+    .combo-big { font-size: 13.5px; top: calc(36% + 46px); left: auto; right: 2px; width: 17vw; }
+    .banner { font-size: 23px; top: 18%; left: auto; right: 2px; width: 17vw; }
     .pause-btn { width: 44px; height: 44px; }
     .fever-bar span { font-size: 11px; }
   }
@@ -3252,14 +3507,6 @@
         </span>
         <span class="nav-arrow" aria-hidden="true">›</span>
       </button>
-      <button class="nav-entry" id="helpBtn" aria-label="Abrir como jogar">
-        <span class="nav-icon analog-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 18V4.5"/><path d="M9 8h6M9 11.5h4"/></svg></span>
-        <span class="nav-texts">
-          <span class="nav-title">COMO JOGAR</span>
-          <span class="nav-sub">Notas, modos e ranks, rapidinho</span>
-        </span>
-        <span class="nav-arrow" aria-hidden="true">›</span>
-      </button>
       <button class="nav-entry" id="downloadBtn" aria-label="Abrir o tutorial para baixar músicas do YouTube em mp4">
         <span class="nav-icon analog-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v10M7.8 9.6 12 13.8l4.2-4.2"/><path d="M4.5 16.5v2A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5v-2"/></svg></span>
         <span class="nav-texts">
@@ -3379,10 +3626,10 @@
         <span class="entry-title">CALIBRAGEM</span>
         <span class="entry-sub" id="paceEntrySub">Velocidade 1,0× · atraso 0 ms</span>
       </button>
-      <button class="page-entry themes-entry" id="openThemesBtn" aria-label="Abrir a página de temas da fita e da TV de tubo">
-        <span class="entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5zM7.6 9.2a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8zm8.8 0a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8zM9.8 10.6h4.4v2H9.8zM6.5 16.8l1.2-1.6h8.6l1.2 1.6z"/></svg></span>
+      <button class="page-entry themes-entry" id="openThemesBtn" aria-label="Abrir a loja de temas">
+        <span class="entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-8a1 1 0 0 1 1-1h8L21 12l-8.5 8.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg></span>
         <span class="entry-arrow" aria-hidden="true">›</span>
-        <span class="entry-title">TEMAS</span>
+        <span class="entry-title">LOJA</span>
         <span class="entry-sub" id="themeEntrySub">Clássica · 1 de 10 liberados</span>
       </button>
     </div>
@@ -3401,7 +3648,7 @@
 
     <div class="menu-label"><span>MEMÓRIA</span></div>
     <div class="page-card">
-      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>SONORA v2.0.5</b> · Notificação de mídia e segundo plano nas configurações.</p>
+      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>SONORA v2.0.6</b> · Notificação de mídia e segundo plano nas configurações.</p>
       <button class="big-btn" id="wipeSaveBtn" style="width:100%;margin-top:12px">APAGAR MEMÓRIA</button>
     </div>
 
@@ -3634,7 +3881,7 @@
       <h2>TEMAS</h2>
       <span aria-hidden="true"></span>
     </div>
-    <p class="player-page-sub">10 fitas para colecionar e 10 TVs de tubo para o player</p>
+    <p class="player-page-sub">16 fitas para colecionar e 15 TVs de tubo — os exclusivos ficam na LOJA</p>
 
     <div class="cassette-frame theme-preview" aria-hidden="true">
       <span class="tape-badge ready" id="themePreviewBadge">FITA ATUAL</span>
@@ -3705,6 +3952,36 @@
         <span class="ttexts"><span class="tname">DOURADA</span><span class="tdesc">Conquiste rank <b>S</b> ou um <b>combo completo</b>.</span></span>
         <span class="tstatus">BLOQUEADA</span>
       </button>
+      <button class="theme-btn locked" data-theme-btn="maracuja" data-preco="150" aria-pressed="false" aria-label="Tema MARACUJÁ, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">MARACUJÁ</span><span class="tdesc">Faça um <b>combo de 50</b> numa música.</span></span>
+        <span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="floresta" data-preco="80" aria-pressed="false" aria-label="Tema FLORESTA, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">FLORESTA</span><span class="tdesc">Termine <b>3 músicas no Zen</b>.</span></span>
+        <span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="vulcao" data-preco="300" aria-pressed="false" aria-label="Tema VULCÃO, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">VULCÃO</span><span class="tdesc">Termine <b>3 músicas no Desafio</b>.</span></span>
+        <span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="galaxia" data-preco="350" aria-pressed="false" aria-label="Tema GALÁXIA, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">GALÁXIA</span><span class="tdesc">Ative o <b>FEVER 5 vezes</b> no total.</span></span>
+        <span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="cristal" data-preco="180" aria-pressed="false" aria-label="Tema CRISTAL, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">CRISTAL</span><span class="tdesc">Termine uma música no <b>DIFÍCIL</b>.</span></span>
+        <span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="arcoiris" data-preco="600" aria-pressed="false" aria-label="Tema ARCO-ÍRIS, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">ARCO-ÍRIS</span><span class="tdesc">Termine <b>10 músicas</b> no total.</span></span>
+        <span class="tstatus">BLOQUEADA</span>
+      </button>
       <button class="theme-btn locked" data-theme-btn="retro" aria-pressed="false" aria-label="Tema Retrô 84, bloqueado">
         <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
         <span class="ttexts"><span class="tname">RETRÔ 84</span><span class="tdesc">Desbloqueie <b>todas as outras fitas</b> da coleção.</span></span>
@@ -3713,7 +3990,7 @@
     </div>
     <p class="theme-hint" id="themeHint"></p>
 
-    <div class="menu-label tv-theme-label"><span>TV DE TUBO</span><span class="diff-hint">10 temas</span></div>
+    <div class="menu-label tv-theme-label"><span>TV DE TUBO</span><span class="diff-hint">15 temas</span></div>
     <p class="tv-theme-sub">Muda a moldura do player com o CRT ligado — e a tela cheia junto.</p>
     <div class="tv-theme-row" role="group" aria-label="Tema da TV de tubo">
       <button class="tv-theme-btn sel" data-tv-theme="classica" aria-pressed="true" aria-label="TV Clássica">
@@ -3776,12 +4053,314 @@
         <span class="tv-desc">Tudo laranja, monitor antigo.</span>
         <span class="tstatus">USAR</span>
       </button>
+      <button class="tv-theme-btn locked" data-tv-theme="turquesa" data-preco="60" aria-pressed="false" aria-label="TV TURQUESA, bloqueada">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">TURQUESA</span>
+        <span class="tv-desc">Faça um <b>combo de 30</b>.</span>
+        <span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="laranja70" data-preco="150" aria-pressed="false" aria-label="TV LARANJA 70, bloqueada">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">LARANJA 70</span>
+        <span class="tv-desc">Termine <b>7 músicas</b>.</span>
+        <span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="roxa" data-preco="300" aria-pressed="false" aria-label="TV ROXA NEON, bloqueada">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">ROXA NEON</span>
+        <span class="tv-desc">Ative o <b>FEVER 3 vezes</b>.</span>
+        <span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="perola" data-preco="80" aria-pressed="false" aria-label="TV BRANCA PÉROLA, bloqueada">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">BRANCA PÉROLA</span>
+        <span class="tv-desc">Termine <b>2 músicas no Zen</b>.</span>
+        <span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="arcoiris" data-preco="600" aria-pressed="false" aria-label="TV ARCO-ÍRIS, bloqueada">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">ARCO-ÍRIS</span>
+        <span class="tv-desc">Termine <b>15 músicas</b>.</span>
+        <span class="tstatus">BLOQUEADA</span>
+      </button>
     </div>
     <p class="theme-hint" id="tvThemeHint"></p>
 
     <button class="big-btn green page-done" id="themesPageDone">VOLTAR AO MENU</button>
     <p class="menu-foot">O tema da fita muda as cores do menu, do player e do palco · o tema da TV muda a moldura do CRT · tudo fica salvo neste aparelho</p>
   </section>
+
+  <!-- ================= PÁGINA DA LOJA ================= -->
+  <section class="screen" id="lojaPageScreen" aria-label="Loja de temas">
+    <div class="notch" aria-hidden="true"></div>
+    <div class="player-page-head">
+      <button class="player-back-btn" id="lojaPageBack" aria-label="Voltar">‹ MENU</button>
+      <h2>LOJA</h2>
+      <span aria-hidden="true"></span>
+    </div>
+    <p class="player-page-sub">Pague com 🎵 notas que você ganha jogando</p>
+
+    <div class="loja-saldo">🎵 <span id="lojaSaldo">0</span> notas <small>ganhe jogando ♪</small></div>
+    <div class="raridade-legenda" aria-label="Raridades">
+      <span class="raridade comum">COMUM</span><span class="raridade raro">RARO</span><span class="raridade epico">ÉPICO</span><span class="raridade lendario">LENDÁRIO</span>
+    </div>
+    <div class="loja-filtros" role="group" aria-label="Filtrar a loja">
+      <button class="loja-filtro sel" data-filtro="comprar"><svg class="loja-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-8a1 1 0 0 1 1-1h8L21 12l-8.5 8.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg> COMPRAR</button>
+      <button class="loja-filtro" data-filtro="missao"><svg class="loja-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg> MISSÕES</button>
+      <button class="loja-filtro" data-filtro="fitas"><svg class="loja-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="8.5" cy="12" r="1.8"/><circle cx="15.5" cy="12" r="1.8"/></svg> FITAS</button>
+      <button class="loja-filtro" data-filtro="tvs"><svg class="loja-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 3l4 5 4-5"/></svg> TVS</button>
+    </div>
+    <div class="loja-secao" data-tipo="comprar fitas">
+    <div class="menu-label"><span><svg class="loja-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-8a1 1 0 0 1 1-1h8L21 12l-8.5 8.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg> FITAS PARA COMPRAR</span><span class="diff-hint">pague com notas</span></div>
+    <div class="theme-row" role="group" aria-label="Fitas exclusivas da loja">
+      <button class="theme-btn locked" data-theme-btn="inverno" data-preco="100" aria-pressed="false" aria-label="Fita INVERNO, 150 notas">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">INVERNO</span><span class="tdesc">Só na loja.</span></span>
+        <span class="raridade comum">COMUM</span><span class="loja-preco">🎵 100</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="algodao" data-preco="200" aria-pressed="false" aria-label="Fita ALGODÃO DOCE, 200 notas">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">ALGODÃO DOCE</span><span class="tdesc">Só na loja.</span></span>
+        <span class="raridade raro">RARO</span><span class="loja-preco">🎵 200</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="cibernetica" data-preco="400" aria-pressed="false" aria-label="Fita CIBERNÉTICA, 250 notas">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">CIBERNÉTICA</span><span class="tdesc">Só na loja.</span></span>
+        <span class="raridade epico">ÉPICO</span><span class="loja-preco">🎵 400</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="ouropreto" data-preco="700" aria-pressed="false" aria-label="Fita OURO PRETO, 300 notas">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">OURO PRETO</span><span class="tdesc">Só na loja.</span></span>
+        <span class="raridade lendario">LENDÁRIO</span><span class="loja-preco">🎵 700</span>
+      </button>
+    </div>
+    </div>
+    <div class="loja-secao" data-tipo="comprar tvs">
+    <div class="menu-label"><span><svg class="loja-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-8a1 1 0 0 1 1-1h8L21 12l-8.5 8.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg> TVS PARA COMPRAR</span><span class="diff-hint">pague com notas</span></div>
+    <div class="tv-theme-row" role="group" aria-label="TVs exclusivas da loja">
+      <button class="tv-theme-btn locked" data-tv-theme="inverno" data-preco="100" aria-pressed="false" aria-label="TV INVERNO, 150 notas">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">INVERNO</span>
+        <span class="tv-desc">Só na loja.</span>
+        <span class="raridade comum">COMUM</span><span class="loja-preco">🎵 100</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="algodao" data-preco="200" aria-pressed="false" aria-label="TV ALGODÃO DOCE, 200 notas">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">ALGODÃO DOCE</span>
+        <span class="tv-desc">Só na loja.</span>
+        <span class="raridade raro">RARO</span><span class="loja-preco">🎵 200</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="cibernetica" data-preco="400" aria-pressed="false" aria-label="TV CIBERNÉTICA, 250 notas">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">CIBERNÉTICA</span>
+        <span class="tv-desc">Só na loja.</span>
+        <span class="raridade epico">ÉPICO</span><span class="loja-preco">🎵 400</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="ouropreto" data-preco="700" aria-pressed="false" aria-label="TV OURO PRETO, 300 notas">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">OURO PRETO</span>
+        <span class="tv-desc">Só na loja.</span>
+        <span class="raridade lendario">LENDÁRIO</span><span class="loja-preco">🎵 700</span>
+      </button>
+    </div>
+    </div>
+    <div class="loja-secao oculta" data-tipo="missao fitas">
+    <div class="menu-label"><span><svg class="loja-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg> FITAS DE MISSÃO</span><span class="diff-hint">missão ou notas</span></div>
+    <div class="theme-row" role="group" aria-label="Fitas de missão" data-missao="1">
+      <button class="theme-btn sel" data-theme-btn="classica" aria-pressed="true" aria-label="Tema Clássica">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">CLÁSSICA</span><span class="tdesc">A fita original do SONORA.</span></span>
+        <span class="tstatus">EM USO</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="menta" aria-pressed="false" aria-label="Tema Menta, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">MENTA</span><span class="tdesc">Termine uma música para desbloquear.</span></span>
+        <span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="cereja" aria-pressed="false" aria-label="Tema Cereja, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">CEREJA</span><span class="tdesc">Termine uma música no modo <b>Zen</b>.</span></span>
+        <span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="sunset" aria-pressed="false" aria-label="Tema Pôr-do-sol, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">PÔR-DO-SOL</span><span class="tdesc">Pegue rank <b>B</b> ou melhor (Normal ou Desafio).</span></span>
+        <span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="oceano" aria-pressed="false" aria-label="Tema Oceano, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">OCEANO</span><span class="tdesc">Termine <b>3 músicas</b> para desbloquear.</span></span>
+        <span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="lavanda" aria-pressed="false" aria-label="Tema Lavanda, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">LAVANDA</span><span class="tdesc">Pegue rank <b>A</b> ou melhor (Normal ou Desafio).</span></span>
+        <span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="noite" aria-pressed="false" aria-label="Tema Noite Neon, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">NOITE NEON</span><span class="tdesc">Termine uma música no modo <b>Desafio</b>.</span></span>
+        <span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="carbono" aria-pressed="false" aria-label="Tema Carbono, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">CARBONO</span><span class="tdesc">Termine <b>5 músicas</b> para desbloquear.</span></span>
+        <span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="dourada" aria-pressed="false" aria-label="Tema Dourada, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">DOURADA</span><span class="tdesc">Conquiste rank <b>S</b> ou um <b>combo completo</b>.</span></span>
+        <span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="retro" aria-pressed="false" aria-label="Tema Retrô 84, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">RETRÔ 84</span><span class="tdesc">Desbloqueie <b>todas as outras fitas</b> da coleção.</span></span>
+        <span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="floresta" data-preco="80" aria-pressed="false" aria-label="Tema FLORESTA, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">FLORESTA</span><span class="tdesc">Termine <b>3 músicas no Zen</b>.</span></span>
+        <span class="raridade comum">COMUM</span><span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="maracuja" data-preco="150" aria-pressed="false" aria-label="Tema MARACUJÁ, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">MARACUJÁ</span><span class="tdesc">Faça um <b>combo de 50</b> numa música.</span></span>
+        <span class="raridade raro">RARO</span><span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="cristal" data-preco="180" aria-pressed="false" aria-label="Tema CRISTAL, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">CRISTAL</span><span class="tdesc">Termine uma música no <b>DIFÍCIL</b>.</span></span>
+        <span class="raridade raro">RARO</span><span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="vulcao" data-preco="300" aria-pressed="false" aria-label="Tema VULCÃO, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">VULCÃO</span><span class="tdesc">Termine <b>3 músicas no Desafio</b>.</span></span>
+        <span class="raridade epico">ÉPICO</span><span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="galaxia" data-preco="350" aria-pressed="false" aria-label="Tema GALÁXIA, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">GALÁXIA</span><span class="tdesc">Ative o <b>FEVER 5 vezes</b> no total.</span></span>
+        <span class="raridade epico">ÉPICO</span><span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="arcoiris" data-preco="600" aria-pressed="false" aria-label="Tema ARCO-ÍRIS, bloqueado">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">ARCO-ÍRIS</span><span class="tdesc">Termine <b>10 músicas</b> no total.</span></span>
+        <span class="raridade lendario">LENDÁRIO</span><span class="tstatus">BLOQUEADA</span>
+      </button>
+    </div>
+    </div>
+    <div class="loja-secao oculta" data-tipo="missao tvs">
+    <div class="menu-label"><span><svg class="loja-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg> TVS DE MISSÃO</span><span class="diff-hint">missão ou notas</span></div>
+    <div class="tv-theme-row" role="group" aria-label="TVs de missão" data-missao="1">
+      <button class="tv-theme-btn sel" data-tv-theme="classica" aria-pressed="true" aria-label="TV Clássica">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">CLÁSSICA</span>
+        <span class="tv-desc">Grafite original da TV de tubo.</span>
+        <span class="tstatus">EM USO</span>
+      </button>
+      <button class="tv-theme-btn" data-tv-theme="madeira" aria-pressed="false" aria-label="TV Madeira 70">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">MADEIRA 70</span>
+        <span class="tv-desc">Carvalho de sala, anos 70.</span>
+        <span class="tstatus">USAR</span>
+      </button>
+      <button class="tv-theme-btn" data-tv-theme="bege" aria-pressed="false" aria-label="TV Bege retrô">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">BEGE RETRÔ</span>
+        <span class="tv-desc">Plástico clarinho, combina com a fita.</span>
+        <span class="tstatus">USAR</span>
+      </button>
+      <button class="tv-theme-btn" data-tv-theme="preta90" aria-pressed="false" aria-label="TV Preta 90">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">PRETA 90</span>
+        <span class="tv-desc">Preto brilhante com LED vermelho.</span>
+        <span class="tstatus">USAR</span>
+      </button>
+      <button class="tv-theme-btn" data-tv-theme="fosforo" aria-pressed="false" aria-label="TV Fósforo verde">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">FÓSFORO</span>
+        <span class="tv-desc">Tudo verde, terminal antigo.</span>
+        <span class="tstatus">USAR</span>
+      </button>
+      <button class="tv-theme-btn" data-tv-theme="vermelha" aria-pressed="false" aria-label="TV Vermelha 80">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">VERMELHA 80</span>
+        <span class="tv-desc">Plástico vermelho de cozinha antiga.</span>
+        <span class="tstatus">USAR</span>
+      </button>
+      <button class="tv-theme-btn" data-tv-theme="piscina" aria-pressed="false" aria-label="TV Azul Piscina">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">AZUL PISCINA</span>
+        <span class="tv-desc">Azul clarinho de TV de quarto.</span>
+        <span class="tstatus">USAR</span>
+      </button>
+      <button class="tv-theme-btn" data-tv-theme="rosa" aria-pressed="false" aria-label="TV Rosa Chiclete">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">ROSA CHICLETE</span>
+        <span class="tv-desc">Rosa doce, cara de TV de menina dos 90.</span>
+        <span class="tstatus">USAR</span>
+      </button>
+      <button class="tv-theme-btn" data-tv-theme="dourada" aria-pressed="false" aria-label="TV Dourada">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">DOURADA</span>
+        <span class="tv-desc">Moldura dourada de sala de luxo.</span>
+        <span class="tstatus">USAR</span>
+      </button>
+      <button class="tv-theme-btn" data-tv-theme="ambar" aria-pressed="false" aria-label="TV Âmbar">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">ÂMBAR</span>
+        <span class="tv-desc">Tudo laranja, monitor antigo.</span>
+        <span class="tstatus">USAR</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="turquesa" data-preco="60" aria-pressed="false" aria-label="TV TURQUESA, bloqueada">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">TURQUESA</span>
+        <span class="tv-desc">Faça um <b>combo de 30</b>.</span>
+        <span class="raridade comum">COMUM</span><span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="perola" data-preco="80" aria-pressed="false" aria-label="TV BRANCA PÉROLA, bloqueada">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">BRANCA PÉROLA</span>
+        <span class="tv-desc">Termine <b>2 músicas no Zen</b>.</span>
+        <span class="raridade comum">COMUM</span><span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="laranja70" data-preco="150" aria-pressed="false" aria-label="TV LARANJA 70, bloqueada">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">LARANJA 70</span>
+        <span class="tv-desc">Termine <b>7 músicas</b>.</span>
+        <span class="raridade raro">RARO</span><span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="roxa" data-preco="300" aria-pressed="false" aria-label="TV ROXA NEON, bloqueada">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">ROXA NEON</span>
+        <span class="tv-desc">Ative o <b>FEVER 3 vezes</b>.</span>
+        <span class="raridade epico">ÉPICO</span><span class="tstatus">BLOQUEADA</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="arcoiris" data-preco="600" aria-pressed="false" aria-label="TV ARCO-ÍRIS, bloqueada">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">ARCO-ÍRIS</span>
+        <span class="tv-desc">Termine <b>15 músicas</b>.</span>
+        <span class="raridade lendario">LENDÁRIO</span><span class="tstatus">BLOQUEADA</span>
+      </button>
+    </div>
+
+    </div>
+    <p class="theme-hint" id="lojaHint"></p>
+
+    <button class="big-btn green page-done" id="lojaPageDone">VOLTAR AO MENU</button>
+    <p class="menu-foot">Notas e temas comprados ficam salvos neste aparelho</p>
+  </section>
+
+  <div class="unlock-overlay" id="unlockOverlay" hidden role="dialog" aria-label="Tema desbloqueado">
+    <div class="unlock-card" id="unlockCard">
+      <div class="unlock-stars" aria-hidden="true">✦ ✧ ✦</div>
+      <div class="unlock-swatch" id="unlockSwatch"></div>
+      <p class="unlock-title">TEMA DESBLOQUEADO!</p>
+      <p class="unlock-name" id="unlockName"></p>
+      <p class="unlock-sub" id="unlockSub"></p>
+      <button class="big-btn green" id="unlockClose">LEGAL!</button>
+    </div>
+  </div>
 
   <!-- ================= TELA 2: JOGO ================= -->
   <section class="screen" id="gameScreen" aria-label="Tela do jogo: toque nas colunas quando as notas chegarem aos anéis">
@@ -3968,7 +4547,7 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var menuScreen = $("menuScreen"), gameScreen = $("gameScreen"), playerPageScreen = $("playerPageScreen");
-  var pacePageScreen = $("pacePageScreen"), themePageScreen = $("themePageScreen");
+  var pacePageScreen = $("pacePageScreen"), themePageScreen = $("themePageScreen"), lojaPageScreen = $("lojaPageScreen");
   var setupPageScreen = $("setupPageScreen"), settingsPageScreen = $("settingsPageScreen");
   var subPageReturn = "menu";
   var canvas = $("game"), ctx2d = canvas.getContext("2d");
@@ -4071,6 +4650,26 @@
       hint: "Fita <b>Carbono</b> desbloqueada: preto fosco com verde-limão." },
     { id: "dourada",  name: "Dourada",    req: "Conquiste rank <b>S</b> ou um <b>combo completo</b> para desbloquear a fita <b>Dourada</b>.",
       hint: "Fita <b>Dourada</b> desbloqueada: só para quem domina a melodia." },
+    { id: "maracuja", name: "Maracujá",   req: "Faça um <b>combo de 50</b> numa música para desbloquear a fita <b>Maracujá</b> — ou compre na loja por 🎵 150.",
+      hint: "Fita <b>Maracujá</b> desbloqueada: amarelo azedinho com roxo." },
+    { id: "floresta", name: "Floresta",   req: "Termine <b>3 músicas no Zen</b> para desbloquear a fita <b>Floresta</b> — ou compre na loja por 🎵 80.",
+      hint: "Fita <b>Floresta</b> desbloqueada: verde de mata fechada." },
+    { id: "vulcao",   name: "Vulcão",     req: "Termine <b>3 músicas no Desafio</b> para desbloquear a fita <b>Vulcão</b> — ou compre na loja por 🎵 300.",
+      hint: "Fita <b>Vulcão</b> desbloqueada: lava laranja no escuro." },
+    { id: "galaxia",  name: "Galáxia",    req: "Ative o <b>FEVER 5 vezes</b> no total para desbloquear a fita <b>Galáxia</b> — ou compre na loja por 🎵 350.",
+      hint: "Fita <b>Galáxia</b> desbloqueada: azul de espaço profundo." },
+    { id: "cristal",  name: "Cristal",    req: "Termine uma música no <b>DIFÍCIL</b> para desbloquear a fita <b>Cristal</b> — ou compre na loja por 🎵 180.",
+      hint: "Fita <b>Cristal</b> desbloqueada: gelo clarinho e limpo." },
+    { id: "arcoiris", name: "Arco-Íris",  req: "Termine <b>10 músicas</b> no total para desbloquear a fita <b>Arco-Íris</b> — ou compre na loja por 🎵 600.",
+      hint: "Fita <b>Arco-Íris</b> desbloqueada: todas as cores de uma vez." },
+    { id: "ouropreto",name: "Ouro Preto", req: "Exclusiva da <b>loja</b>: 🎵 700 notas.",
+      hint: "Fita <b>Ouro Preto</b>: preto luxo com dourado." },
+    { id: "algodao",  name: "Algodão Doce", req: "Exclusiva da <b>loja</b>: 🎵 200 notas.",
+      hint: "Fita <b>Algodão Doce</b>: rosa de parque de diversões." },
+    { id: "cibernetica", name: "Cibernética", req: "Exclusiva da <b>loja</b>: 🎵 400 notas.",
+      hint: "Fita <b>Cibernética</b>: ciano neon de futuro." },
+    { id: "inverno",  name: "Inverno",    req: "Exclusiva da <b>loja</b>: 🎵 100 notas.",
+      hint: "Fita <b>Inverno</b>: azul de neve e céu frio." },
     { id: "retro",    name: "Retrô 84",   req: "Desbloqueie <b>todas as outras fitas</b> da coleção para liberar a <b>Retrô 84</b>.",
       hint: "Fita <b>Retrô 84</b> desbloqueada: neon rosa de fliperama, coleção completa!" }
   ];
@@ -4087,14 +4686,35 @@
     { id: "piscina",  name: "Azul piscina", hint: "TV <b>Azul piscina</b>: azul clarinho de TV de quarto." },
     { id: "rosa",     name: "Rosa chiclete", hint: "TV <b>Rosa chiclete</b>: rosa doce dos anos 90." },
     { id: "dourada",  name: "Dourada",    hint: "TV <b>Dourada</b>: moldura de sala de luxo." },
-    { id: "ambar",    name: "Âmbar",      hint: "TV <b>Âmbar</b>: tudo laranja, monitor antigo." }
+    { id: "ambar",    name: "Âmbar",      hint: "TV <b>Âmbar</b>: tudo laranja, monitor antigo." },
+    { id: "turquesa", name: "Turquesa",   req: "Faça um <b>combo de 30</b> para desbloquear a TV <b>Turquesa</b> — ou compre na loja por 🎵 60.",
+      hint: "TV <b>Turquesa</b> desbloqueada: verde-água de TV de praia." },
+    { id: "laranja70",name: "Laranja 70", req: "Termine <b>7 músicas</b> para desbloquear a TV <b>Laranja 70</b> — ou compre na loja por 🎵 150.",
+      hint: "TV <b>Laranja 70</b> desbloqueada: laranja de sala anos 70." },
+    { id: "roxa",     name: "Roxa Neon",  req: "Ative o <b>FEVER 3 vezes</b> para desbloquear a TV <b>Roxa Neon</b> — ou compre na loja por 🎵 300.",
+      hint: "TV <b>Roxa Neon</b> desbloqueada: roxo brilhante de fliperama." },
+    { id: "perola",   name: "Branca Pérola", req: "Termine <b>2 músicas no Zen</b> para desbloquear a TV <b>Branca Pérola</b> — ou compre na loja por 🎵 80.",
+      hint: "TV <b>Branca Pérola</b> desbloqueada: branco limpo e chique." },
+    { id: "arcoiris", name: "Arco-Íris",  req: "Termine <b>15 músicas</b> para desbloquear a TV <b>Arco-Íris</b> — ou compre na loja por 🎵 600.",
+      hint: "TV <b>Arco-Íris</b> desbloqueada: moldura de todas as cores." },
+    { id: "ouropreto",name: "Ouro Preto", req: "Exclusiva da <b>loja</b>: 🎵 700 notas.",
+      hint: "TV <b>Ouro Preto</b>: moldura preta com filete de ouro." },
+    { id: "algodao",  name: "Algodão Doce", req: "Exclusiva da <b>loja</b>: 🎵 200 notas.",
+      hint: "TV <b>Algodão Doce</b>: rosa fofinha de parque." },
+    { id: "cibernetica", name: "Cibernética", req: "Exclusiva da <b>loja</b>: 🎵 400 notas.",
+      hint: "TV <b>Cibernética</b>: ciano neon de futuro." },
+    { id: "inverno",  name: "Inverno",    req: "Exclusiva da <b>loja</b>: 🎵 100 notas.",
+      hint: "TV <b>Inverno</b>: branca e azul de neve." }
   ];
+  var notas = 0;
+  var unlockedTvThemes = { classica: true, madeira: true, bege: true, preta90: true,
+    fosforo: true, vermelha: true, piscina: true, rosa: true, dourada: true, ambar: true };
   var tvTheme = "classica";
   function tvThemeById(id) {
     for (var i = 0; i < TV_THEMES.length; i++) if (TV_THEMES[i].id === id) return TV_THEMES[i];
     return TV_THEMES[0];
   }
-  var runHistory = { finished: 0, zenFinished: 0, desafioFinished: 0, bestRankIdx: 99, fullCombo: false };
+  var runHistory = { finished: 0, zenFinished: 0, desafioFinished: 0, bestRankIdx: 99, fullCombo: false, feverTotal: 0, maxComboEver: 0, hardFinished: 0 };
   var lastZenJudgeAt = 0;
   function themeById(id) {
     for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i];
@@ -6058,6 +6678,7 @@
     playerPageScreen.classList.toggle("active", name === "player");
     pacePageScreen.classList.toggle("active", name === "pace");
     themePageScreen.classList.toggle("active", name === "themes");
+    lojaPageScreen.classList.toggle("active", name === "loja");
     setupPageScreen.classList.toggle("active", name === "setup");
     settingsPageScreen.classList.toggle("active", name === "settings");
     gameScreen.classList.toggle("active", name === "game");
@@ -6331,6 +6952,12 @@
     if (isDesafio) runHistory.desafioFinished++;
     if (!isZen && rIdx < runHistory.bestRankIdx) runHistory.bestRankIdx = rIdx;
     if (fullComboNow) runHistory.fullCombo = true;
+    runHistory.feverTotal += runStats.fever;
+    var notasGanhas = 5 + (isZen ? 0 : [15, 10, 7, 4, 2, 1][rIdx] || 1) +
+      runStats.fever * 2 + Math.floor(maxCombo / 50) * 2 + (fullComboNow ? 10 : 0);
+    notas += notasGanhas;
+    if (maxCombo > runHistory.maxComboEver) runHistory.maxComboEver = maxCombo;
+    if (difficulty === "dificil") runHistory.hardFinished++;
     var newlyUnlocked = checkThemeUnlocks();
 
     // recorde desta música nesta dificuldade e neste modo (Zen não guarda)
@@ -6405,6 +7032,7 @@
     newlyUnlocked.forEach(function (t) {
       badges += '<span class="badge theme">★ TEMA NOVO: ' + t.name.toUpperCase() + "</span>";
     });
+    badges += '<span class="badge">🎵 +' + notasGanhas + " NOTAS</span>";
     if (!isZen && firstResult && score > 0) badges += '<span class="badge">★ PRIMEIRO RECORDE</span>';
     if (isRecord) {
       badges += '<span class="badge">★ NOVO RECORDE +' + fmtNum(score - prevScore) + " PTS</span>";
@@ -6734,7 +7362,7 @@
       bestVal.style.color = "";
     }
     setText(multVal, (feverActive ? "FEVER ×" : "PONTOS ×") + fmtMult(multiplier()));
-    multVal.style.color = feverActive ? "#ffb03a" : "";
+    multVal.style.color = feverActive ? "#ffd700" : "";
     feverFill.style.transform = "scaleX(" + Math.max(0, Math.min(1, feverGauge / 100)) + ")";
     var judged = counts.perfect + counts.great + counts.good + counts.miss;
     setText(accVal, judged
@@ -7685,12 +8313,12 @@
   });
   $("openThemesBtn").addEventListener("click", function () {
     subPageReturn = screen === "settings" ? "settings" : "menu";
-    $("themesPageBack").textContent = subPageReturn === "settings" ? "‹ AJUSTES" : "‹ MENU";
-    $("themesPageDone").textContent = subPageReturn === "settings" ? "VOLTAR AOS AJUSTES" : "VOLTAR AO MENU";
-    updateThemeUI();
-    showScreen("themes");
+    $("lojaPageBack").textContent = subPageReturn === "settings" ? "‹ AJUSTES" : "‹ MENU";
+    $("lojaPageDone").textContent = subPageReturn === "settings" ? "VOLTAR AOS AJUSTES" : "VOLTAR AO MENU";
+    updateThemeUI(); updateTvThemeUI(); atualizarSaldo();
+    showScreen("loja");
   });
-  ["pacePageBack", "pacePageDone", "themesPageBack", "themesPageDone"].forEach(function (id) {
+  ["pacePageBack", "pacePageDone", "themesPageBack", "themesPageDone", "lojaPageBack", "lojaPageDone"].forEach(function (id) {
     $(id).addEventListener("click", function () {
       showScreen(subPageReturn);
       refreshMenu();
@@ -7734,7 +8362,18 @@
     showScreen("menu"); refreshMenu();
   });
   $("demoBtn").addEventListener("click", function () { ensureDemo({}); enterGame(); });
-  $("helpBtn").addEventListener("click", function () { $("helpOverlay").hidden = false; });
+  $("unlockClose").addEventListener("click", function () { $("unlockOverlay").hidden = true; });
+  $("unlockOverlay").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
+
+  document.querySelectorAll(".loja-filtro").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".loja-filtro").forEach(function (b) { b.classList.toggle("sel", b === btn); });
+      var f = btn.getAttribute("data-filtro");
+      document.querySelectorAll(".loja-secao").forEach(function (sec) {
+        sec.classList.toggle("oculta", f !== "tudo" && sec.getAttribute("data-tipo").indexOf(f) < 0);
+      });
+    });
+  });
   $("helpClose").addEventListener("click", function () { $("helpOverlay").hidden = true; });
   $("downloadBtn").addEventListener("click", function () { $("downloadOverlay").hidden = false; $("downloadOverlay").scrollTop = 0; });
   $("downloadClose").addEventListener("click", function () { $("downloadOverlay").hidden = true; });
@@ -8118,7 +8757,13 @@
       lavanda: runHistory.bestRankIdx <= 1,
       noite: runHistory.desafioFinished >= 1,
       carbono: runHistory.finished >= 5,
-      dourada: runHistory.bestRankIdx === 0 || runHistory.fullCombo
+      dourada: runHistory.bestRankIdx === 0 || runHistory.fullCombo,
+      maracuja: runHistory.maxComboEver >= 50,
+      floresta: runHistory.zenFinished >= 3,
+      vulcao: runHistory.desafioFinished >= 3,
+      galaxia: runHistory.feverTotal >= 5,
+      cristal: runHistory.hardFinished >= 1,
+      arcoiris: runHistory.finished >= 10
     };
     var newly = [];
     THEMES.forEach(function (t) {
@@ -8127,9 +8772,22 @@
         newly.push(t);
       }
     });
+    var tvConditions = {
+      turquesa: runHistory.maxComboEver >= 30,
+      laranja70: runHistory.finished >= 7,
+      roxa: runHistory.feverTotal >= 3,
+      perola: runHistory.zenFinished >= 2,
+      arcoiris: runHistory.finished >= 15
+    };
+    TV_THEMES.forEach(function (t) {
+      if (!unlockedTvThemes[t.id] && tvConditions[t.id]) {
+        unlockedTvThemes[t.id] = true;
+        newly.push({ name: "TV " + t.name });
+      }
+    });
     // a Retrô 84 é o prêmio da coleção completa
     if (!unlockedThemes.retro &&
-        THEMES.every(function (t) { return t.id === "retro" || unlockedThemes[t.id]; })) {
+        THEMES.every(function (t) { return t.id === "retro" || ["ouropreto","algodao","cibernetica","inverno"].indexOf(t.id) >= 0 || unlockedThemes[t.id]; })) {
       unlockedThemes.retro = true;
       newly.push(themeById("retro"));
     }
@@ -8156,11 +8814,16 @@
       var lock = btn.querySelector(".lock");
       if (lock) lock.hidden = unlocked;
       var status = btn.querySelector(".tstatus");
-      if (status) status.textContent = id === cassetteTheme ? "EM USO" : unlocked ? "USAR" : "BLOQUEADA";
+      if (status) {
+        var precoBtn = parseInt(btn.getAttribute("data-preco") || "0", 10);
+        status.textContent = id === cassetteTheme ? "EM USO" : unlocked ? "USAR"
+          : precoBtn > 0 ? "🎵 " + precoBtn + " · LOJA" : "BLOQUEADA";
+      }
       var desc = btn.querySelector(".tdesc");
       if (desc) desc.innerHTML = unlocked ? t.hint : (t.req || t.hint);
     });
     if (themeHintEl) themeHintEl.innerHTML = themeById(cassetteTheme).hint;
+    atualizarSaldo();
   }
   // a cor ao redor da página (barra do navegador, overscroll) segue o tema
   function syncChromeColor() {
@@ -8170,9 +8833,49 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", bg);
   }
+  function atualizarSaldo() {
+    var el = $("lojaSaldo");
+    if (el) el.textContent = notas;
+    var menuSub = $("menuLojaSub");
+    if (menuSub) menuSub.textContent = "Temas exclusivos · 🎵 " + notas + " notas";
+    var entrada = $("lojaEntrySub");
+    if (entrada) entrada.textContent = "🎵 " + notas + " notas · temas exclusivos";
+  }
+  function mostrarDesbloqueio(tipo, id) {
+    var nome = tipo === "fita" ? themeById(id).name : "TV " + tvThemeById(id).name;
+    $("unlockName").textContent = nome.toUpperCase();
+    $("unlockSub").textContent = tipo === "fita"
+      ? "Já tá em uso e liberada na página de Temas ♪"
+      : "Já tá em uso no player e liberada na página de Temas ♪";
+    var origem = document.querySelector(tipo === "fita"
+      ? '.theme-btn[data-theme-btn="' + id + '"] .swatch'
+      : '.tv-theme-btn[data-tv-theme="' + id + '"] .tv-swatch');
+    $("unlockSwatch").style.background = origem ? getComputedStyle(origem).background : "#333";
+    $("unlockOverlay").hidden = false;
+  }
+  function comprarTema(tipo, id, preco) {
+    var nome = tipo === "fita" ? themeById(id).name : "TV " + tvThemeById(id).name;
+    var hint = $("lojaHint");
+    if (notas < preco) {
+      if (hint) hint.innerHTML = "Faltam <b>" + (preco - notas) + " notas</b> pra " + nome + ". Joga mais um pouco ♪";
+      toast("Notas insuficientes 🎵");
+      return;
+    }
+    notas -= preco;
+    if (tipo === "fita") unlockedThemes[id] = true; else unlockedTvThemes[id] = true;
+    saveGame(); atualizarSaldo();
+    if (hint) hint.innerHTML = "★ <b>" + nome + "</b> comprado! Já tá em uso.";
+    toast(nome + " comprado 🏷️");
+    if (tipo === "fita") setTheme(id); else setTvTheme(id);
+    updateThemeUI(); updateTvThemeUI();
+    mostrarDesbloqueio(tipo, id);
+  }
   function setTheme(id) {
     var t = themeById(id);
     if (!unlockedThemes[id]) {
+      var btnLoja = document.querySelector('.theme-btn[data-theme-btn="' + id + '"]');
+      var preco = btnLoja ? parseInt(btnLoja.getAttribute("data-preco") || "0", 10) : 0;
+      if (preco > 0) { comprarTema("fita", id, preco); return; }
       if (themeHintEl) themeHintEl.innerHTML = t.req;
       toast("Tema " + t.name + " ainda bloqueado");
       return;
@@ -8217,11 +8920,19 @@
     document.querySelectorAll(".tv-theme-btn").forEach(function (btn) {
       var id = btn.getAttribute("data-tv-theme");
       var t = tvThemeById(id);
+      var unlocked = !!unlockedTvThemes[id];
+      btn.classList.toggle("locked", !unlocked);
       btn.classList.toggle("sel", id === tvTheme);
       btn.setAttribute("aria-pressed", String(id === tvTheme));
-      btn.setAttribute("aria-label", "TV " + t.name);
+      btn.setAttribute("aria-label", "TV " + t.name + (unlocked ? "" : ", bloqueada"));
       var status = btn.querySelector(".tstatus");
-      if (status) status.textContent = id === tvTheme ? "EM USO" : "USAR";
+      if (status) {
+        var precoBtnTv = parseInt(btn.getAttribute("data-preco") || "0", 10);
+        status.textContent = id === tvTheme ? "EM USO" : unlocked ? "USAR"
+          : precoBtnTv > 0 ? "🎵 " + precoBtnTv + " · LOJA" : "BLOQUEADA";
+      }
+      var desc = btn.querySelector(".tv-desc");
+      if (desc) desc.innerHTML = unlocked ? t.hint.replace(/^TV <b>[^<]*<\/b>: /, "") : (t.req || t.hint);
     });
     var hint = $("tvThemeHint");
     if (hint) hint.innerHTML = tvThemeById(tvTheme).hint;
@@ -8229,6 +8940,15 @@
   }
   function setTvTheme(id) {
     if (!tvThemeById(id) || tvThemeById(id).id !== id) return;
+    if (!unlockedTvThemes[id]) {
+      var btnLojaTv = document.querySelector('.tv-theme-btn[data-tv-theme="' + id + '"]');
+      var precoTv = btnLojaTv ? parseInt(btnLojaTv.getAttribute("data-preco") || "0", 10) : 0;
+      if (precoTv > 0) { comprarTema("tv", id, precoTv); return; }
+      var hint = $("tvThemeHint");
+      if (hint) hint.innerHTML = tvThemeById(id).req;
+      toast("TV " + tvThemeById(id).name + " ainda bloqueada");
+      return;
+    }
     tvTheme = id;
     applyTvTheme();
     saveGame();
@@ -8270,7 +8990,7 @@
         noteSpeed: noteSpeed, offsetMs: offsetMs,
         soundOn: soundOn, videoOn: videoOn, crtOn: crtOn,
         cassetteTheme: cassetteTheme, unlockedThemes: unlockedThemes,
-        tvTheme: tvTheme,
+        tvTheme: tvTheme, unlockedTvThemes: unlockedTvThemes, notas: notas,
         runHistory: runHistory, records: records, lastResult: lastResult
       }));
     } catch (e) {}
@@ -8293,9 +9013,13 @@
             THEMES.forEach(function (t) { if (d.unlockedThemes[t.id]) unlockedThemes[t.id] = true; });
           }
           if (d.cassetteTheme && unlockedThemes[d.cassetteTheme]) cassetteTheme = d.cassetteTheme;
-          if (d.tvTheme && tvThemeById(d.tvTheme).id === d.tvTheme) tvTheme = d.tvTheme;
+          if (isFinite(d.moedas)) notas = Math.max(0, Math.floor(d.moedas));
+          if (d.unlockedTvThemes && typeof d.unlockedTvThemes === "object") {
+            TV_THEMES.forEach(function (t) { if (d.unlockedTvThemes[t.id]) unlockedTvThemes[t.id] = true; });
+          }
+          if (d.tvTheme && tvThemeById(d.tvTheme).id === d.tvTheme && unlockedTvThemes[d.tvTheme]) tvTheme = d.tvTheme;
           if (d.runHistory && typeof d.runHistory === "object") {
-            ["finished", "zenFinished", "desafioFinished", "bestRankIdx"].forEach(function (k) {
+            ["finished", "zenFinished", "desafioFinished", "bestRankIdx", "feverTotal", "maxComboEver", "hardFinished"].forEach(function (k) {
               if (isFinite(d.runHistory[k])) runHistory[k] = d.runHistory[k];
             });
             runHistory.fullCombo = !!d.runHistory.fullCombo;
