@@ -681,6 +681,19 @@
     aspect-ratio: auto !important;
     border: 0 !important; border-radius: 0 !important; background: #000;
   }
+
+  /* girar na tela cheia sem falha visual: durante a rotação a TV fica
+     preta e limpa (sem CRT tremendo nem controles pulando) e o vídeo
+     volta com fade suave quando o tamanho novo assenta */
+  .player-screen { background: #000; }
+  .player-screen video { transition: opacity .28s ease; will-change: opacity; }
+  .player-screen.girando video { opacity: 0; }
+  .player-screen.girando .crt-overlay,
+  .player-screen.girando::before,
+  .player-screen.girando .player-full-ui,
+  .player-screen.girando .player-full-exit,
+  .player-screen.girando .tuning-static { opacity: 0 !important; animation: none !important; }
+  .player-screen .crt-overlay, .player-screen::before { transition: opacity .28s ease; }
   .player-screen:fullscreen video { object-fit: contain; }
   .player-screen:-webkit-full-screen video { object-fit: contain; }
   .player-screen.fake-fullscreen video { object-fit: contain; }
@@ -3028,10 +3041,11 @@
     .hud .val { font-size: 22px; }
     .hud .lbl { font-size: 10.5px; letter-spacing: 2px; }
     .hud .sub { font-size: 11.5px; }
-    .judge { font-size: 30px; top: 22%; }
-    .judge-sub { font-size: 12.5px; top: calc(22% + 38px); }
-    .combo-big { font-size: 17px; top: calc(22% + 58px); }
-    .banner { font-size: 32px; }
+    /* avisos no lado direito, fora da pista central */
+    .judge { font-size: 26px; top: 34%; left: auto; right: 6px; width: 21vw; }
+    .judge-sub { font-size: 12px; top: calc(34% + 36px); left: auto; right: 6px; width: 21vw; }
+    .combo-big { font-size: 16px; top: calc(34% + 56px); left: auto; right: 6px; width: 21vw; }
+    .banner { font-size: 28px; top: 16%; left: auto; right: 6px; width: 21vw; }
     .pause-btn { width: 44px; height: 44px; }
     .fever-bar span { font-size: 11px; }
   }
@@ -3387,7 +3401,7 @@
 
     <div class="menu-label"><span>MEMÓRIA</span></div>
     <div class="page-card">
-      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>SONORA v2.0.4</b> · Notificação de mídia e segundo plano nas configurações.</p>
+      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>SONORA v2.0.5</b> · Notificação de mídia e segundo plano nas configurações.</p>
       <button class="big-btn" id="wipeSaveBtn" style="width:100%;margin-top:12px">APAGAR MEMÓRIA</button>
     </div>
 
@@ -4089,7 +4103,8 @@
   // velocidade/janela efetivas: dificuldade + modo
   var _cfgCache = null, _cfgKey = "";
   function effectiveCfg() {
-    var key = difficulty + "|" + gameMode + "|" + noteSpeed;
+    var deitado = window.innerWidth > window.innerHeight;
+    var key = difficulty + "|" + gameMode + "|" + noteSpeed + "|" + (deitado ? "h" : "v");
     if (_cfgCache && _cfgKey === key) return _cfgCache;
     var b = DIFFS[difficulty];
     var cfg = { approach: b.approach, window: b.window, perfect: 0.07, great: 0.13 };
@@ -4103,6 +4118,13 @@
       cfg.perfect = 0.055; cfg.great = 0.105;
     }
     cfg.approach = cfg.approach / noteSpeed; // só a queda muda; a janela de acerto não
+    // deitado a pista é mais curta: sem ajuste a nota anda menos px/s e
+    // parece lenta. Encurta o tempo de queda pra velocidade visual igualar
+    // a do em pé (raiz da razão das alturas, pra não ficar rápido demais).
+    if (deitado) {
+      var razao = Math.max(0.42, Math.min(1, window.innerHeight / 780));
+      cfg.approach *= Math.max(0.64, Math.sqrt(razao));
+    }
     _cfgCache = cfg; _cfgKey = key;
     return cfg;
   }
@@ -5270,7 +5292,9 @@
     if (Math.abs((previewVideo.currentTime || 0) - t) > 0.35) {
       try { previewVideo.currentTime = t; } catch (e) {}
     }
-    if (!previewAudio.paused && !document.hidden) {
+    // com segundo plano quem toca é o nativo e o <audio> pode estar pausado:
+    // vale a intenção de tocar, senão o vídeo volta travado do segundo plano
+    if ((previewWantedPlaying || !previewAudio.paused) && !document.hidden) {
       var vp = previewVideo.play();
       if (vp && vp.catch) vp.catch(function () {});
     }
@@ -7612,11 +7636,33 @@
   // voltando do segundo plano: a imagem do mp4 reencontra o áudio,
   // que continuou tocando com a tela desligada / em outro app
   document.addEventListener("visibilitychange", function () {
-    if (!document.hidden && screen !== "game" && previewIsPlaying()) {
-      syncPreviewVideo();
+    if (!document.hidden && screen !== "game" && previewWantedPlaying) {
+      // volta do segundo plano: força o vídeo a reencontrar o áudio e fluir,
+      // sem precisar pausar e dar play na mão (tenta de novo se travar)
+      var tenta = function () {
+        if (document.hidden || !previewWantedPlaying) return;
+        try { previewVideo.currentTime = previewAudio.currentTime || 0; } catch (e) {}
+        syncPreviewVideo();
+      };
+      tenta(); setTimeout(tenta, 350); setTimeout(tenta, 900);
       updatePlayerUI();
     }
   });
+  // vigia do vídeo: se a imagem parar de andar com a música tocando, destrava
+  var _vidLastT = -1, _vidStuck = 0;
+  setInterval(function () {
+    if (document.hidden || screen === "game" || !previewWantedPlaying ||
+        !(mode === "file" && isVideo)) { _vidStuck = 0; return; }
+    var vt = previewVideo.currentTime || 0;
+    if (previewVideo.paused || Math.abs(vt - _vidLastT) < 0.01) {
+      if (++_vidStuck >= 2) {
+        _vidStuck = 0;
+        try { previewVideo.currentTime = previewAudio.currentTime || 0; } catch (e) {}
+        syncPreviewVideo();
+      }
+    } else _vidStuck = 0;
+    _vidLastT = vt;
+  }, 700);
   setInterval(function () {
     if (document.hidden) return; // o som segue; a tela se atualiza ao voltar
     if ((screen === "menu" || screen === "player") && hasPreview()) updatePlayerProgress();
@@ -8361,6 +8407,26 @@ window.__sonoraMediaAction = function (action) {
 };
 // APKs antigos chamam pelo nome anterior; aceita os dois
 window.__pulsoraMediaAction = window.__sonoraMediaAction;
+
+  // rotação fluida na tela cheia da TV: cobre a troca de tamanho com
+  // preto + fade, em vez de mostrar o layout se remontando
+  (function () {
+    var tela = document.querySelector(".player-screen");
+    if (!tela) return;
+    var timer = 0;
+    function girando() {
+      var cheia = document.fullscreenElement || tela.classList.contains("fake-fullscreen");
+      if (!cheia) return;
+      tela.classList.add("girando");
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        requestAnimationFrame(function () { tela.classList.remove("girando"); });
+      }, 420);
+    }
+    window.addEventListener("orientationchange", girando);
+    if (window.screen && screen.orientation && screen.orientation.addEventListener)
+      screen.orientation.addEventListener("change", girando);
+  })();
 </script>
 </body>
 </html>
