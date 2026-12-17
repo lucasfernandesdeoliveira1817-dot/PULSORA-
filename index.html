@@ -2871,6 +2871,28 @@
     #lojaPageScreen [data-missao="1"] .tdesc, #lojaPageScreen [data-missao="1"] .tv-desc { font-size:11.5px; }
   }
 
+
+  .loja-preco.comprada { background:rgba(255,255,255,.14); color:#f4f2ea; border-color:rgba(255,255,255,.35); }
+  #lojaPageScreen .theme-btn.sel .loja-preco.comprada, #lojaPageScreen .tv-theme-btn.sel .loja-preco.comprada {
+    background:linear-gradient(var(--accent),var(--accent-dark)); color:#f4f2ea; border-color:transparent; }
+
+
+  #lojaPageScreen .tdesc b, #lojaPageScreen .tv-desc b, #lojaPageScreen .theme-hint b { color:#ffd700; }
+
+
+  @media (orientation: landscape) {
+    #menuScreen .play-big { font-size:19px; letter-spacing:.5px; padding:14px 10px; white-space:nowrap; }
+    #menuScreen .demo-btn { font-size:15px; padding:14px 10px; white-space:nowrap; }
+    .download-overlay .big-btn { max-width:520px; margin-left:auto; margin-right:auto; }
+  }
+
+
+  @media (orientation: landscape) {
+    .download-overlay .legend .lrow:last-child { grid-column: 1 / -1; }
+    .download-overlay .download-open, .download-overlay .download-close {
+      display:inline-block; width:min(420px,44%); vertical-align:top; margin:6px; }
+  }
+
   /* player: botões VHS preto e branco */
   .player-controls {
     background: linear-gradient(#2b2b2e, #171719);
@@ -3648,7 +3670,7 @@
 
     <div class="menu-label"><span>MEMÓRIA</span></div>
     <div class="page-card">
-      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>SONORA v2.0.6</b> · Notificação de mídia e segundo plano nas configurações.</p>
+      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>SONORA v2.0.7</b> · Notificação de mídia e segundo plano nas configurações.</p>
       <button class="big-btn" id="wipeSaveBtn" style="width:100%;margin-top:12px">APAGAR MEMÓRIA</button>
     </div>
 
@@ -3954,7 +3976,7 @@
       </button>
       <button class="theme-btn locked" data-theme-btn="maracuja" data-preco="150" aria-pressed="false" aria-label="Tema MARACUJÁ, bloqueado">
         <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
-        <span class="ttexts"><span class="tname">MARACUJÁ</span><span class="tdesc">Faça um <b>combo de 50</b> numa música.</span></span>
+        <span class="ttexts"><span class="tname">MARACUJÁ</span><span class="tdesc">Faça um <b>combo de 100</b> numa música.</span></span>
         <span class="tstatus">BLOQUEADA</span>
       </button>
       <button class="theme-btn locked" data-theme-btn="floresta" data-preco="80" aria-pressed="false" aria-label="Tema FLORESTA, bloqueado">
@@ -3969,7 +3991,7 @@
       </button>
       <button class="theme-btn locked" data-theme-btn="galaxia" data-preco="350" aria-pressed="false" aria-label="Tema GALÁXIA, bloqueado">
         <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
-        <span class="ttexts"><span class="tname">GALÁXIA</span><span class="tdesc">Ative o <b>FEVER 5 vezes</b> no total.</span></span>
+        <span class="ttexts"><span class="tname">GALÁXIA</span><span class="tdesc">Ative o <b>FEVER 15 vezes</b> no total.</span></span>
         <span class="tstatus">BLOQUEADA</span>
       </button>
       <button class="theme-btn locked" data-theme-btn="cristal" data-preco="180" aria-pressed="false" aria-label="Tema CRISTAL, bloqueado">
@@ -3999,55 +4021,55 @@
         <span class="tv-desc">Grafite original da TV de tubo.</span>
         <span class="tstatus">EM USO</span>
       </button>
-      <button class="tv-theme-btn" data-tv-theme="madeira" aria-pressed="false" aria-label="TV Madeira 70">
+      <button class="tv-theme-btn" data-tv-theme="madeira" data-preco="60" aria-pressed="false" aria-label="TV Madeira 70">
         <span class="tv-swatch" aria-hidden="true"><i></i></span>
         <span class="tv-name">MADEIRA 70</span>
         <span class="tv-desc">Carvalho de sala, anos 70.</span>
         <span class="tstatus">USAR</span>
       </button>
-      <button class="tv-theme-btn" data-tv-theme="bege" aria-pressed="false" aria-label="TV Bege retrô">
+      <button class="tv-theme-btn" data-tv-theme="bege" data-preco="60" aria-pressed="false" aria-label="TV Bege retrô">
         <span class="tv-swatch" aria-hidden="true"><i></i></span>
         <span class="tv-name">BEGE RETRÔ</span>
         <span class="tv-desc">Plástico clarinho, combina com a fita.</span>
         <span class="tstatus">USAR</span>
       </button>
-      <button class="tv-theme-btn" data-tv-theme="preta90" aria-pressed="false" aria-label="TV Preta 90">
+      <button class="tv-theme-btn" data-tv-theme="preta90" data-preco="80" aria-pressed="false" aria-label="TV Preta 90">
         <span class="tv-swatch" aria-hidden="true"><i></i></span>
         <span class="tv-name">PRETA 90</span>
         <span class="tv-desc">Preto brilhante com LED vermelho.</span>
         <span class="tstatus">USAR</span>
       </button>
-      <button class="tv-theme-btn" data-tv-theme="fosforo" aria-pressed="false" aria-label="TV Fósforo verde">
+      <button class="tv-theme-btn" data-tv-theme="fosforo" data-preco="100" aria-pressed="false" aria-label="TV Fósforo verde">
         <span class="tv-swatch" aria-hidden="true"><i></i></span>
         <span class="tv-name">FÓSFORO</span>
         <span class="tv-desc">Tudo verde, terminal antigo.</span>
         <span class="tstatus">USAR</span>
       </button>
-      <button class="tv-theme-btn" data-tv-theme="vermelha" aria-pressed="false" aria-label="TV Vermelha 80">
+      <button class="tv-theme-btn" data-tv-theme="vermelha" data-preco="80" aria-pressed="false" aria-label="TV Vermelha 80">
         <span class="tv-swatch" aria-hidden="true"><i></i></span>
         <span class="tv-name">VERMELHA 80</span>
         <span class="tv-desc">Plástico vermelho de cozinha antiga.</span>
         <span class="tstatus">USAR</span>
       </button>
-      <button class="tv-theme-btn" data-tv-theme="piscina" aria-pressed="false" aria-label="TV Azul Piscina">
+      <button class="tv-theme-btn" data-tv-theme="piscina" data-preco="100" aria-pressed="false" aria-label="TV Azul Piscina">
         <span class="tv-swatch" aria-hidden="true"><i></i></span>
         <span class="tv-name">AZUL PISCINA</span>
         <span class="tv-desc">Azul clarinho de TV de quarto.</span>
         <span class="tstatus">USAR</span>
       </button>
-      <button class="tv-theme-btn" data-tv-theme="rosa" aria-pressed="false" aria-label="TV Rosa Chiclete">
+      <button class="tv-theme-btn" data-tv-theme="rosa" data-preco="120" aria-pressed="false" aria-label="TV Rosa Chiclete">
         <span class="tv-swatch" aria-hidden="true"><i></i></span>
         <span class="tv-name">ROSA CHICLETE</span>
         <span class="tv-desc">Rosa doce, cara de TV de menina dos 90.</span>
         <span class="tstatus">USAR</span>
       </button>
-      <button class="tv-theme-btn" data-tv-theme="dourada" aria-pressed="false" aria-label="TV Dourada">
+      <button class="tv-theme-btn" data-tv-theme="dourada" data-preco="200" aria-pressed="false" aria-label="TV Dourada">
         <span class="tv-swatch" aria-hidden="true"><i></i></span>
         <span class="tv-name">DOURADA</span>
         <span class="tv-desc">Moldura dourada de sala de luxo.</span>
         <span class="tstatus">USAR</span>
       </button>
-      <button class="tv-theme-btn" data-tv-theme="ambar" aria-pressed="false" aria-label="TV Âmbar">
+      <button class="tv-theme-btn" data-tv-theme="ambar" data-preco="150" aria-pressed="false" aria-label="TV Âmbar">
         <span class="tv-swatch" aria-hidden="true"><i></i></span>
         <span class="tv-name">ÂMBAR</span>
         <span class="tv-desc">Tudo laranja, monitor antigo.</span>
@@ -4107,6 +4129,7 @@
     <div class="loja-filtros" role="group" aria-label="Filtrar a loja">
       <button class="loja-filtro sel" data-filtro="comprar"><svg class="loja-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-8a1 1 0 0 1 1-1h8L21 12l-8.5 8.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg> COMPRAR</button>
       <button class="loja-filtro" data-filtro="missao"><svg class="loja-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg> MISSÕES</button>
+      <button class="loja-filtro" data-filtro="uso"><svg class="loja-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg> MEUS TEMAS</button>
       <button class="loja-filtro" data-filtro="fitas"><svg class="loja-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="8.5" cy="12" r="1.8"/><circle cx="15.5" cy="12" r="1.8"/></svg> FITAS</button>
       <button class="loja-filtro" data-filtro="tvs"><svg class="loja-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 3l4 5 4-5"/></svg> TVS</button>
     </div>
@@ -4258,59 +4281,59 @@
         <span class="tv-desc">Grafite original da TV de tubo.</span>
         <span class="tstatus">EM USO</span>
       </button>
-      <button class="tv-theme-btn" data-tv-theme="madeira" aria-pressed="false" aria-label="TV Madeira 70">
+      <button class="tv-theme-btn" data-tv-theme="madeira" data-preco="60" aria-pressed="false" aria-label="TV Madeira 70">
         <span class="tv-swatch" aria-hidden="true"><i></i></span>
         <span class="tv-name">MADEIRA 70</span>
         <span class="tv-desc">Carvalho de sala, anos 70.</span>
-        <span class="tstatus">USAR</span>
+        <span class="raridade comum">COMUM</span><span class="tstatus">USAR</span>
       </button>
-      <button class="tv-theme-btn" data-tv-theme="bege" aria-pressed="false" aria-label="TV Bege retrô">
+      <button class="tv-theme-btn" data-tv-theme="bege" data-preco="60" aria-pressed="false" aria-label="TV Bege retrô">
         <span class="tv-swatch" aria-hidden="true"><i></i></span>
         <span class="tv-name">BEGE RETRÔ</span>
         <span class="tv-desc">Plástico clarinho, combina com a fita.</span>
-        <span class="tstatus">USAR</span>
+        <span class="raridade comum">COMUM</span><span class="tstatus">USAR</span>
       </button>
-      <button class="tv-theme-btn" data-tv-theme="preta90" aria-pressed="false" aria-label="TV Preta 90">
+      <button class="tv-theme-btn" data-tv-theme="preta90" data-preco="80" aria-pressed="false" aria-label="TV Preta 90">
         <span class="tv-swatch" aria-hidden="true"><i></i></span>
         <span class="tv-name">PRETA 90</span>
         <span class="tv-desc">Preto brilhante com LED vermelho.</span>
-        <span class="tstatus">USAR</span>
+        <span class="raridade comum">COMUM</span><span class="tstatus">USAR</span>
       </button>
-      <button class="tv-theme-btn" data-tv-theme="fosforo" aria-pressed="false" aria-label="TV Fósforo verde">
+      <button class="tv-theme-btn" data-tv-theme="fosforo" data-preco="100" aria-pressed="false" aria-label="TV Fósforo verde">
         <span class="tv-swatch" aria-hidden="true"><i></i></span>
         <span class="tv-name">FÓSFORO</span>
         <span class="tv-desc">Tudo verde, terminal antigo.</span>
-        <span class="tstatus">USAR</span>
+        <span class="raridade comum">COMUM</span><span class="tstatus">USAR</span>
       </button>
-      <button class="tv-theme-btn" data-tv-theme="vermelha" aria-pressed="false" aria-label="TV Vermelha 80">
+      <button class="tv-theme-btn" data-tv-theme="vermelha" data-preco="80" aria-pressed="false" aria-label="TV Vermelha 80">
         <span class="tv-swatch" aria-hidden="true"><i></i></span>
         <span class="tv-name">VERMELHA 80</span>
         <span class="tv-desc">Plástico vermelho de cozinha antiga.</span>
-        <span class="tstatus">USAR</span>
+        <span class="raridade comum">COMUM</span><span class="tstatus">USAR</span>
       </button>
-      <button class="tv-theme-btn" data-tv-theme="piscina" aria-pressed="false" aria-label="TV Azul Piscina">
+      <button class="tv-theme-btn" data-tv-theme="piscina" data-preco="100" aria-pressed="false" aria-label="TV Azul Piscina">
         <span class="tv-swatch" aria-hidden="true"><i></i></span>
         <span class="tv-name">AZUL PISCINA</span>
         <span class="tv-desc">Azul clarinho de TV de quarto.</span>
-        <span class="tstatus">USAR</span>
+        <span class="raridade comum">COMUM</span><span class="tstatus">USAR</span>
       </button>
-      <button class="tv-theme-btn" data-tv-theme="rosa" aria-pressed="false" aria-label="TV Rosa Chiclete">
+      <button class="tv-theme-btn" data-tv-theme="rosa" data-preco="120" aria-pressed="false" aria-label="TV Rosa Chiclete">
         <span class="tv-swatch" aria-hidden="true"><i></i></span>
         <span class="tv-name">ROSA CHICLETE</span>
         <span class="tv-desc">Rosa doce, cara de TV de menina dos 90.</span>
-        <span class="tstatus">USAR</span>
+        <span class="raridade raro">RARO</span><span class="tstatus">USAR</span>
       </button>
-      <button class="tv-theme-btn" data-tv-theme="dourada" aria-pressed="false" aria-label="TV Dourada">
+      <button class="tv-theme-btn" data-tv-theme="dourada" data-preco="200" aria-pressed="false" aria-label="TV Dourada">
         <span class="tv-swatch" aria-hidden="true"><i></i></span>
         <span class="tv-name">DOURADA</span>
         <span class="tv-desc">Moldura dourada de sala de luxo.</span>
-        <span class="tstatus">USAR</span>
+        <span class="raridade raro">RARO</span><span class="tstatus">USAR</span>
       </button>
-      <button class="tv-theme-btn" data-tv-theme="ambar" aria-pressed="false" aria-label="TV Âmbar">
+      <button class="tv-theme-btn" data-tv-theme="ambar" data-preco="150" aria-pressed="false" aria-label="TV Âmbar">
         <span class="tv-swatch" aria-hidden="true"><i></i></span>
         <span class="tv-name">ÂMBAR</span>
         <span class="tv-desc">Tudo laranja, monitor antigo.</span>
-        <span class="tstatus">USAR</span>
+        <span class="raridade raro">RARO</span><span class="tstatus">USAR</span>
       </button>
       <button class="tv-theme-btn locked" data-tv-theme="turquesa" data-preco="60" aria-pressed="false" aria-label="TV TURQUESA, bloqueada">
         <span class="tv-swatch" aria-hidden="true"><i></i></span>
@@ -4344,6 +4367,14 @@
       </button>
     </div>
 
+    </div>
+    <div class="loja-secao oculta" data-tipo="uso fitas">
+    <div class="menu-label"><span>MEUS TEMAS · FITAS</span><span class="diff-hint">toque pra usar</span></div>
+    <div class="theme-row" id="usoFitasRow" role="group" aria-label="Minhas fitas"></div>
+    </div>
+    <div class="loja-secao oculta" data-tipo="uso tvs">
+    <div class="menu-label"><span>MEUS TEMAS · TVS</span><span class="diff-hint">toque pra usar</span></div>
+    <div class="tv-theme-row" id="usoTvsRow" role="group" aria-label="Minhas TVs"></div>
     </div>
     <p class="theme-hint" id="lojaHint"></p>
 
@@ -4634,33 +4665,33 @@
   // temas da fita: desbloqueiam jogando (ficam salvos no aparelho)
   var THEMES = [
     { id: "classica", name: "Clássica",   hint: "A fita original do SONORA." },
-    { id: "menta",    name: "Menta",      req: "Termine uma música para desbloquear a fita <b>Menta</b>.",
+    { id: "menta",    name: "Menta",      req: "Termine <b>3 músicas</b> para desbloquear a fita <b>Menta</b>.",
       hint: "Fita <b>Menta</b> desbloqueada: verde fresquinho no tocador todo." },
-    { id: "cereja",   name: "Cereja",     req: "Termine uma música no modo <b>Zen</b> para desbloquear a fita <b>Cereja</b>.",
+    { id: "cereja",   name: "Cereja",     req: "Termine <b>3 músicas no Zen</b> para desbloquear a fita <b>Cereja</b>.",
       hint: "Fita <b>Cereja</b> desbloqueada: rosa docinho, clima de tarde tranquila." },
-    { id: "sunset",   name: "Pôr-do-sol", req: "Pegue rank <b>B</b> ou melhor (Normal ou Desafio) para desbloquear a fita <b>Pôr-do-sol</b>.",
+    { id: "sunset",   name: "Pôr-do-sol", req: "Pegue rank <b>A</b> ou melhor (Normal ou Desafio) para desbloquear a fita <b>Pôr-do-sol</b>.",
       hint: "Fita <b>Pôr-do-sol</b> desbloqueada: o fim de tarde na sua mão." },
-    { id: "oceano",   name: "Oceano",     req: "Termine <b>3 músicas</b> para desbloquear a fita <b>Oceano</b>.",
+    { id: "oceano",   name: "Oceano",     req: "Termine <b>8 músicas</b> para desbloquear a fita <b>Oceano</b>.",
       hint: "Fita <b>Oceano</b> desbloqueada: azul fundo, maré boa no tocador." },
-    { id: "lavanda",  name: "Lavanda",    req: "Pegue rank <b>A</b> ou melhor (Normal ou Desafio) para desbloquear a fita <b>Lavanda</b>.",
+    { id: "lavanda",  name: "Lavanda",    req: "Pegue rank <b>S</b> (Normal ou Desafio) para desbloquear a fita <b>Lavanda</b>.",
       hint: "Fita <b>Lavanda</b> desbloqueada: lilás calmo de campo florido." },
-    { id: "noite",    name: "Noite Neon", req: "Termine uma música no modo <b>Desafio</b> para desbloquear a fita <b>Noite Neon</b>.",
+    { id: "noite",    name: "Noite Neon", req: "Termine <b>3 músicas no Desafio</b> para desbloquear a fita <b>Noite Neon</b>.",
       hint: "Fita <b>Noite Neon</b> desbloqueada: roxo escuro, clima de madrugada." },
-    { id: "carbono",  name: "Carbono",    req: "Termine <b>5 músicas</b> para desbloquear a fita <b>Carbono</b>.",
+    { id: "carbono",  name: "Carbono",    req: "Termine <b>15 músicas</b> para desbloquear a fita <b>Carbono</b>.",
       hint: "Fita <b>Carbono</b> desbloqueada: preto fosco com verde-limão." },
-    { id: "dourada",  name: "Dourada",    req: "Conquiste rank <b>S</b> ou um <b>combo completo</b> para desbloquear a fita <b>Dourada</b>.",
+    { id: "dourada",  name: "Dourada",    req: "Conquiste rank <b>S</b> E um <b>combo completo</b> para desbloquear a fita <b>Dourada</b>.",
       hint: "Fita <b>Dourada</b> desbloqueada: só para quem domina a melodia." },
     { id: "maracuja", name: "Maracujá",   req: "Faça um <b>combo de 50</b> numa música para desbloquear a fita <b>Maracujá</b> — ou compre na loja por 🎵 150.",
       hint: "Fita <b>Maracujá</b> desbloqueada: amarelo azedinho com roxo." },
-    { id: "floresta", name: "Floresta",   req: "Termine <b>3 músicas no Zen</b> para desbloquear a fita <b>Floresta</b> — ou compre na loja por 🎵 80.",
+    { id: "floresta", name: "Floresta",   req: "Termine <b>8 músicas no Zen</b> para desbloquear a fita <b>Floresta</b> — ou compre na loja por 🎵 80.",
       hint: "Fita <b>Floresta</b> desbloqueada: verde de mata fechada." },
-    { id: "vulcao",   name: "Vulcão",     req: "Termine <b>3 músicas no Desafio</b> para desbloquear a fita <b>Vulcão</b> — ou compre na loja por 🎵 300.",
+    { id: "vulcao",   name: "Vulcão",     req: "Termine <b>8 músicas no Desafio</b> para desbloquear a fita <b>Vulcão</b> — ou compre na loja por 🎵 300.",
       hint: "Fita <b>Vulcão</b> desbloqueada: lava laranja no escuro." },
     { id: "galaxia",  name: "Galáxia",    req: "Ative o <b>FEVER 5 vezes</b> no total para desbloquear a fita <b>Galáxia</b> — ou compre na loja por 🎵 350.",
       hint: "Fita <b>Galáxia</b> desbloqueada: azul de espaço profundo." },
-    { id: "cristal",  name: "Cristal",    req: "Termine uma música no <b>DIFÍCIL</b> para desbloquear a fita <b>Cristal</b> — ou compre na loja por 🎵 180.",
+    { id: "cristal",  name: "Cristal",    req: "Termine <b>3 músicas no DIFÍCIL</b> para desbloquear a fita <b>Cristal</b> — ou compre na loja por 🎵 180.",
       hint: "Fita <b>Cristal</b> desbloqueada: gelo clarinho e limpo." },
-    { id: "arcoiris", name: "Arco-Íris",  req: "Termine <b>10 músicas</b> no total para desbloquear a fita <b>Arco-Íris</b> — ou compre na loja por 🎵 600.",
+    { id: "arcoiris", name: "Arco-Íris",  req: "Termine <b>25 músicas</b> no total para desbloquear a fita <b>Arco-Íris</b> — ou compre na loja por 🎵 600.",
       hint: "Fita <b>Arco-Íris</b> desbloqueada: todas as cores de uma vez." },
     { id: "ouropreto",name: "Ouro Preto", req: "Exclusiva da <b>loja</b>: 🎵 700 notas.",
       hint: "Fita <b>Ouro Preto</b>: preto luxo com dourado." },
@@ -4675,27 +4706,27 @@
   ];
   var cassetteTheme = "classica";
   var unlockedThemes = { classica: true };
-  // temas da TV de tubo do player (todos liberados por enquanto)
+  // temas da TV de tubo do player (só a Clássica liberada; resto missão ou loja)
   var TV_THEMES = [
     { id: "classica", name: "Clássica",   hint: "TV <b>Clássica</b>: grafite original da TV de tubo." },
-    { id: "madeira",  name: "Madeira 70", hint: "TV <b>Madeira 70</b>: carvalho de sala, clima anos 70." },
-    { id: "bege",     name: "Bege retrô", hint: "TV <b>Bege retrô</b>: plástico clarinho combinando com a fita." },
-    { id: "preta90",  name: "Preta 90",   hint: "TV <b>Preta 90</b>: preto brilhante com LED vermelho no canto." },
-    { id: "fosforo",  name: "Fósforo",    hint: "TV <b>Fósforo</b>: tudo verde, igual terminal antigo." },
-    { id: "vermelha", name: "Vermelha 80", hint: "TV <b>Vermelha 80</b>: plástico vermelho de cozinha antiga." },
-    { id: "piscina",  name: "Azul piscina", hint: "TV <b>Azul piscina</b>: azul clarinho de TV de quarto." },
-    { id: "rosa",     name: "Rosa chiclete", hint: "TV <b>Rosa chiclete</b>: rosa doce dos anos 90." },
-    { id: "dourada",  name: "Dourada",    hint: "TV <b>Dourada</b>: moldura de sala de luxo." },
-    { id: "ambar",    name: "Âmbar",      hint: "TV <b>Âmbar</b>: tudo laranja, monitor antigo." },
-    { id: "turquesa", name: "Turquesa",   req: "Faça um <b>combo de 30</b> para desbloquear a TV <b>Turquesa</b> — ou compre na loja por 🎵 60.",
+    { id: "madeira",  name: "Madeira 70", hint: "TV <b>Madeira 70</b>: carvalho de sala, clima anos 70.", req: "Termine <b>3 músicas</b> para desbloquear a TV <b>Madeira 70</b> — ou compre na loja por 🎵 60." },
+    { id: "bege",     name: "Bege retrô", hint: "TV <b>Bege retrô</b>: plástico clarinho combinando com a fita.", req: "Termine <b>3 músicas no Zen</b> para desbloquear a TV <b>Bege retrô</b> — ou compre na loja por 🎵 60." },
+    { id: "preta90",  name: "Preta 90",   hint: "TV <b>Preta 90</b>: preto brilhante com LED vermelho no canto.", req: "Termine <b>3 músicas no Desafio</b> para desbloquear a TV <b>Preta 90</b> — ou compre na loja por 🎵 80." },
+    { id: "fosforo",  name: "Fósforo",    hint: "TV <b>Fósforo</b>: tudo verde, igual terminal antigo.", req: "Faça um <b>combo de 50</b> para desbloquear a TV <b>Fósforo</b> — ou compre na loja por 🎵 100." },
+    { id: "vermelha", name: "Vermelha 80", hint: "TV <b>Vermelha 80</b>: plástico vermelho de cozinha antiga.", req: "Termine <b>6 músicas</b> para desbloquear a TV <b>Vermelha 80</b> — ou compre na loja por 🎵 80." },
+    { id: "piscina",  name: "Azul piscina", hint: "TV <b>Azul piscina</b>: azul clarinho de TV de quarto.", req: "Ative o <b>FEVER 3 vezes</b> para desbloquear a TV <b>Azul piscina</b> — ou compre na loja por 🎵 100." },
+    { id: "rosa",     name: "Rosa chiclete", hint: "TV <b>Rosa chiclete</b>: rosa doce dos anos 90.", req: "Ative o <b>FEVER 6 vezes</b> para desbloquear a TV <b>Rosa chiclete</b> — ou compre na loja por 🎵 120." },
+    { id: "dourada",  name: "Dourada",    hint: "TV <b>Dourada</b>: moldura de sala de luxo.", req: "Tire <b>rank S</b> E faça <b>combo completo</b> para desbloquear a TV <b>Dourada</b> — ou compre na loja por 🎵 200." },
+    { id: "ambar",    name: "Âmbar",      hint: "TV <b>Âmbar</b>: tudo laranja, monitor antigo.", req: "Termine <b>12 músicas</b> para desbloquear a TV <b>Âmbar</b> — ou compre na loja por 🎵 150." },
+    { id: "turquesa", name: "Turquesa",   req: "Faça um <b>combo de 75</b> para desbloquear a TV <b>Turquesa</b> — ou compre na loja por 🎵 60.",
       hint: "TV <b>Turquesa</b> desbloqueada: verde-água de TV de praia." },
-    { id: "laranja70",name: "Laranja 70", req: "Termine <b>7 músicas</b> para desbloquear a TV <b>Laranja 70</b> — ou compre na loja por 🎵 150.",
+    { id: "laranja70",name: "Laranja 70", req: "Termine <b>18 músicas</b> para desbloquear a TV <b>Laranja 70</b> — ou compre na loja por 🎵 150.",
       hint: "TV <b>Laranja 70</b> desbloqueada: laranja de sala anos 70." },
-    { id: "roxa",     name: "Roxa Neon",  req: "Ative o <b>FEVER 3 vezes</b> para desbloquear a TV <b>Roxa Neon</b> — ou compre na loja por 🎵 300.",
+    { id: "roxa",     name: "Roxa Neon",  req: "Ative o <b>FEVER 10 vezes</b> para desbloquear a TV <b>Roxa Neon</b> — ou compre na loja por 🎵 300.",
       hint: "TV <b>Roxa Neon</b> desbloqueada: roxo brilhante de fliperama." },
-    { id: "perola",   name: "Branca Pérola", req: "Termine <b>2 músicas no Zen</b> para desbloquear a TV <b>Branca Pérola</b> — ou compre na loja por 🎵 80.",
+    { id: "perola",   name: "Branca Pérola", req: "Termine <b>6 músicas no Zen</b> para desbloquear a TV <b>Branca Pérola</b> — ou compre na loja por 🎵 80.",
       hint: "TV <b>Branca Pérola</b> desbloqueada: branco limpo e chique." },
-    { id: "arcoiris", name: "Arco-Íris",  req: "Termine <b>15 músicas</b> para desbloquear a TV <b>Arco-Íris</b> — ou compre na loja por 🎵 600.",
+    { id: "arcoiris", name: "Arco-Íris",  req: "Termine <b>40 músicas</b> para desbloquear a TV <b>Arco-Íris</b> — ou compre na loja por 🎵 600.",
       hint: "TV <b>Arco-Íris</b> desbloqueada: moldura de todas as cores." },
     { id: "ouropreto",name: "Ouro Preto", req: "Exclusiva da <b>loja</b>: 🎵 700 notas.",
       hint: "TV <b>Ouro Preto</b>: moldura preta com filete de ouro." },
@@ -4707,8 +4738,7 @@
       hint: "TV <b>Inverno</b>: branca e azul de neve." }
   ];
   var notas = 0;
-  var unlockedTvThemes = { classica: true, madeira: true, bege: true, preta90: true,
-    fosforo: true, vermelha: true, piscina: true, rosa: true, dourada: true, ambar: true };
+  var unlockedTvThemes = { classica: true };
   var tvTheme = "classica";
   function tvThemeById(id) {
     for (var i = 0; i < TV_THEMES.length; i++) if (TV_THEMES[i].id === id) return TV_THEMES[i];
@@ -8040,8 +8070,9 @@
     toast(repeatMode === 1 ? "Repetir a fila inteira"
       : repeatMode === 2 ? "Repetir só esta música" : "Repetir desligado");
   });
-  playerPrevBtn.addEventListener("click", function () { stepTrack(-1); });
-  playerNextBtn.addEventListener("click", function () { stepTrack(1); });
+  playerPrevBtn.addEventListener("click", function () { stepTrack(-1, { autoplay: true }); });
+  playerNextBtn.addEventListener("click", function () { stepTrack(1, { autoplay: true }); });
+  window.__sonoraStep = function (dir) { stepTrack(dir, { autoplay: true }); };
   playerShuffleBtn.addEventListener("click", function () {
     shuffleOn = !shuffleOn;
     if (shuffleOn) refillShuffleBag();
@@ -8750,20 +8781,20 @@
   // ---------- modos de jogo e temas da fita ----------
   function checkThemeUnlocks() {
     var conditions = {
-      menta: runHistory.finished >= 1,
-      cereja: runHistory.zenFinished >= 1,
-      sunset: runHistory.bestRankIdx <= 2,
-      oceano: runHistory.finished >= 3,
-      lavanda: runHistory.bestRankIdx <= 1,
-      noite: runHistory.desafioFinished >= 1,
-      carbono: runHistory.finished >= 5,
-      dourada: runHistory.bestRankIdx === 0 || runHistory.fullCombo,
-      maracuja: runHistory.maxComboEver >= 50,
-      floresta: runHistory.zenFinished >= 3,
-      vulcao: runHistory.desafioFinished >= 3,
-      galaxia: runHistory.feverTotal >= 5,
-      cristal: runHistory.hardFinished >= 1,
-      arcoiris: runHistory.finished >= 10
+      menta: runHistory.finished >= 3,
+      cereja: runHistory.zenFinished >= 3,
+      sunset: runHistory.bestRankIdx <= 1,
+      oceano: runHistory.finished >= 8,
+      lavanda: runHistory.bestRankIdx === 0,
+      noite: runHistory.desafioFinished >= 3,
+      carbono: runHistory.finished >= 15,
+      dourada: runHistory.bestRankIdx === 0 && runHistory.fullCombo,
+      maracuja: runHistory.maxComboEver >= 100,
+      floresta: runHistory.zenFinished >= 8,
+      vulcao: runHistory.desafioFinished >= 8,
+      galaxia: runHistory.feverTotal >= 15,
+      cristal: runHistory.hardFinished >= 3,
+      arcoiris: runHistory.finished >= 25
     };
     var newly = [];
     THEMES.forEach(function (t) {
@@ -8773,11 +8804,20 @@
       }
     });
     var tvConditions = {
-      turquesa: runHistory.maxComboEver >= 30,
-      laranja70: runHistory.finished >= 7,
-      roxa: runHistory.feverTotal >= 3,
-      perola: runHistory.zenFinished >= 2,
-      arcoiris: runHistory.finished >= 15
+      madeira: runHistory.finished >= 3,
+      bege: runHistory.zenFinished >= 3,
+      preta90: runHistory.desafioFinished >= 3,
+      fosforo: runHistory.maxComboEver >= 50,
+      vermelha: runHistory.finished >= 6,
+      piscina: runHistory.feverTotal >= 3,
+      rosa: runHistory.feverTotal >= 6,
+      ambar: runHistory.finished >= 12,
+      dourada: runHistory.bestRankIdx === 0 && runHistory.fullCombo,
+      turquesa: runHistory.maxComboEver >= 75,
+      laranja70: runHistory.finished >= 18,
+      roxa: runHistory.feverTotal >= 10,
+      perola: runHistory.zenFinished >= 6,
+      arcoiris: runHistory.finished >= 40
     };
     TV_THEMES.forEach(function (t) {
       if (!unlockedTvThemes[t.id] && tvConditions[t.id]) {
@@ -8821,9 +8861,13 @@
       }
       var desc = btn.querySelector(".tdesc");
       if (desc) desc.innerHTML = unlocked ? t.hint : (t.req || t.hint);
+      var pill = btn.querySelector(".loja-preco");
+      if (pill && unlocked) pill.textContent = id === cassetteTheme ? "EM USO" : "USAR";
+      if (pill) pill.classList.toggle("comprada", unlocked);
     });
     if (themeHintEl) themeHintEl.innerHTML = themeById(cassetteTheme).hint;
     atualizarSaldo();
+    reorganizarLoja();
   }
   // a cor ao redor da página (barra do navegador, overscroll) segue o tema
   function syncChromeColor() {
@@ -8832,6 +8876,20 @@
     document.body.style.background = bg;
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", bg);
+  }
+  var lojaOrigem = {};
+  function reorganizarLoja() {
+    var loja = $("lojaPageScreen");
+    if (!loja) return;
+    loja.querySelectorAll(".theme-btn, .tv-theme-btn").forEach(function (btn) {
+      var ehFita = btn.classList.contains("theme-btn");
+      var id = btn.getAttribute(ehFita ? "data-theme-btn" : "data-tv-theme");
+      var chave = (ehFita ? "fita:" : "tv:") + id;
+      if (!lojaOrigem[chave]) lojaOrigem[chave] = btn.parentNode;
+      var liberado = ehFita ? !!unlockedThemes[id] : !!unlockedTvThemes[id];
+      var destino = liberado ? $(ehFita ? "usoFitasRow" : "usoTvsRow") : lojaOrigem[chave];
+      if (destino && btn.parentNode !== destino) destino.appendChild(btn);
+    });
   }
   function atualizarSaldo() {
     var el = $("lojaSaldo");
@@ -8933,6 +8991,9 @@
       }
       var desc = btn.querySelector(".tv-desc");
       if (desc) desc.innerHTML = unlocked ? t.hint.replace(/^TV <b>[^<]*<\/b>: /, "") : (t.req || t.hint);
+      var pillTv = btn.querySelector(".loja-preco");
+      if (pillTv && unlocked) pillTv.textContent = id === tvTheme ? "EM USO" : "USAR";
+      if (pillTv) pillTv.classList.toggle("comprada", unlocked);
     });
     var hint = $("tvThemeHint");
     if (hint) hint.innerHTML = tvThemeById(tvTheme).hint;
@@ -8990,7 +9051,7 @@
         noteSpeed: noteSpeed, offsetMs: offsetMs,
         soundOn: soundOn, videoOn: videoOn, crtOn: crtOn,
         cassetteTheme: cassetteTheme, unlockedThemes: unlockedThemes,
-        tvTheme: tvTheme, unlockedTvThemes: unlockedTvThemes, notas: notas,
+        tvTheme: tvTheme, unlockedTvThemes: unlockedTvThemes, tvMissoesV1: true, notas: notas,
         runHistory: runHistory, records: records, lastResult: lastResult
       }));
     } catch (e) {}
@@ -9016,6 +9077,10 @@
           if (isFinite(d.moedas)) notas = Math.max(0, Math.floor(d.moedas));
           if (d.unlockedTvThemes && typeof d.unlockedTvThemes === "object") {
             TV_THEMES.forEach(function (t) { if (d.unlockedTvThemes[t.id]) unlockedTvThemes[t.id] = true; });
+            if (!d.tvMissoesV1) {
+              ["madeira","bege","preta90","fosforo","vermelha","piscina","rosa","dourada","ambar"].forEach(function (id) { delete unlockedTvThemes[id]; });
+              if (!unlockedTvThemes[tvTheme]) tvTheme = "classica";
+            }
           }
           if (d.tvTheme && tvThemeById(d.tvTheme).id === d.tvTheme && unlockedTvThemes[d.tvTheme]) tvTheme = d.tvTheme;
           if (d.runHistory && typeof d.runHistory === "object") {
@@ -9125,8 +9190,11 @@
 
 <script>
 window.__sonoraMediaAction = function (action) {
-  var map = { next: "playerNext", prev: "playerPrev", playpause: "playerPlay" };
-  var b = document.getElementById(map[action] || "");
+  if ((action === "next" || action === "prev") && window.__sonoraStep) {
+    window.__sonoraStep(action === "next" ? 1 : -1);
+    return;
+  }
+  var b = document.getElementById("playerPlay");
   if (b && !b.disabled) b.click();
 };
 // APKs antigos chamam pelo nome anterior; aceita os dois
