@@ -2993,6 +2993,224 @@
       0 4px 0 #8a6408, 0 9px 14px rgba(138,100,8,.4);
     text-shadow:0 1px 0 rgba(255,255,255,.6); }
 
+
+  /* TVs de filtro (exclusivas da loja) */
+  .player-screen.tv-pretoebranco { --tv-border:#111; --tv-frame-line:rgba(255,255,255,.3);
+    --tv-bezel-bg:linear-gradient(145deg,#f2f2f2,#9a9a9a 45%,#222); }
+  .player-screen.tv-vhsdesbotado { --tv-border:#4a4234; --tv-frame-line:rgba(255,240,210,.3);
+    --tv-bezel-bg:linear-gradient(145deg,#d8c9a8,#a89468 45%,#5c4f38); }
+  .player-screen.tv-negativo { --tv-border:#1a0f2e; --tv-frame-line:rgba(190,160,255,.35);
+    --tv-bezel-bg:linear-gradient(145deg,#3b2a63,#1a0f2e 55%,#000); }
+  .player-screen.tv-raiox { --tv-border:#0a1a24; --tv-frame-line:rgba(170,230,255,.4);
+    --tv-bezel-bg:linear-gradient(145deg,#dff4ff,#7fb8cc 45%,#12303f); }
+  .player-screen.tv-termica { --tv-border:#2e0a04; --tv-frame-line:rgba(255,190,120,.4);
+    --tv-bezel-bg:linear-gradient(145deg,#ff5a2e,#b3126b 55%,#2e0a04); }
+  .player-screen.tv-pretoebranco video, .player-screen.tv-pretoebranco .player-visual,
+  .player-screen.crt.tv-pretoebranco video, .player-screen.crt.tv-pretoebranco .player-visual {
+    filter:grayscale(1) contrast(1.15) brightness(1.03); }
+  .player-screen.tv-vhsdesbotado video, .player-screen.tv-vhsdesbotado .player-visual,
+  .player-screen.crt.tv-vhsdesbotado video, .player-screen.crt.tv-vhsdesbotado .player-visual {
+    filter:saturate(.42) contrast(.92) brightness(1.07) sepia(.28); }
+  .player-screen.tv-negativo video, .player-screen.tv-negativo .player-visual,
+  .player-screen.crt.tv-negativo video, .player-screen.crt.tv-negativo .player-visual {
+    filter:invert(.92) hue-rotate(180deg) saturate(1.25) contrast(1.05); }
+  .player-screen.tv-raiox video, .player-screen.tv-raiox .player-visual,
+  .player-screen.crt.tv-raiox video, .player-screen.crt.tv-raiox .player-visual {
+    filter:invert(1) grayscale(1) contrast(1.32) brightness(1.08); }
+  .player-screen.tv-termica video, .player-screen.tv-termica .player-visual,
+  .player-screen.crt.tv-termica video, .player-screen.crt.tv-termica .player-visual {
+    filter:saturate(3.1) hue-rotate(-38deg) contrast(1.22) brightness(1.05); }
+  .tv-theme-btn[data-tv-theme="pretoebranco"] .tv-swatch { background:linear-gradient(145deg,#fff,#8a8a8a 50%,#111); }
+  .tv-theme-btn[data-tv-theme="vhsdesbotado"] .tv-swatch { background:linear-gradient(145deg,#e6d9ba,#b3a078 50%,#6b5d43); }
+  .tv-theme-btn[data-tv-theme="negativo"] .tv-swatch { background:linear-gradient(145deg,#7c4dff,#2a1650 55%,#000); }
+  .tv-theme-btn[data-tv-theme="raiox"] .tv-swatch { background:linear-gradient(145deg,#eaf8ff,#8fc6d8 50%,#0d2a38); }
+  .tv-theme-btn[data-tv-theme="termica"] .tv-swatch { background:linear-gradient(145deg,#ffe93a,#ff5a2e 45%,#b3126b 75%,#2e0a04); }
+
+
+  .player-screen.tv-altocontraste { --tv-border:#000; --tv-frame-line:rgba(255,255,255,.45);
+    --tv-bezel-bg:linear-gradient(145deg,#fff 0 50%,#000 50% 100%); }
+  .player-screen.tv-sonho { --tv-border:#6b5d8a; --tv-frame-line:rgba(255,230,255,.4);
+    --tv-bezel-bg:linear-gradient(145deg,#ffe6f4,#c9b8e8 50%,#6b5d8a); }
+  .player-screen.tv-ultravioleta { --tv-border:#1c073d; --tv-frame-line:rgba(200,140,255,.45);
+    --tv-bezel-bg:linear-gradient(145deg,#5e35c9,#2a0a5e 55%,#0d0221); }
+  .player-screen.tv-solarizado { --tv-border:#4a2a05; --tv-frame-line:rgba(255,220,150,.45);
+    --tv-bezel-bg:linear-gradient(145deg,#ffe93a,#ff8a2e 50%,#7a2e05); }
+  .player-screen.tv-infravermelho { --tv-border:#22060a; --tv-frame-line:rgba(255,120,120,.4);
+    --tv-bezel-bg:linear-gradient(145deg,#8a1420,#3d050c 55%,#120104); }
+  .player-screen.tv-altocontraste video, .player-screen.tv-altocontraste .player-visual,
+  .player-screen.crt.tv-altocontraste video, .player-screen.crt.tv-altocontraste .player-visual {
+    filter:grayscale(1) contrast(1.85) brightness(1.06); }
+  .player-screen.tv-sonho video, .player-screen.tv-sonho .player-visual,
+  .player-screen.crt.tv-sonho video, .player-screen.crt.tv-sonho .player-visual {
+    filter:blur(1.1px) saturate(1.55) brightness(1.16) contrast(.94); }
+  .player-screen.tv-ultravioleta video, .player-screen.tv-ultravioleta .player-visual,
+  .player-screen.crt.tv-ultravioleta video, .player-screen.crt.tv-ultravioleta .player-visual {
+    filter:saturate(2.6) hue-rotate(38deg) contrast(1.18) brightness(1.02); }
+  .player-screen.tv-solarizado video, .player-screen.tv-solarizado .player-visual,
+  .player-screen.crt.tv-solarizado video, .player-screen.crt.tv-solarizado .player-visual {
+    filter:invert(.28) saturate(2.2) hue-rotate(-24deg) contrast(1.28) brightness(1.1); }
+  .player-screen.tv-infravermelho video, .player-screen.tv-infravermelho .player-visual,
+  .player-screen.crt.tv-infravermelho video, .player-screen.crt.tv-infravermelho .player-visual {
+    filter:grayscale(.65) sepia(1) hue-rotate(-48deg) saturate(3.4) contrast(1.22) brightness(.98); }
+  .tv-theme-btn[data-tv-theme="altocontraste"] .tv-swatch { background:linear-gradient(145deg,#fff 0 50%,#000 50% 100%); }
+  .tv-theme-btn[data-tv-theme="sonho"] .tv-swatch { background:linear-gradient(145deg,#ffe6f4,#c9b8e8 55%,#8a76b8); }
+  .tv-theme-btn[data-tv-theme="ultravioleta"] .tv-swatch { background:linear-gradient(145deg,#9d6bff,#3b0a8a 60%,#12002e); }
+  .tv-theme-btn[data-tv-theme="solarizado"] .tv-swatch { background:linear-gradient(145deg,#ffe93a,#ff8a2e 55%,#b3126b); }
+  .tv-theme-btn[data-tv-theme="infravermelho"] .tv-swatch { background:linear-gradient(145deg,#ff3b3b,#8a1420 55%,#1a0206); }
+
+
+  .wrap[data-theme="jornal"] {
+    --bg1:#f4f1e8; --bg2:#e9e4d6; --bg3:#d8d0ba;
+    --ink:#141310; --muted:#45423a; --faint:#74705f;
+    --accent:#141310; --accent-dark:#000; --accent-deep:#000; --accent-text:#141310;
+    --band:#141310; --tape1:#fffdf4; --tape2:#ece7d8; --frame:#141310;
+    --panel:rgba(20,19,16,.14); --overlay:rgba(244,241,232,.97);
+    --stage1:#26241e; --stage2:#0c0b09;
+  }
+  .wrap[data-theme="cafe"] {
+    --bg1:#e8d5bd; --bg2:#d9bd98; --bg3:#c2a075;
+    --ink:#38220f; --muted:#5c3d22; --faint:#86644a;
+    --accent:#8a4d1f; --accent-dark:#6b3812; --accent-deep:#4a2408; --accent-text:#6b3812;
+    --band:#2a180a; --tape1:#f7ead2; --tape2:#e8d2ae; --frame:#4a2c14;
+    --panel:rgba(74,44,20,.16); --overlay:rgba(232,213,189,.97);
+    --stage1:#38220f; --stage2:#180c04;
+  }
+  .wrap[data-theme="deserto"] {
+    --bg1:#f7e3bc; --bg2:#f0cf96; --bg3:#e0ae6a;
+    --ink:#4a2c10; --muted:#75502a; --faint:#9c7a4a;
+    --accent:#128274; --accent-dark:#0b5f55; --accent-deep:#06453d; --accent-text:#0b5f55;
+    --band:#5c3410; --tape1:#fff4dc; --tape2:#f7dfae; --frame:#7a4a1c;
+    --panel:rgba(122,74,28,.16); --overlay:rgba(247,227,188,.97);
+    --stage1:#4a2c10; --stage2:#1e1004;
+  }
+  .wrap[data-theme="biblioteca"] {
+    --bg1:#2e4638; --bg2:#1f3328; --bg3:#12211a;
+    --ink:#f2e8d2; --muted:#d8c9a4; --faint:#a89774;
+    --accent:#c9a227; --accent-dark:#a8841a; --accent-deep:#7a5f0c; --accent-text:#e8c95c;
+    --band:#0a1710; --tape1:#38523f; --tape2:#263b2c; --frame:#c9a227;
+    --panel:rgba(255,255,255,.10); --card:rgba(255,255,255,.08);
+    --overlay:rgba(18,33,26,.97); --stage1:#1f3328; --stage2:#08120c;
+  }
+  .wrap[data-theme="abismo"] {
+    --bg1:#06222b; --bg2:#04161d; --bg3:#020b10;
+    --ink:#dcfbff; --muted:#9fd4de; --faint:#649aa8;
+    --accent:#2ee6c8; --accent-dark:#12bfa4; --accent-deep:#078a76; --accent-text:#5ff2da;
+    --band:#01070a; --tape1:#0a2e3a; --tape2:#06222b; --frame:#2ee6c8;
+    --panel:rgba(255,255,255,.09); --card:rgba(255,255,255,.07);
+    --overlay:rgba(2,11,16,.97); --stage1:#06222b; --stage2:#01070a;
+  }
+  .wrap[data-theme="festajunina"] {
+    --bg1:#fff0d6; --bg2:#ffe0ae; --bg3:#ffc978;
+    --ink:#57260a; --muted:#7d4a22; --faint:#a87548;
+    --accent:#d93a1e; --accent-dark:#b32610; --accent-deep:#7d1808; --accent-text:#b32610;
+    --band:#57260a; --tape1:#fff8e8; --tape2:#ffe8c2; --frame:#7d3410;
+    --panel:rgba(125,52,16,.16); --overlay:rgba(255,240,214,.97);
+    --stage1:#57260a; --stage2:#240e02;
+  }
+  .theme-btn[data-theme-btn="jornal"] .swatch { background:linear-gradient(135deg,#fffdf4,#b8b2a0 55%,#141310); }
+  .theme-btn[data-theme-btn="cafe"] .swatch { background:linear-gradient(135deg,#f7ead2,#a8743c 55%,#38220f); }
+  .theme-btn[data-theme-btn="deserto"] .swatch { background:linear-gradient(135deg,#f7dfae,#e0a458 55%,#128274); }
+  .theme-btn[data-theme-btn="biblioteca"] .swatch { background:linear-gradient(135deg,#c9a227,#2e4638 55%,#0a1710); }
+  .theme-btn[data-theme-btn="abismo"] .swatch { background:linear-gradient(135deg,#2ee6c8,#0a3d4d 55%,#01070a); }
+  .theme-btn[data-theme-btn="festajunina"] .swatch { background:repeating-linear-gradient(90deg,#d93a1e 0 10px,#ffe93a 10px 20px,#2e9a3d 20px 30px,#2a6bb3 30px 40px); }
+
+  .wrap[data-theme="couro"] { --bg1:#e2c9a8; --bg2:#cfa87c; --bg3:#b08254;
+    --ink:#33200e; --muted:#5c3d22; --faint:#86644a;
+    --accent:#7a4416; --accent-dark:#5c300c; --accent-deep:#3d1e06; --accent-text:#5c300c;
+    --band:#2a180a; --tape1:#a8743c; --tape2:#7a4a22; --frame:#3d2410;
+    --panel:rgba(61,36,16,.16); --overlay:rgba(226,201,168,.97); --stage1:#33200e; --stage2:#140a02; }
+  .wrap[data-theme="jeans"] { --bg1:#d7e2ee; --bg2:#b3c6da; --bg3:#8aa6c2;
+    --ink:#16283d; --muted:#33506e; --faint:#5f7d99;
+    --accent:#e07a1f; --accent-dark:#b85c10; --accent-deep:#7d3d08; --accent-text:#9c4d0c;
+    --band:#1d3a57; --tape1:#3d648c; --tape2:#274a6b; --frame:#16283d;
+    --panel:rgba(22,40,61,.15); --overlay:rgba(215,226,238,.97); --stage1:#16283d; --stage2:#060e18; }
+  .wrap[data-theme="marmore"] { --bg1:#fafafa; --bg2:#efefec; --bg3:#dcdcd4;
+    --ink:#26261f; --muted:#55554c; --faint:#8a8a7d;
+    --accent:#b8912c; --accent-dark:#93700f; --accent-deep:#6b5108; --accent-text:#7d5f0c;
+    --band:#26261f; --tape1:#ffffff; --tape2:#e8e8e0; --frame:#8a8a7d;
+    --panel:rgba(38,38,31,.12); --overlay:rgba(250,250,250,.97); --stage1:#33332b; --stage2:#101008; }
+  .wrap[data-theme="tijolo"] { --bg1:#ecd9c8; --bg2:#ddbda2; --bg3:#c49878;
+    --ink:#3d1c10; --muted:#6b3d28; --faint:#96684e;
+    --accent:#a83c1e; --accent-dark:#822a12; --accent-deep:#571c0a; --accent-text:#822a12;
+    --band:#3d1c10; --tape1:#c25a38; --tape2:#9c3f22; --frame:#571c0a;
+    --panel:rgba(87,28,10,.16); --overlay:rgba(236,217,200,.97); --stage1:#3d1c10; --stage2:#180a04; }
+  .wrap[data-theme="camuflagem"] { --bg1:#d8dcc4; --bg2:#b8bf9c; --bg3:#949c74;
+    --ink:#232b16; --muted:#455232; --faint:#6e7d54;
+    --accent:#556b2f; --accent-dark:#3f5222; --accent-deep:#2a3a16; --accent-text:#3f5222;
+    --band:#232b16; --tape1:#7d8f57; --tape2:#556b2f; --frame:#2a3a16;
+    --panel:rgba(42,58,22,.16); --overlay:rgba(216,220,196,.97); --stage1:#232b16; --stage2:#0c1006; }
+  .wrap[data-theme="oncinha"] { --bg1:#f7e3ba; --bg2:#efcd8e; --bg3:#e0ae5c;
+    --ink:#3d2408; --muted:#6b451c; --faint:#966e3d;
+    --accent:#a85e10; --accent-dark:#7d4208; --accent-deep:#522a04; --accent-text:#7d4208;
+    --band:#2a1804; --tape1:#e8a83d; --tape2:#c9821e; --frame:#522a04;
+    --panel:rgba(82,42,4,.16); --overlay:rgba(247,227,186,.97); --stage1:#3d2408; --stage2:#180c02; }
+  .wrap[data-theme="couro"] .tape, .theme-btn[data-theme-btn="couro"] .swatch {
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, transparent 1px 5px),
+      linear-gradient(160deg,#b08254,#7a4a22 60%,#4a2c14); }
+  .wrap[data-theme="jeans"] .tape, .theme-btn[data-theme-btn="jeans"] .swatch {
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.13) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.16) 0 2px, transparent 2px 5px),
+      linear-gradient(160deg,#4a739c,#274a6b 65%,#16283d); }
+  .wrap[data-theme="marmore"] .tape, .theme-btn[data-theme-btn="marmore"] .swatch {
+    background:
+      linear-gradient(115deg, transparent 42%, rgba(184,145,44,.55) 43%, transparent 45%),
+      linear-gradient(65deg, transparent 62%, rgba(120,120,110,.4) 63%, transparent 65%),
+      linear-gradient(160deg,#ffffff,#e3e3da 60%,#c4c4b8); }
+  .wrap[data-theme="tijolo"] .tape, .theme-btn[data-theme-btn="tijolo"] .swatch {
+    background:
+      repeating-linear-gradient(0deg, rgba(240,220,200,.85) 0 3px, transparent 3px 22px),
+      repeating-linear-gradient(90deg, rgba(240,220,200,.85) 0 3px, transparent 3px 46px),
+      linear-gradient(160deg,#c25a38,#9c3f22 65%,#6b2812); }
+  .wrap[data-theme="camuflagem"] .tape, .theme-btn[data-theme-btn="camuflagem"] .swatch {
+    background:
+      radial-gradient(ellipse 46px 26px at 22% 30%, #3f5222 60%, transparent 62%),
+      radial-gradient(ellipse 54px 30px at 72% 62%, #6e7d3d 60%, transparent 62%),
+      radial-gradient(ellipse 38px 22px at 48% 84%, #2a3a16 60%, transparent 62%),
+      radial-gradient(ellipse 42px 24px at 88% 18%, #8a9a5c 60%, transparent 62%),
+      linear-gradient(160deg,#8a9a5c,#556b2f); }
+  .wrap[data-theme="oncinha"] .tape, .theme-btn[data-theme-btn="oncinha"] .swatch {
+    background:
+      radial-gradient(circle 11px at 18% 28%, transparent 6px, #2a1804 7px 10px, transparent 11px),
+      radial-gradient(circle 13px at 62% 58%, transparent 7px, #2a1804 8px 12px, transparent 13px),
+      radial-gradient(circle 10px at 86% 22%, transparent 5px, #2a1804 6px 9px, transparent 10px),
+      radial-gradient(circle 12px at 38% 82%, transparent 6px, #2a1804 7px 11px, transparent 12px),
+      linear-gradient(160deg,#f0b84d,#c9821e 65%,#8a5510); }
+
+  /* fundos do menu com a textura do tema */
+  .wrap[data-theme="couro"] #menuScreen { background-image:
+    repeating-linear-gradient(0deg, rgba(61,36,16,.13) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.10) 0 1px, transparent 1px 6px),
+    linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 55%, var(--bg3) 100%); }
+  .wrap[data-theme="jeans"] #menuScreen { background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.16) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgba(22,40,61,.14) 0 2px, transparent 2px 6px),
+    linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 55%, var(--bg3) 100%); }
+  .wrap[data-theme="marmore"] #menuScreen { background-image:
+    linear-gradient(115deg, transparent 30%, rgba(184,145,44,.35) 31%, transparent 33%),
+    linear-gradient(65deg, transparent 58%, rgba(120,120,110,.30) 59%, transparent 61%),
+    linear-gradient(150deg, transparent 76%, rgba(184,145,44,.25) 77%, transparent 79%),
+    linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 55%, var(--bg3) 100%); }
+  .wrap[data-theme="tijolo"] #menuScreen { background-image:
+    repeating-linear-gradient(0deg, rgba(240,220,200,.55) 0 3px, transparent 3px 34px),
+    repeating-linear-gradient(90deg, rgba(240,220,200,.55) 0 3px, transparent 3px 72px),
+    linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 55%, var(--bg3) 100%); }
+  .wrap[data-theme="camuflagem"] #menuScreen { background-image:
+    radial-gradient(ellipse 90px 52px at 16% 18%, rgba(63,82,34,.5) 60%, transparent 62%),
+    radial-gradient(ellipse 110px 60px at 84% 42%, rgba(110,125,61,.5) 60%, transparent 62%),
+    radial-gradient(ellipse 80px 46px at 30% 78%, rgba(42,58,22,.45) 60%, transparent 62%),
+    radial-gradient(ellipse 96px 54px at 78% 88%, rgba(138,154,92,.5) 60%, transparent 62%),
+    linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 55%, var(--bg3) 100%); }
+  .wrap[data-theme="oncinha"] #menuScreen { background-image:
+    radial-gradient(circle 20px at 12% 16%, transparent 12px, rgba(42,24,4,.55) 13px 18px, transparent 19px),
+    radial-gradient(circle 24px at 78% 30%, transparent 14px, rgba(42,24,4,.5) 15px 22px, transparent 23px),
+    radial-gradient(circle 18px at 30% 62%, transparent 10px, rgba(42,24,4,.5) 11px 16px, transparent 17px),
+    radial-gradient(circle 22px at 88% 78%, transparent 13px, rgba(42,24,4,.55) 14px 20px, transparent 21px),
+    radial-gradient(circle 16px at 56% 90%, transparent 9px, rgba(42,24,4,.45) 10px 14px, transparent 15px),
+    linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 55%, var(--bg3) 100%); }
+
   /* player: botões VHS preto e branco */
   .player-controls {
     background: linear-gradient(#2b2b2e, #171719);
@@ -3770,7 +3988,7 @@
 
     <div class="menu-label"><span>MEMÓRIA</span></div>
     <div class="page-card">
-      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>SONORA v2.0.8</b> · Notificação de mídia e segundo plano nas configurações.</p>
+      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>SONORA v2.0.9</b> · Notificação de mídia e segundo plano nas configurações.</p>
       <button class="big-btn" id="wipeSaveBtn" style="width:100%;margin-top:12px">APAGAR MEMÓRIA</button>
     </div>
 
@@ -4256,6 +4474,66 @@
         <span class="ttexts"><span class="tname">OURO PRETO</span><span class="tdesc">Só na loja.</span></span>
         <span class="raridade lendario">LENDÁRIO</span><span class="loja-preco">🎵 700</span>
       </button>
+      <button class="theme-btn locked" data-theme-btn="jornal" data-preco="80" aria-pressed="false" aria-label="Fita JORNAL, 80 notas">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">JORNAL</span><span class="tdesc">Papel de jornal.</span></span>
+        <span class="raridade comum">COMUM</span><span class="loja-preco">🎵 80</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="cafe" data-preco="100" aria-pressed="false" aria-label="Fita CAFÉ, 100 notas">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">CAFÉ</span><span class="tdesc">Marrom torrado com creme.</span></span>
+        <span class="raridade comum">COMUM</span><span class="loja-preco">🎵 100</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="deserto" data-preco="170" aria-pressed="false" aria-label="Fita DESERTO, 170 notas">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">DESERTO</span><span class="tdesc">Areia quente e oásis.</span></span>
+        <span class="raridade raro">RARO</span><span class="loja-preco">🎵 170</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="biblioteca" data-preco="230" aria-pressed="false" aria-label="Fita BIBLIOTECA, 230 notas">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">BIBLIOTECA</span><span class="tdesc">Couro verde e dourado.</span></span>
+        <span class="raridade raro">RARO</span><span class="loja-preco">🎵 230</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="abismo" data-preco="380" aria-pressed="false" aria-label="Fita ABISMO, 380 notas">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">ABISMO</span><span class="tdesc">Fundo do mar brilhante.</span></span>
+        <span class="raridade epico">ÉPICO</span><span class="loja-preco">🎵 380</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="festajunina" data-preco="580" aria-pressed="false" aria-label="Fita FESTA JUNINA, 580 notas">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">FESTA JUNINA</span><span class="tdesc">Bandeirinha e fogueira.</span></span>
+        <span class="raridade lendario">LENDARIO</span><span class="loja-preco">🎵 580</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="couro" data-preco="120" aria-pressed="false" aria-label="Fita COURO, 120 notas">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">COURO</span><span class="tdesc">Couro costurado.</span></span>
+        <span class="raridade comum">COMUM</span><span class="loja-preco">🎵 120</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="jeans" data-preco="140" aria-pressed="false" aria-label="Fita JEANS, 140 notas">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">JEANS</span><span class="tdesc">Denim com costura.</span></span>
+        <span class="raridade comum">COMUM</span><span class="loja-preco">🎵 140</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="marmore" data-preco="260" aria-pressed="false" aria-label="Fita MÁRMORE, 260 notas">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">MÁRMORE</span><span class="tdesc">Pedra com veios dourados.</span></span>
+        <span class="raridade raro">RARO</span><span class="loja-preco">🎵 260</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="tijolo" data-preco="190" aria-pressed="false" aria-label="Fita TIJOLO, 190 notas">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">TIJOLO</span><span class="tdesc">Parede aparente.</span></span>
+        <span class="raridade raro">RARO</span><span class="loja-preco">🎵 190</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="camuflagem" data-preco="330" aria-pressed="false" aria-label="Fita CAMUFLAGEM, 330 notas">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">CAMUFLAGEM</span><span class="tdesc">Verde militar manchado.</span></span>
+        <span class="raridade epico">ÉPICO</span><span class="loja-preco">🎵 330</span>
+      </button>
+      <button class="theme-btn locked" data-theme-btn="oncinha" data-preco="520" aria-pressed="false" aria-label="Fita ONCINHA, 520 notas">
+        <span class="swatch-wrap"><span class="swatch" aria-hidden="true"></span><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></span>
+        <span class="ttexts"><span class="tname">ONCINHA</span><span class="tdesc">Estampa de onça.</span></span>
+        <span class="raridade lendario">LENDÁRIO</span><span class="loja-preco">🎵 520</span>
+      </button>
     </div>
     </div>
     <div class="loja-secao" data-tipo="comprar tvs">
@@ -4284,6 +4562,66 @@
         <span class="tv-name">OURO PRETO</span>
         <span class="tv-desc">Só na loja.</span>
         <span class="raridade lendario">LENDÁRIO</span><span class="loja-preco">🎵 700</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="pretoebranco" data-preco="80" aria-pressed="false" aria-label="TV PRETO E BRANCO, 80 notas">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">PRETO E BRANCO</span>
+        <span class="tv-desc">Filtro de cinema antigo.</span>
+        <span class="raridade comum">COMUM</span><span class="loja-preco">🎵 80</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="vhsdesbotado" data-preco="100" aria-pressed="false" aria-label="TV VHS DESBOTADO, 100 notas">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">VHS DESBOTADO</span>
+        <span class="tv-desc">Fita velha, cor lavada.</span>
+        <span class="raridade comum">COMUM</span><span class="loja-preco">🎵 100</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="negativo" data-preco="180" aria-pressed="false" aria-label="TV NEGATIVO, 180 notas">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">NEGATIVO</span>
+        <span class="tv-desc">Cores invertidas de filme.</span>
+        <span class="raridade raro">RARO</span><span class="loja-preco">🎵 180</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="raiox" data-preco="320" aria-pressed="false" aria-label="TV RAIO-X, 320 notas">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">RAIO-X</span>
+        <span class="tv-desc">Invertido em preto e branco.</span>
+        <span class="raridade epico">ÉPICO</span><span class="loja-preco">🎵 320</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="termica" data-preco="550" aria-pressed="false" aria-label="TV TÉRMICA, 550 notas">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">TÉRMICA</span>
+        <span class="tv-desc">Câmera de calor estourada.</span>
+        <span class="raridade lendario">LENDÁRIO</span><span class="loja-preco">🎵 550</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="altocontraste" data-preco="90" aria-pressed="false" aria-label="TV ALTO CONTRASTE, 90 notas">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">ALTO CONTRASTE</span>
+        <span class="tv-desc">Preto e branco de jornal.</span>
+        <span class="raridade comum">COMUM</span><span class="loja-preco">🎵 90</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="sonho" data-preco="160" aria-pressed="false" aria-label="TV SONHO, 160 notas">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">SONHO</span>
+        <span class="tv-desc">Imagem macia de lembrança.</span>
+        <span class="raridade raro">RARO</span><span class="loja-preco">🎵 160</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="ultravioleta" data-preco="220" aria-pressed="false" aria-label="TV ULTRAVIOLETA, 220 notas">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">ULTRAVIOLETA</span>
+        <span class="tv-desc">Luz negra fluorescente.</span>
+        <span class="raridade raro">RARO</span><span class="loja-preco">🎵 220</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="solarizado" data-preco="350" aria-pressed="false" aria-label="TV SOLARIZADO, 350 notas">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">SOLARIZADO</span>
+        <span class="tv-desc">Foto queimada de sol.</span>
+        <span class="raridade epico">ÉPICO</span><span class="loja-preco">🎵 350</span>
+      </button>
+      <button class="tv-theme-btn locked" data-tv-theme="infravermelho" data-preco="600" aria-pressed="false" aria-label="TV INFRAVERMELHO, 600 notas">
+        <span class="tv-swatch" aria-hidden="true"><i></i></span>
+        <span class="tv-name">INFRAVERMELHO</span>
+        <span class="tv-desc">Visão noturna de espionagem.</span>
+        <span class="raridade lendario">LENDÁRIO</span><span class="loja-preco">🎵 600</span>
       </button>
     </div>
     </div>
@@ -4801,6 +5139,30 @@
       hint: "Fita <b>Cibernética</b>: ciano neon de futuro." },
     { id: "inverno",  name: "Inverno",    req: "Exclusiva da <b>loja</b>: 🎵 100 notas.",
       hint: "Fita <b>Inverno</b>: azul de neve e céu frio." },
+    { id: "jornal",   name: "Jornal",     req: "Exclusiva da <b>loja</b>: 🎵 80 notas.",
+      hint: "Fita <b>Jornal</b>: papel de jornal, preto no branco." },
+    { id: "cafe",     name: "Café",       req: "Exclusiva da <b>loja</b>: 🎵 100 notas.",
+      hint: "Fita <b>Café</b>: marrom torrado com creme." },
+    { id: "deserto",  name: "Deserto",    req: "Exclusiva da <b>loja</b>: 🎵 170 notas.",
+      hint: "Fita <b>Deserto</b>: areia quente com turquesa de oásis." },
+    { id: "biblioteca", name: "Biblioteca", req: "Exclusiva da <b>loja</b>: 🎵 230 notas.",
+      hint: "Fita <b>Biblioteca</b>: couro verde-escuro e lombada dourada." },
+    { id: "abismo",   name: "Abismo",     req: "Exclusiva da <b>loja</b>: 🎵 380 notas.",
+      hint: "Fita <b>Abismo</b>: fundo do mar, brilho bioluminescente." },
+    { id: "festajunina", name: "Festa Junina", req: "Exclusiva da <b>loja</b>: 🎵 580 notas.",
+      hint: "Fita <b>Festa Junina</b>: bandeirinha, xadrez e fogueira." },
+    { id: "couro", name: "Couro", req: "Exclusiva da <b>loja</b>: 🎵 120 notas.",
+      hint: "Fita <b>Couro</b>: couro costurado de jaqueta." },
+    { id: "jeans", name: "Jeans", req: "Exclusiva da <b>loja</b>: 🎵 140 notas.",
+      hint: "Fita <b>Jeans</b>: denim azul com costura laranja." },
+    { id: "marmore", name: "Mármore", req: "Exclusiva da <b>loja</b>: 🎵 260 notas.",
+      hint: "Fita <b>Mármore</b>: pedra branca com veios dourados." },
+    { id: "tijolo", name: "Tijolo", req: "Exclusiva da <b>loja</b>: 🎵 190 notas.",
+      hint: "Fita <b>Tijolo</b>: parede de tijolo aparente." },
+    { id: "camuflagem", name: "Camuflagem", req: "Exclusiva da <b>loja</b>: 🎵 330 notas.",
+      hint: "Fita <b>Camuflagem</b>: verde militar manchado." },
+    { id: "oncinha", name: "Oncinha", req: "Exclusiva da <b>loja</b>: 🎵 520 notas.",
+      hint: "Fita <b>Oncinha</b>: estampa de onça dourada." },
     { id: "retro",    name: "Retrô 84",   req: "Desbloqueie <b>todas as outras fitas</b> da coleção para liberar a <b>Retrô 84</b>.",
       hint: "Fita <b>Retrô 84</b> desbloqueada: neon rosa de fliperama, coleção completa!" }
   ];
@@ -4835,7 +5197,27 @@
     { id: "cibernetica", name: "Cibernética", req: "Exclusiva da <b>loja</b>: 🎵 400 notas.",
       hint: "TV <b>Cibernética</b>: ciano neon de futuro." },
     { id: "inverno",  name: "Inverno",    req: "Exclusiva da <b>loja</b>: 🎵 100 notas.",
-      hint: "TV <b>Inverno</b>: branca e azul de neve." }
+      hint: "TV <b>Inverno</b>: branca e azul de neve." },
+    { id: "pretoebranco", name: "Preto e Branco", req: "Exclusiva da <b>loja</b>: 🎵 80 notas.",
+      hint: "TV <b>Preto e Branco</b>: filtro de cinema antigo, sem cor nenhuma." },
+    { id: "vhsdesbotado", name: "VHS Desbotado", req: "Exclusiva da <b>loja</b>: 🎵 100 notas.",
+      hint: "TV <b>VHS Desbotado</b>: fita velha, cor lavada e imagem macia." },
+    { id: "negativo", name: "Negativo", req: "Exclusiva da <b>loja</b>: 🎵 180 notas.",
+      hint: "TV <b>Negativo</b>: cores invertidas, igual filme fotográfico." },
+    { id: "raiox", name: "Raio-X", req: "Exclusiva da <b>loja</b>: 🎵 320 notas.",
+      hint: "TV <b>Raio-X</b>: tudo invertido em preto e branco, clima de hospital." },
+    { id: "termica", name: "Térmica", req: "Exclusiva da <b>loja</b>: 🎵 550 notas.",
+      hint: "TV <b>Térmica</b>: câmera de calor, cores quentes estouradas." },
+    { id: "altocontraste", name: "Alto Contraste", req: "Exclusiva da <b>loja</b>: 🎵 90 notas.",
+      hint: "TV <b>Alto Contraste</b>: preto e branco de jornal, tudo no talo." },
+    { id: "sonho", name: "Sonho", req: "Exclusiva da <b>loja</b>: 🎵 160 notas.",
+      hint: "TV <b>Sonho</b>: imagem macia e brilhante, igual lembrança." },
+    { id: "ultravioleta", name: "Ultravioleta", req: "Exclusiva da <b>loja</b>: 🎵 220 notas.",
+      hint: "TV <b>Ultravioleta</b>: luz negra de balada, tudo fluorescente." },
+    { id: "solarizado", name: "Solarizado", req: "Exclusiva da <b>loja</b>: 🎵 350 notas.",
+      hint: "TV <b>Solarizado</b>: foto queimada de sol, cores derretidas." },
+    { id: "infravermelho", name: "Infravermelho", req: "Exclusiva da <b>loja</b>: 🎵 600 notas.",
+      hint: "TV <b>Infravermelho</b>: visão noturna de filme de espionagem." }
   ];
   var notas = 0;
   var unlockedTvThemes = { classica: true };
@@ -5132,21 +5514,34 @@
     var dsr = sr / ds;
     var totalDs = Math.floor(ch0.length / ds);
     var mono = new Float32Array(totalDs);
+    var sideSig = new Float32Array(totalDs);
     var i, d;
     // passa-altas (2 estágios, ~130 Hz) já na redução: bumbo e baixo
     // param de roubar a detecção de altura da melodia
     var hpAlpha = 1 / (1 + 2 * Math.PI * 130 / dsr);
     var hp1x = 0, hp1y = 0, hp2x = 0, hp2y = 0;
+    var hs1x = 0, hs1y = 0, hs2x = 0, hs2y = 0;
     for (i = 0; i < totalDs; i++) {
-      var sum = 0;
+      var sumMid = 0, sumSide = 0;
       for (d = 0; d < ds; d++) {
         var idx = i * ds + d;
-        sum += ch1 ? (ch0[idx] + ch1[idx]) * 0.5 : ch0[idx];
+        if (ch1) {
+          // separação centro/lados: guarda os dois sinais separados.
+          // A máscara por frequência (mais abaixo) é quem abaixa o que
+          // está nas pontas — misturar mid e side na onda só favoreceria
+          // um canal, sem separar nada.
+          sumMid += (ch0[idx] + ch1[idx]) * 0.5;
+          sumSide += (ch0[idx] - ch1[idx]) * 0.5;
+        } else sumMid += ch0[idx];
       }
-      var x = sum / ds;
+      var x = sumMid / ds;
       var y1 = hpAlpha * (hp1y + x - hp1x); hp1x = x; hp1y = y1;
       var y2 = hpAlpha * (hp2y + y1 - hp2x); hp2x = y1; hp2y = y2;
       mono[i] = y2;
+      var xs = sumSide / ds;
+      var s1 = hpAlpha * (hs1y + xs - hs1x); hs1x = xs; hs1y = s1;
+      var s2 = hpAlpha * (hs2y + s1 - hs2x); hs2x = s1; hs2y = s2;
+      sideSig[i] = s2;
     }
 
     var N = 2048;
@@ -5177,6 +5572,7 @@
     var re = new Float32Array(N), im = new Float32Array(N);
     var mag = new Float32Array(N / 2);
     var logMag = new Float32Array(N / 2), prevLog = new Float32Array(N / 2);
+    var logMagRaw = new Float32Array(N / 2), prevLogRaw = new Float32Array(N / 2);
 
     var binHz = dsr / N;
     var kLowLo = Math.max(1, Math.ceil(45 / binHz));
@@ -5224,8 +5620,10 @@
       var start = f * hop, eSum = 0;
       for (i = 0; i < N; i++) {
         var s = mono[start + i];
+        // centro e lados numa FFT só: centro na parte real, lados na
+        // imaginária; as magnitudes dos dois saem da mesma transformada
         re[i] = s * hann[i];
-        im[i] = 0;
+        im[i] = sideSig[start + i] * hann[i];
         if (i % 2 === 0) eSum += s * s;
       }
       fEnergy[f] = Math.sqrt(eSum / (N / 2));
@@ -5233,17 +5631,30 @@
       // magnitude + fluxo espectral (quanto o espectro "acendeu") numa passada
       var fluxMel = 0, fluxLow = 0, fluxHigh = 0, magSum = 0, centSum = 0;
       for (i = 1; i <= kHiHi; i++) {
-        mag[i] = Math.sqrt(re[i] * re[i] + im[i] * im[i]) / N;
+        var mk = N - i;
+        var aRe = (re[i] + re[mk]) * 0.5, aIm = (im[i] - im[mk]) * 0.5;
+        var bRe = (im[i] + im[mk]) * 0.5, bIm = (re[mk] - re[i]) * 0.5;
+        var magMid = Math.sqrt(aRe * aRe + aIm * aIm) / N;
+        var magSide = Math.sqrt(bRe * bRe + bIm * bIm) / N;
+        // máscara de centro: frequência dominada pelo centro (voz/lead)
+        // passa inteira; a dominada pelas pontas (guitarra aberta,
+        // reverb, backing) cai pra ~30%, sem sumir — lead panorâmico
+        // ainda aparece, só mais fraco que a voz central
+        var midSq = magMid * magMid;
+        var centerRatio = midSq / (midSq + magSide * magSide + 1e-12);
+        mag[i] = magMid * (0.3 + 0.7 * Math.pow(centerRatio, 1.5));
         logMag[i] = Math.log(1 + mag[i] * 28);
+        logMagRaw[i] = Math.log(1 + magMid * 28);
         if (i < kLowLo) continue;
         var rise = logMag[i] - prevLog[i];
-        if (rise > 0) {
-          if (i <= kLowHi) fluxLow += rise;
-          else if (i <= kMelHi) {
+        var riseRaw = logMagRaw[i] - prevLogRaw[i];
+        if (i <= kLowHi) { if (riseRaw > 0) fluxLow += riseRaw; }
+        else if (i <= kMelHi) {
+          if (rise > 0) {
             var hz = i * binHz;
             fluxMel += rise * (hz < 250 ? 0.65 : hz > 3000 ? 0.55 : 1);
-          } else fluxHigh += rise;
-        }
+          }
+        } else if (riseRaw > 0) fluxHigh += riseRaw;
         if (i >= kMelLo && i <= kMelHi) { magSum += mag[i]; centSum += mag[i] * i * binHz; }
       }
       fFluxMel[f] = fluxMel;
@@ -5318,6 +5729,7 @@
       else prevConf *= 0.7;
 
       var swap = prevLog; prevLog = logMag; logMag = swap;
+      var swapRaw = prevLogRaw; prevLogRaw = logMagRaw; logMagRaw = swapRaw;
       if (f % 350 === 349) {
         onProgress(Math.round((f / nFrames) * 88));
         await new Promise(function (res) { setTimeout(res, 0); });
@@ -5492,6 +5904,15 @@
         melNotes.splice(i, 2);
       }
     }
+    // funde notas picotadas da mesma altura (respiro curto da voz)
+    for (var mi = melNotes.length - 2; mi >= 0; mi--) {
+      var ma = melNotes[mi], mb = melNotes[mi+1];
+      if (Math.abs(ma.midi - mb.midi) < 0.8 && mb.time - (ma.time + ma.dur) < 0.1 && mb.time - ma.time < 0.55) {
+        ma.dur = mb.time + mb.dur - ma.time;
+        ma.strength = Math.max(ma.strength, mb.strength);
+        melNotes.splice(mi+1, 1);
+      }
+    }
     onProgress(96);
 
     // ---- batidas percussivas: pulso visual + preenchimento sem melodia ----
@@ -5593,6 +6014,75 @@
       if (relaxed.length > picked.length) picked = relaxed;
     }
 
+    // ---- inteligência do chart ----
+    // a) grade rítmica: estima o pulso da música e encaixa notas fortes
+    //    no tempo (só corrige desvios pequenos, sem matar o swing)
+    var pulses = (onsets.pulseTimes && onsets.pulseTimes.length >= 8)
+      ? onsets.pulseTimes : picked.filter(function(o){return o.strength>=0.8;}).map(function(o){return o.time;});
+    if (pulses.length >= 8) {
+      var diffs = [];
+      for (var pi = 1; pi < pulses.length; pi++) {
+        var pd = pulses[pi] - pulses[pi-1];
+        if (pd >= 0.28 && pd <= 1.1) diffs.push(pd);
+      }
+      if (diffs.length >= 6) {
+        var beat = medianOf(diffs), sub = beat / 2;
+        var phases = pulses.map(function(t){ return ((t % sub) + sub) % sub; })
+                           .sort(function(a,b){return a-b;});
+        var phase = phases[Math.floor(phases.length/2)];
+        picked = picked.map(function(o){
+          if (o.strength < 0.55) return o;
+          var k = Math.round((o.time - phase) / sub);
+          var snapped = phase + k * sub;
+          if (Math.abs(snapped - o.time) <= 0.045 && snapped >= 1.0) {
+            var c = {}; for (var key in o) c[key] = o[key]; c.time = snapped; return c;
+          }
+          return o;
+        }).sort(function(a,b){return a.time-b.time;});
+        // remove duplicadas criadas pelo encaixe
+        picked = picked.filter(function(o,i){
+          return i === 0 || o.time - picked[i-1].time >= cfg.minGap * 0.7;
+        });
+      }
+    }
+    // b) respiro da frase: em vãos longos sem nota, traz batidas da
+    //    própria música (nunca inventa tempo) pra não ficar vazio
+    var filled = [];
+    for (var fi = 0; fi < picked.length; fi++) {
+      filled.push(picked[fi]);
+      var nextT2 = fi + 1 < picked.length ? picked[fi+1].time : duration - 0.4;
+      if (nextT2 - picked[fi].time > 2.4) {
+        var extras = onsets.filter(function(o){
+          return o.time > picked[fi].time + 0.9 && o.time < nextT2 - 0.6 && o.strength >= 0.3;
+        }).sort(function(a,b){return b.strength-a.strength;}).slice(0,2)
+          .sort(function(a,b){return a.time-b.time;});
+        extras.forEach(function(o){ filled.push(o); });
+      }
+    }
+    picked = filled;
+    // c) intensidade da seção: refrão pode encher, verso calmo respira.
+    //    Orçamento de notas/segundo por dificuldade, medido em janelas
+    //    de 5s; o excesso sai começando pelas notas mais fracas e pelas
+    //    que não são melodia.
+    var npsBase = difficulty === "facil" ? 1.15 : difficulty === "dificil" ? 2.3 : 1.7;
+    if (gameMode === "desafio") npsBase *= 1.2;
+    if (gameMode === "zen") npsBase *= 0.8;
+    var winStart = 0;
+    for (var wi = 0; wi < picked.length; wi++) {
+      while (picked[wi].time - picked[winStart].time > 5) winStart++;
+      var budget = Math.round(npsBase * 5);
+      var countWin = wi - winStart + 1;
+      if (countWin > budget) {
+        var worstIdx = -1, worstScore = Infinity;
+        for (var wj = winStart; wj <= wi; wj++) {
+          var sc = picked[wj].strength + (picked[wj].midi != null ? 0.25 : 0) +
+                   (picked[wj].dur >= 0.6 ? 0.2 : 0);
+          if (sc < worstScore) { worstScore = sc; worstIdx = wj; }
+        }
+        if (worstIdx >= 0) { picked.splice(worstIdx, 1); wi--; }
+      }
+    }
+
     // Coluna pela altura da melodia: grave à esquerda, agudo à direita.
     // Mistura a altura absoluta na música com a altura em relação às
     // notas recentes, para o contorno aparecer sem travar nas bordas.
@@ -5627,6 +6117,13 @@
         recentMidis.push(o.midi);
       } else {
         lane = clampNum(Math.floor((o.bright || 0.5) * 4), 0, 3);
+      }
+      // coreografia jogável: salto grande só com tempo pra mão chegar
+      if (list.length) {
+        var dtPrev = o.time - list[list.length-1].time;
+        var maxJump = dtPrev < 0.2 ? 1 : dtPrev < 0.34 ? 2 : 3;
+        if (Math.abs(lane - lastLane) > maxJump)
+          lane = lastLane + (lane > lastLane ? maxJump : -maxJump);
       }
       if (lane === lastLane) sameLaneRun++;
       else { sameLaneRun = 1; lastLane = lane; }
@@ -5670,6 +6167,15 @@
       if (!hn.hold && hn.str > 0.93 && rand() < (gameMode === "desafio" ? 0.11 : 0.08)) hn.star = true;
     }
 
+    // d) sem zigue-zague impossível: extremo→extremo→extremo rápido
+    //    vira passagem pelo meio, mantendo o desenho da melodia
+    for (var zi = 1; zi < list.length - 1; zi++) {
+      var za = list[zi-1], zb = list[zi], zc = list[zi+1];
+      if (Math.abs(zb.lane - za.lane) === 3 && Math.abs(zc.lane - zb.lane) === 3 &&
+          zc.time - za.time < 0.85) {
+        zb.lane = zb.lane === 0 ? 1 : 2;
+      }
+    }
     beatTimes = (onsets.pulseTimes && onsets.pulseTimes.length)
       ? onsets.pulseTimes.slice()
       : onsets.filter(function (o) { return o.strength >= 0.82; })
@@ -7642,9 +8148,9 @@
     if (tier === 3) tone(bestNote.star ? 1568 : 1318.5, 0.07, "sine", 0.035);
     if (bestNote.star) tone(2093, 0.12, "sine", 0.04, 0.05);
     showJudge(label, bestNote.star ? "#ffd34d" : color, sub);
+    buzz(bestNote.star ? [18, 30, 18] : tier === 3 ? 22 : tier === 2 ? 15 : 10);
     if (combo > 0 && combo % 25 === 0) {
       showBanner(combo + " COMBO!");
-      buzz(25);
     }
     updateHud();
     return true;
@@ -8927,7 +9433,7 @@
     });
     // a Retrô 84 é o prêmio da coleção completa
     if (!unlockedThemes.retro &&
-        THEMES.every(function (t) { return t.id === "retro" || ["ouropreto","algodao","cibernetica","inverno"].indexOf(t.id) >= 0 || unlockedThemes[t.id]; })) {
+        THEMES.every(function (t) { return t.id === "retro" || ["ouropreto","algodao","cibernetica","inverno","jornal","cafe","deserto","biblioteca","abismo","festajunina","couro","jeans","marmore","tijolo","camuflagem","oncinha"].indexOf(t.id) >= 0 || unlockedThemes[t.id]; })) {
       unlockedThemes.retro = true;
       newly.push(themeById("retro"));
     }
