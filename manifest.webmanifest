@@ -1,14 +1,14 @@
 {
   "name": "SONORA — jogo de ritmo",
   "short_name": "SONORA",
-  "description": "Escolha um mp3 ou mp4 e jogue no ritmo da sua música, com o Sora, o Cassette Cat.",
+  "description": "Escolha um mp3 ou mp4 e jogue no ritmo da sua música.",
   "lang": "pt-BR",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#d6cfb8",
-  "theme_color": "#d6cfb8",
+  "background_color": "#f0dec2",
+  "theme_color": "#f0dec2",
   "categories": [
     "games",
     "music",
