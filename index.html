@@ -2023,15 +2023,15 @@
     text-shadow: 0 1px 3px rgba(0,0,0,.8);
   }
   #gameScreen.fever .fever-bar i { animation: feverflow .5s linear infinite alternate; }
-  @keyframes feverflow { from { filter: brightness(1); } to { filter: brightness(1.45); } }
+  @keyframes feverflow { from { filter: brightness(1); } to { filter: brightness(1.15); } }
   #gameScreen.fever::after {
     content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none;
-    box-shadow: inset 0 0 70px 18px rgba(255,200,40,.5);
-    animation: feverglow .45s ease-in-out infinite alternate;
+    box-shadow: inset 0 0 46px 8px rgba(255,200,40,.22);
+    animation: feverglow .9s ease-in-out infinite alternate;
   }
   @keyframes feverglow {
-    from { box-shadow: inset 0 0 46px 10px rgba(255,200,40,.35); }
-    to { box-shadow: inset 0 0 84px 24px rgba(255,215,0,.6); }
+    from { box-shadow: inset 0 0 34px 6px rgba(255,200,40,.16); }
+    to { box-shadow: inset 0 0 54px 12px rgba(255,215,0,.28); }
   }
   .badges { display: flex; gap: 7px; flex-wrap: wrap; min-height: 0; }
   .badges:empty { display: none; }
@@ -2893,6 +2893,106 @@
       display:inline-block; width:min(420px,44%); vertical-align:top; margin:6px; }
   }
 
+
+  @media (orientation: landscape) {
+    #resultOverlay { padding:10px 14px; gap:8px; }
+    .result-card { width:min(780px,97%); padding:11px 18px 10px; }
+    .result-top h2 { font-size:22px; }
+    .result-track { font-size:20px; }
+    .result-hero { margin-top:4px; gap:16px; }
+    .rank-stamp { width:76px; height:76px; }
+    .rank-stamp .grade { font-size:44px; }
+    .rank-word { font-size:24px; }
+    .rank-next { font-size:14px; }
+    .rank-tip { font-size:12.5px; }
+    .result-hero-text .badges { margin-top:6px; gap:5px; }
+    .badges .badge { font-size:11.5px; padding:4px 10px; }
+    .rank-ladder { margin-top:8px; }
+    .rung .rl { font-size:16px; }
+  }
+
+
+  /* loja visual retrô arco-íris (referência do Lucas) */
+  #lojaPageScreen { background:linear-gradient(180deg,#f7e7c3,#f0dcb2); }
+  #lojaPageScreen h2 { color:#33302a; }
+  #lojaPageScreen .player-page-sub { color:#6b5d43; }
+  #lojaPageScreen .menu-label span { color:#33302a; }
+  #lojaPageScreen .menu-label .diff-hint { color:#8a7a58; }
+  #lojaPageScreen .loja-saldo { background:linear-gradient(180deg,#fff8e6,#f7e7c3); color:#33302a;
+    border:3px solid #33302a; box-shadow:0 5px 0 rgba(51,48,42,.55); }
+  #lojaPageScreen .loja-saldo small { color:#6b5d43; }
+  #lojaPageScreen .loja-filtro { background:rgba(255,248,230,.85); color:#33302a; border-color:#33302a; }
+  #lojaPageScreen .loja-filtro.sel { background:linear-gradient(90deg,#1fa8a0,#a8d8c8,#f5a623,#e4572e,#8e0e2e);
+    color:#fff; border-color:#33302a; text-shadow:0 1px 3px rgba(0,0,0,.5); }
+  #lojaPageScreen .theme-btn, #lojaPageScreen .tv-theme-btn {
+    background:linear-gradient(180deg,#fffaf0,#f7ecd2); color:#33302a; border:3px solid #33302a;
+    box-shadow:0 5px 0 rgba(51,48,42,.55); }
+  #lojaPageScreen .tname, #lojaPageScreen .tv-name { color:#33302a; }
+  #lojaPageScreen [data-missao="1"] .tdesc, #lojaPageScreen [data-missao="1"] .tv-desc { color:#5b4f38; }
+  #lojaPageScreen [data-missao="1"] .tdesc b, #lojaPageScreen [data-missao="1"] .tv-desc b { color:#b3126b; }
+  #lojaPageScreen .tstatus { background:rgba(51,48,42,.10); color:#33302a; border-color:rgba(51,48,42,.4); }
+  #lojaPageScreen .loja-preco.comprada { background:rgba(51,48,42,.10); color:#33302a; border-color:rgba(51,48,42,.4); }
+  #lojaPageScreen .theme-hint { color:#5b4f38; }
+  #lojaPageScreen .menu-foot { color:#8a7a58; }
+
+
+  #lojaPageScreen::before { content:""; position:fixed; inset:-40px; z-index:0; pointer-events:none;
+    background:linear-gradient(90deg, transparent 0 36%, #1fa8a0 36% 41%, transparent 41% 42%,
+      #a8d8c8 42% 47%, transparent 47% 48%, #f5a623 48% 53%, transparent 53% 54%,
+      #e4572e 54% 59%, transparent 59% 60%, #8e0e2e 60% 65%, transparent 65% 100%);
+    filter:blur(38px) saturate(1.1); opacity:.55; }
+  #lojaPageScreen > * { position:relative; z-index:1; }
+  #lojaPageScreen .theme-btn, #lojaPageScreen .tv-theme-btn {
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.9), inset 0 -3px 0 rgba(51,48,42,.18),
+      0 6px 0 rgba(51,48,42,.55), 0 18px 28px rgba(90,70,30,.35); }
+  #lojaPageScreen .theme-btn:active, #lojaPageScreen .tv-theme-btn:active {
+    transform:translateY(4px);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 2px 0 rgba(51,48,42,.55), 0 8px 16px rgba(90,70,30,.3); }
+  #lojaPageScreen .swatch, #lojaPageScreen .tv-swatch {
+    box-shadow:inset 0 3px 0 rgba(255,255,255,.45), inset 0 -8px 14px rgba(0,0,0,.25), 0 6px 12px rgba(90,70,30,.3); }
+  #lojaPageScreen .loja-saldo { box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 6px 0 rgba(51,48,42,.55), 0 16px 26px rgba(90,70,30,.35); }
+  #lojaPageScreen .loja-filtro { box-shadow:0 4px 0 rgba(51,48,42,.5), 0 10px 18px rgba(90,70,30,.25); }
+  #lojaPageScreen .loja-filtro:active { transform:translateY(3px); box-shadow:0 1px 0 rgba(51,48,42,.5); }
+
+
+  #lojaPageScreen .notch { display:none; }
+  #lojaPageScreen .player-page-head { margin-top:14px; }
+
+
+  /* loja: botões realistas com profundidade */
+  #lojaPageScreen .theme-btn, #lojaPageScreen .tv-theme-btn,
+  #lojaPageScreen .loja-saldo, #lojaPageScreen .loja-filtro {
+    background:linear-gradient(180deg,#fffdf4 0%,#f9efd6 45%,#efdfba 100%);
+    border:2px solid #4a4234; border-radius:18px;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,1), inset 0 -4px 6px rgba(120,95,50,.28),
+      inset 2px 0 4px rgba(255,255,255,.55), inset -2px 0 4px rgba(120,95,50,.15),
+      0 7px 0 #4a4234, 0 14px 22px rgba(90,70,30,.35); }
+  #lojaPageScreen .theme-btn:active, #lojaPageScreen .tv-theme-btn:active,
+  #lojaPageScreen .loja-filtro:active {
+    transform:translateY(5px);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.9), inset 0 -2px 4px rgba(120,95,50,.3),
+      0 2px 0 #4a4234, 0 6px 12px rgba(90,70,30,.3); }
+  #lojaPageScreen .loja-filtro.sel {
+    background:linear-gradient(180deg,#3a3a3e,#17171a); color:#fff; border-color:#000;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.35), inset 0 -4px 6px rgba(0,0,0,.6),
+      0 7px 0 #000, 0 14px 22px rgba(0,0,0,.4); text-shadow:0 1px 2px rgba(0,0,0,.8); }
+  #lojaPageScreen .loja-preco, #lojaPageScreen .tstatus {
+    background:linear-gradient(180deg,#3a3a3e,#17171a); color:#ffd700; border:2px solid #000;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 3px 0 #000, 0 6px 10px rgba(0,0,0,.35); }
+  #lojaPageScreen .loja-preco.comprada { color:#7ee2a8; }
+  #lojaPageScreen .swatch, #lojaPageScreen .tv-swatch {
+    border:2px solid rgba(51,48,42,.65);
+    box-shadow:inset 0 3px 0 rgba(255,255,255,.55), inset 0 -10px 16px rgba(0,0,0,.3),
+      0 4px 0 rgba(51,48,42,.55), 0 10px 16px rgba(90,70,30,.3); }
+
+
+  #lojaPageScreen .loja-preco {
+    background:linear-gradient(180deg,#fff3b0 0%,#ffd700 45%,#d4a017 100%);
+    color:#4a2f00; border:2px solid #8a6408;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.95), inset 0 -3px 5px rgba(138,100,8,.5),
+      0 4px 0 #8a6408, 0 9px 14px rgba(138,100,8,.4);
+    text-shadow:0 1px 0 rgba(255,255,255,.6); }
+
   /* player: botões VHS preto e branco */
   .player-controls {
     background: linear-gradient(#2b2b2e, #171719);
@@ -3318,11 +3418,11 @@
     .hud .val { font-size: 22px; }
     .hud .lbl { font-size: 10.5px; letter-spacing: 2px; }
     .hud .sub { font-size: 11.5px; }
-    /* avisos no lado direito, fora da pista central */
-    .judge { font-size: 21px; top: 36%; left: auto; right: 2px; width: 17vw; }
-    .judge-sub { font-size: 10.5px; top: calc(36% + 29px); left: auto; right: 2px; width: 17vw; }
-    .combo-big { font-size: 13.5px; top: calc(36% + 46px); left: auto; right: 2px; width: 17vw; }
-    .banner { font-size: 23px; top: 18%; left: auto; right: 2px; width: 17vw; }
+    /* avisos no lado esquerdo, fora da pista central */
+    .judge { font-size: 17px; top: 36%; left: auto; right: 2px; width: 17vw; }
+    .judge-sub { font-size: 9.5px; top: calc(36% + 24px); left: auto; right: 2px; width: 17vw; }
+    .combo-big { font-size: 15px; top: 36%; left: 2px; right: auto; width: 17vw; }
+    .banner { font-size: 19px; top: 18%; left: auto; right: 2px; width: 17vw; }
     .pause-btn { width: 44px; height: 44px; }
     .fever-bar span { font-size: 11px; }
   }
@@ -3670,7 +3770,7 @@
 
     <div class="menu-label"><span>MEMÓRIA</span></div>
     <div class="page-card">
-      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>SONORA v2.0.7</b> · Notificação de mídia e segundo plano nas configurações.</p>
+      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>SONORA v2.0.8</b> · Notificação de mídia e segundo plano nas configurações.</p>
       <button class="big-btn" id="wipeSaveBtn" style="width:100%;margin-top:12px">APAGAR MEMÓRIA</button>
     </div>
 
@@ -4687,7 +4787,7 @@
       hint: "Fita <b>Floresta</b> desbloqueada: verde de mata fechada." },
     { id: "vulcao",   name: "Vulcão",     req: "Termine <b>8 músicas no Desafio</b> para desbloquear a fita <b>Vulcão</b> — ou compre na loja por 🎵 300.",
       hint: "Fita <b>Vulcão</b> desbloqueada: lava laranja no escuro." },
-    { id: "galaxia",  name: "Galáxia",    req: "Ative o <b>FEVER 5 vezes</b> no total para desbloquear a fita <b>Galáxia</b> — ou compre na loja por 🎵 350.",
+    { id: "galaxia",  name: "Galáxia",    req: "Ative o <b>FEVER 15 vezes</b> no total para desbloquear a fita <b>Galáxia</b> — ou compre na loja por 🎵 350.",
       hint: "Fita <b>Galáxia</b> desbloqueada: azul de espaço profundo." },
     { id: "cristal",  name: "Cristal",    req: "Termine <b>3 músicas no DIFÍCIL</b> para desbloquear a fita <b>Cristal</b> — ou compre na loja por 🎵 180.",
       hint: "Fita <b>Cristal</b> desbloqueada: gelo clarinho e limpo." },
