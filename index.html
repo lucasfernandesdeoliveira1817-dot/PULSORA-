@@ -3995,7 +3995,7 @@
 
     <div class="menu-label"><span>MEMÓRIA</span></div>
     <div class="page-card">
-      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>SONORA v2.0.11</b> · Notificação de mídia e segundo plano nas configurações.</p>
+      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>SONORA v2.0.12</b> · Notificação de mídia e segundo plano nas configurações.</p>
       <button class="big-btn" id="wipeSaveBtn" style="width:100%;margin-top:12px">APAGAR MEMÓRIA</button>
     </div>
 
@@ -9953,7 +9953,7 @@ window.__pulsoraMediaAction = window.__sonoraMediaAction;
   })();
 </script>
 <script>
-/* SONORA v2.0.11 — camada de tradução PT→EN
+/* SONORA v2.0.12 — camada de tradução PT→EN
    Dicionário de strings conhecidas da interface + padrões p/ textos dinâmicos.
    Conteúdo do usuário (títulos de músicas/arquivos) nunca é traduzido. */
 (function () {
@@ -9962,7 +9962,7 @@ window.__pulsoraMediaAction = window.__sonoraMediaAction;
   var lang = null;
   try { lang = localStorage.getItem(KEY); } catch (e) {}
   if (lang !== "pt" && lang !== "en")
-    lang = (navigator.language || "pt").toLowerCase().indexOf("pt") === 0 ? "pt" : "en";
+    lang = "en"; /* primeira abertura: inglês sempre (pedido do Lucas) */
 
   var DICT = {
   /* menu / geral */
@@ -10378,6 +10378,44 @@ window.__pulsoraMediaAction = window.__sonoraMediaAction;
     [/^PONTOS ×([\d,]+)$/, function (m, v) { return "SCORE ×" + v.replace(",", "."); }],
     [/^×([\d,]+)$/, function (m, v) { return "×" + v.replace(",", "."); }],
     [/^([\d,]+)×$/, function (m, v) { return v.replace(",", ".") + "×"; }],
+    /* textos compostos do resultado e da fila (vazavam em PT no modo EN) */
+    [/^Zen não guarda recorde — foi só pela música ♪( E ainda desbloqueou tema novo!)?$/,
+      function (m, extra) { return "Zen keeps no record — just for the music ♪" + (extra ? " And it unlocked a new theme too!" : ""); }],
+    [/^Recorde (nesta música|no Desafio) \(([^)]+)\): ([\d.]+) pts — agora é defender!$/,
+      function (m, onde, dif, pts) { return (onde === "no Desafio" ? "Challenge record" : "Record on this song") + " (" + themeName(dif) + "): " + pts.replace(/\./g, ",") + " pts — now defend it!"; }],
+    [/^Recorde (nesta música|no Desafio) \(([^)]+)\): ([\d.]+) pts \(antes era ([\d.]+)\)$/,
+      function (m, onde, dif, pts, antes) { return (onde === "no Desafio" ? "Challenge record" : "Record on this song") + " (" + themeName(dif) + "): " + pts.replace(/\./g, ",") + " pts (was " + antes.replace(/\./g, ",") + ")"; }],
+    [/^Empatou com o recorde \(([^)]+)\): ([\d.]+) pts$/,
+      function (m, dif, pts) { return "Tied the record (" + themeName(dif) + "): " + pts.replace(/\./g, ",") + " pts"; }],
+    [/^Recorde( no Desafio)? \(([^)]+)\): ([\d.]+) pts · faltaram ([\d.]+) pts$/,
+      function (m, des, dif, pts, falta) { return (des ? "Challenge record" : "Record") + " (" + themeName(dif) + "): " + pts.replace(/\./g, ",") + " pts · " + falta.replace(/\./g, ",") + " pts short"; }],
+    [/^(?:★ douradas \d+\/\d+|segurar até o fim \d+\/\d+|FEVER ×\d+)(?:  ·  (?:★ douradas \d+\/\d+|segurar até o fim \d+\/\d+|FEVER ×\d+))*$/,
+      function (m) { return m.split("  ·  ").map(function (p) {
+        return p.replace(/^★ douradas /, "★ golden ").replace(/^segurar até o fim /, "hold to the end ");
+      }).join("  ·  "); }],
+    [/^(NORMAL|ZEN|DESAFIO) · (FÁCIL|NORMAL|DIFÍCIL)(?: · NOTAS (.+))?$/,
+      function (m, modo, dif, vel) { return themeName(modo) + " · " + themeName(dif) + (vel ? " · NOTES " + vel.replace(",", ".") : ""); }],
+    [/^· (\d+) músicas?( · .+)?$/,
+      function (m, n, resto) { return "· " + n + (n === "1" ? " song" : " songs") + (resto || ""); }],
+    [/^(MP3|MP4|DEMO)( · .*)$/,
+      function (m, kind, resto) { return kind + resto
+        .replace(" · NÃO LEU NESTE APARELHO", " · COULDN'T READ ON THIS DEVICE")
+        .replace(" · 💾 SALVA", " · 💾 SAVED")
+        .replace(" · SALVANDO…", " · SAVING…")
+        .replace(" · NÃO SALVOU", " · NOT SAVED")
+        .replace(/ · RECORDE DESAFIO ([SABCD])/, " · CHALLENGE RECORD $1")
+        .replace(/ · RECORDE ([SABCD])/, " · RECORD $1")
+        .replace(" · TOCANDO", " · PLAYING")
+        .replace(" · NA FITA", " · ON CASSETTE")
+        .replace(" · LENDO…", " · READING…")
+        .replace(" · VÍDEO NO FUNDO", " · VIDEO IN BACKGROUND")
+        .replace(" · VÍDEO", " · VIDEO"); }],
+    [/^(\d+\/\d+ · )(.+)$/,
+      function (m, pos, resto) { return pos + (DICT[resto] || resto
+        .replace(/^NÃO LEU$/, "COULDN'T READ")
+        .replace(/^(MP3|MP4|DEMO) · LENDO…$/, "$1 · READING…")); }],
+    [/^([\d.]+),(\d+)%$/, function (m, a, b) { return a.replace(/\./g, ",") + "." + b + "%"; }],
+    [/^\d{1,3}(?:\.\d{3})+$/, function (m) { return m.replace(/\./g, ","); }],
     [/^(\d+),(\d+)$/, "$1.$2"]
   ];
 
