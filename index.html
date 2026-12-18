@@ -3950,6 +3950,13 @@
           <span class="knob"></span>
         </button>
       </div>
+      <div class="setting-row light" data-no-i18n>
+        <span>Idioma<span class="row-note">Language</span></span>
+        <span class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" id="langPtBtn">Português</button>
+          <button type="button" id="langEnBtn">English</button>
+        </span>
+      </div>
       <div class="setting-row light disabled" id="menuVideoRow">
         <span>Vídeo de fundo<span class="row-note">só com mp4</span></span>
         <button class="toggle on" id="menuVideoToggle" role="switch" aria-checked="true" aria-label="Vídeo de fundo ligado ou desligado" disabled>
@@ -3988,7 +3995,7 @@
 
     <div class="menu-label"><span>MEMÓRIA</span></div>
     <div class="page-card">
-      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>SONORA v2.0.10</b> · Notificação de mídia e segundo plano nas configurações.</p>
+      <p class="page-note" style="margin-top:0">Recordes, fitas desbloqueadas, calibragem, ajustes e as <b>músicas da fila</b> ficam salvos neste aparelho — pode fechar e voltar depois. <b>SONORA v2.0.11</b> · Notificação de mídia e segundo plano nas configurações.</p>
       <button class="big-btn" id="wipeSaveBtn" style="width:100%;margin-top:12px">APAGAR MEMÓRIA</button>
     </div>
 
@@ -9944,6 +9951,573 @@ window.__pulsoraMediaAction = window.__sonoraMediaAction;
     if (window.screen && screen.orientation && screen.orientation.addEventListener)
       screen.orientation.addEventListener("change", girando);
   })();
+</script>
+<script>
+/* SONORA v2.0.11 — camada de tradução PT→EN
+   Dicionário de strings conhecidas da interface + padrões p/ textos dinâmicos.
+   Conteúdo do usuário (títulos de músicas/arquivos) nunca é traduzido. */
+(function () {
+  "use strict";
+  var KEY = "sonora-lang";
+  var lang = null;
+  try { lang = localStorage.getItem(KEY); } catch (e) {}
+  if (lang !== "pt" && lang !== "en")
+    lang = (navigator.language || "pt").toLowerCase().indexOf("pt") === 0 ? "pt" : "en";
+
+  var DICT = {
+  /* menu / geral */
+  "SONORA — jogo de ritmo":"SONORA — rhythm game","Suas músicas viram o jogo":"Your songs become the game",
+  "toque na fita p/ escolher ♪":"tap the cassette to pick a song ♪","toque na fita p/ adicionar":"tap the cassette to add",
+  "SEM FITA":"NO CASSETTE","SEM MÚSICA":"NO SONG","SEM SINAL":"NO SIGNAL","lado A ♪":"side A ♪",
+  "ESCOLHER MÚSICA":"CHOOSE SONG","♪ ESCOLHER MÚSICA":"♪ CHOOSE SONG","Toque e escolha mp3 ou mp4 ♪":"Tap and choose an mp3 or mp4 ♪",
+  "▶ JOGAR":"▶ PLAY","JOGAR":"PLAY","▶ DEMO":"▶ DEMO","▶ JOGAR A DEMO":"▶ PLAY THE DEMO",
+  "PARTIDA":"MATCH","Escolha a dificuldade e o modo":"Choose difficulty and mode",
+  "PLAYER":"PLAYER","▶ PLAYER":"▶ PLAYER","MUSIC PLAYER":"MUSIC PLAYER",
+  "Ouça a música e veja o vídeo":"Listen to the song and watch the video",
+  "CONFIGURAÇÕES":"SETTINGS","Configurações":"Settings","Configurações do jogo, da fita e da ajuda":"Game, cassette and help settings",
+  "Sons, vídeo, calibragem e temas da fita":"Sound, video, calibration and cassette themes",
+  "BAIXAR MÚSICAS":"DOWNLOAD SONGS","Pegar mp4 do YouTube pro jogo":"Get YouTube mp4s for the game",
+  "No teclado, toque com":"On keyboard, play with","D F J K":"D F J K",
+  ", o vídeo passa no fundo":", the video plays in the background",
+  "ÚLTIMA PARTIDA:":"LAST MATCH:","ÚLTIMA PARTIDA: MODO ZEN ·":"LAST MATCH: ZEN MODE ·",
+  "‹ MENU":"‹ MENU","VOLTAR":"BACK","VOLTAR AO MENU":"BACK TO MENU","VOLTAR AO JOGO":"BACK TO GAME",
+  "VOLTAR AOS AJUSTES":"BACK TO SETTINGS","‹ AJUSTES":"‹ SETTINGS","SAIR ×":"EXIT ×","SAIR":"EXIT",
+  "ENTENDI":"GOT IT","LEGAL!":"NICE!","PRONTO?":"READY?","PRONTO":"READY","COMEÇAR":"START",
+  "Aperte voltar de novo pra sair":"Press back again to exit","Fechar":"Close",
+  "💾 as músicas ficam salvas neste aparelho":"💾 songs stay saved on this device",
+  /* partida / HUD */
+  "PERFEITO":"PERFECT","PERFEITO!":"PERFECT!","ÓTIMO":"GREAT","BOM":"GOOD","BOM!":"GOOD!","ERROU":"MISS",
+  "EXCELENTE!":"EXCELLENT!","MUITO BOM!":"VERY GOOD!","SEGURA A NOTA!":"HOLD THE NOTE!","SEGUROU!":"HELD IT!",
+  "SOLTOU!":"RELEASED!","SOLTOU, TUDO BEM":"RELEASED, THAT'S OK","TUDO BEM ♪":"ALL GOOD ♪","SÓ CURTINDO!":"JUST VIBING!",
+  "TOQUE!":"TAP!","NOTA DOURADA ×3":"GOLDEN NOTE ×3","COMBO":"COMBO","COMBO MÁX":"MAX COMBO",
+  "PONTOS":"SCORE","PONTOS ×1":"SCORE ×1","PRECISÃO":"ACCURACY","RANK":"RANK","FEVER":"FEVER",
+  "PAUSADO":"PAUSED","REINICIAR":"RESTART","▶ CONTINUAR":"▶ RESUME","TROCAR MÚSICA":"CHANGE SONG",
+  "PRÓXIMA MÚSICA ▶":"NEXT SONG ▶","JOGAR DE NOVO":"PLAY AGAIN",
+  "▶ TOCAR PARA COMEÇAR":"▶ TAP TO START","ligue o som e prepare o dedo":"turn the sound up and get your finger ready",
+  "Solte a música aqui ♪":"Drop the song here ♪",
+  "Tela do jogo: toque nas colunas quando as notas chegarem aos anéis":"Game screen: tap the lanes when notes reach the rings",
+  /* dificuldade / modos */
+  "DIFICULDADE":"DIFFICULTY","FÁCIL":"EASY","NORMAL":"NORMAL","DIFÍCIL":"HARD",
+  "poucas notas":"few notes","equilibrado":"balanced","muitas notas":"lots of notes",
+  "MODO DE JOGO":"GAME MODE","DESAFIO":"CHALLENGE","ZEN":"ZEN","Desafio":"Challenge","Zen":"Zen",
+  "rank + recorde":"rank + record","pra relaxar sem quebrar combo ·":"relax without breaking your combo ·",
+  "combo protegido":"combo protected","rápido · ×1,5 pts":"fast · ×1.5 pts","velocidade ×1,25":"speed ×1.25",
+  "· vel. ×1,25":"· speed ×1.25","DESAFIO · ×1,5":"CHALLENGE · ×1.5","MODO DESAFIO ×1,5":"CHALLENGE MODE ×1.5",
+  "MODO ZEN ♪":"ZEN MODE ♪","MODO ZEN · sem recorde, só curtir a música ♪":"ZEN MODE · no record, just enjoy the song ♪",
+  "▶ JOGAR NO ZEN":"▶ PLAY ZEN","▶ JOGAR O DESAFIO":"▶ PLAY CHALLENGE","▶ MODO ZEN":"▶ ZEN MODE",
+  "▶ MODO DESAFIO":"▶ CHALLENGE MODE","▶ PREPARAR PARTIDA":"▶ SET UP MATCH",
+  "Modo Normal: rank + recorde":"Normal mode: rank + record","Modo Zen · sem recorde":"Zen mode · no record",
+  "Modo Zen: errar não quebra o combo":"Zen mode: missing doesn't break your combo",
+  "Modo Desafio: rápido, pontos ×1,5":"Challenge mode: fast, ×1.5 points",
+  "Modo Zen — música completa, sem rank":"Zen mode — full song, no rank",
+  "— o jogo de sempre: rank":"— the classic game: rank","e recorde por música e dificuldade.":"and a record per song and difficulty.",
+  "— notas mais calmas e":"— calmer notes and","errar não quebra o combo":"missing doesn't break your combo",
+  ", errar não quebra o combo":", missing doesn't break your combo",
+  ". Sem rank nem recorde: só curtir a música.":". No rank or record: just enjoy the song.",
+  "— notas":"— notes","mais rápidas":"faster",", janela menor. Pontos":", smaller window. Points",
+  "e recorde próprio.":"and its own record.",". No":". In",", as notas vêm bem mais rápido e valem":", notes come much faster and are worth",
+  "Quer rank e recorde? Volta pro Normal — ou encara o Desafio.":"Want a rank and record? Go back to Normal — or take on Challenge.",
+  "Zen não guarda recorde — foi só pela música ♪":"Zen keeps no record — it was just for the music ♪",
+  "Que tal tentar no DIFÍCIL agora?":"How about trying HARD now?",
+  "separada da dificuldade e do modo":"separate from difficulty and mode",
+  /* resultado */
+  "RESULTADO":"RESULT","NOTAS":"NOTES","DOURADAS":"GOLDEN","DURAÇÃO":"LENGTH",
+  "COMBO COMPLETO!":"FULL COMBO!","SEM ERROS!":"NO MISSES!","▲ MELHOR RANK":"▲ BEST RANK",
+  "★ PRIMEIRO RECORDE":"★ FIRST RECORD","★ Novo recorde!":"★ New record!",
+  "★ TEMA NOVO:":"★ NEW THEME:","TEMA DESBLOQUEADO!":"THEME UNLOCKED!","LENDÁRIO!":"LEGENDARY!",
+  "Sem recorde ainda":"No record yet","Recorde":"Record","RECORDE":"RECORD",
+  "Dominou a fita. Agora é defender o recorde.":"You mastered this cassette. Now defend the record.",
+  "Rank máximo!":"Top rank!","Precisão de lenda nesta fita.":"Legendary accuracy on this cassette.",
+  "Acerta mais no centro do anel pra virar PERFEITO.":"Hit closer to the ring's center to turn them PERFECT.",
+  "Corta os erros que o rank sobe.":"Cut the misses and your rank goes up.",
+  "Mantém o combo pra encher o FEVER e multiplicar os pontos.":"Keep the combo to fill FEVER and multiply your score.",
+  "E ainda desbloqueou tema novo!":"And you unlocked a new theme too!",
+  "pela precisão, recorde por música — e":"by accuracy, record per song — and",
+  "Detalhe dos acertos":"Hit details","Resultado da partida":"Match result",
+  /* player / fila */
+  "Nenhuma música escolhida":"No song chosen","FILA":"QUEUE","Fila de músicas":"Song queue",
+  "A fila está vazia. Adicione":"The queue is empty. Add","várias músicas de uma vez":"several songs at once",
+  "(mp3 ou mp4):\n          elas tocam em sequência, joga a que estiver tocando e":"(mp3 or mp4): they play in sequence, you play the one that's playing and",
+  "), ouve em segundo plano e liga a tecla": "), listen in the background and turn on the",
+  "da fila":"from the queue","Fila limpa — cópias salvas apagadas":"Queue cleared — saved copies deleted",
+  "LIMPAR FILA":"CLEAR QUEUE","+ ADICIONAR":"+ ADD","+ ADICIONAR MÚSICAS":"+ ADD SONGS",
+  "Toque numa música da fila para ouvir · ao terminar, a próxima entra sozinha ·":"Tap a song in the queue to listen · when it ends, the next one starts ·",
+  "e voltam ao reabrir · remover ou limpar a fila apaga a cópia salva":"and come back when you reopen · removing or clearing the queue deletes the saved copy",
+  "Sua fila de músicas: ouça, veja o vídeo e jogue a atual":"Your song queue: listen, watch the video and play the current one",
+  "ANT.":"PREV","PRÓX.":"NEXT","PARAR":"STOP","TOCAR":"PLAY","PAUSAR":"PAUSE","MUDO":"MUTE","VOL":"VOL",
+  "REW":"REW","FF":"FF","MIX":"MIX","REPETIR · DESL":"REPEAT · OFF","REPETIR · FILA":"REPEAT · QUEUE",
+  "REPETIR · ESTA":"REPEAT · THIS","TELA CHEIA":"FULLSCREEN","CRT":"CRT","TV DE TUBO":"CRT TV",
+  "pra virar TV de tubo. Nas":"to turn into a CRT TV. In the","configurações":"settings",
+  "tem temas e calibragem do toque.":"there are themes and touch calibration.",
+  "Ouvir / pausar":"Play / pause","Ouvir ou pausar":"Play or pause","Tocar ou pausar":"Play or pause",
+  "Toque para ouvir ou pausar":"Tap to play or pause","Pausar":"Pause","Parar":"Stop",
+  "Parar e voltar ao começo":"Stop and go back to the start","Anterior":"Previous","Próxima":"Next",
+  "Música anterior da fila":"Previous song in queue","Próxima música da fila":"Next song in queue",
+  "Avançar 10 segundos":"Forward 10 seconds","Voltar 10 segundos":"Back 10 seconds",
+  "Aleatório":"Shuffle","Aleatório: tocar a fila embaralhada":"Shuffle: play the queue shuffled",
+  "Aleatório ligado: a fila embaralha":"Shuffle on: the queue is shuffled","Aleatório desligado":"Shuffle off",
+  "Repetir":"Repeat","Repetir desligado":"Repeat off","Repetir a fila inteira":"Repeat the whole queue",
+  "Repetir só esta música":"Repeat this song only",
+  "Repetir: desligado. Toque para repetir a fila inteira":"Repeat: off. Tap to repeat the whole queue",
+  "Repetir: fila inteira. Toque para repetir só esta música":"Repeat: whole queue. Tap to repeat this song only",
+  "Repetir: só esta música. Toque para desligar":"Repeat: this song only. Tap to turn off",
+  "Tela cheia":"Fullscreen","Sair da tela cheia":"Exit fullscreen","Ver o player em tela cheia":"View player in fullscreen",
+  "Volume do player":"Player volume","Posição da música no player":"Song position in player",
+  "Forma de onda da música: toque ou arraste para pular":"Song waveform: tap or drag to skip",
+  "Filtro CRT fraco":"Weak CRT filter","Filtro CRT fraco ligado. Toque para desligar":"Weak CRT filter on. Tap to turn off",
+  "Filtro CRT fraco desligado. Toque para ligar":"Weak CRT filter off. Tap to turn on",
+  "Informações da música escolhida":"Chosen song info","Escolher música mp3 ou vídeo mp4":"Choose mp3 song or mp4 video",
+  "Página do music player":"Music player page","Abrir a página do music player e a fila de músicas":"Open the music player page and song queue",
+  "Music player: ouça a música e veja o vídeo":"Music player: listen to the song and watch the video",
+  "Ouvir a música":"Listen to the song","Ouvir a música no player":"Listen to the song in the player",
+  "Pausar o player":"Pause the player","Demo na fila, tocando ♪":"Demo in the queue, playing ♪",
+  "♪ tocando agora — toque na tela para pausar":"♪ playing now — tap the screen to pause",
+  "próxima música":"next song","Não há outra música na fila":"There's no other song in the queue",
+  "Essa já estava na fila":"That one was already in the queue","Escolha arquivos mp3 ou mp4":"Choose mp3 or mp4 files",
+  "Arquivo não suportado neste aparelho":"File not supported on this device",
+  "Não consegui ler essa música. Escolha outra da fila.":"Couldn't read that song. Choose another from the queue.",
+  "Não consegui tocar a prévia agora":"Couldn't play the preview right now",
+  "Não coube salvar a música neste aparelho":"Couldn't fit saving the song on this device",
+  "1 música salva voltou ♪":"1 saved song is back ♪","Música":"Song","música":"song","músicas":"songs",
+  "MP4 · VÍDEO":"MP4 · VIDEO","MP4 · VÍDEO NO FUNDO":"MP4 · VIDEO IN BACKGROUND",
+  "· TOCANDO":"· PLAYING","· NA FITA":"· ON CASSETTE","· 💾 SALVA":"· 💾 SAVED",
+  "· SALVANDO…":"· SAVING…","· NÃO SALVOU":"· NOT SAVED","· LENDO…":"· READING…",
+  "· NÃO LEU NESTE APARELHO":"· COULDN'T READ ON THIS DEVICE","NÃO LEU":"COULDN'T READ",
+  "LENDO…":"READING…","OUVINDO…":"LISTENING…","PREPARANDO…":"GETTING READY…","QUASE LÁ…":"ALMOST THERE…",
+  "Escutando a melodia…":"Listening to the melody…","lendo a melodia…":"reading the melody…",
+  "Análise indisponível: notas em ritmo fixo":"Analysis unavailable: notes on a fixed beat",
+  "Escolha um":"Choose an","para ouvir e ver aqui, antes de jogar.":"to listen and watch here, before playing.",
+  "para sintonizar.":"to tune in.","Aperte":"Press","para ouvir a música aqui.":"to listen to the song here.",
+  "· o":"· the","vídeo":"video","vai passar no fundo":"will play in the background",
+  "· faixa":"· track","faixa":"track","· toque p/ adicionar":"· tap to add",
+  "para ouvir e ver aqui, antes de jogar":"to listen and watch here, before playing",
+  /* configurações */
+  "AJUSTES":"SETTINGS","SOM E VÍDEO":"SOUND & VIDEO","Sons e vibração":"Sound & vibration",
+  "Sons e vibração ligados ou desligados":"Sound & vibration on or off",
+  "Segundo plano":"Background","música continua fora do app":"music keeps playing outside the app",
+  "Segundo plano ligado ou desligado":"Background on or off",
+  "Segundo plano ligado 🎧":"Background on 🎧","Segundo plano desligado":"Background off",
+  "Vídeo de fundo":"Background video","só com mp4":"mp4 only","Vídeo de fundo ligado ou desligado":"Background video on or off",
+  "FITA E RITMO":"CASSETTE & RHYTHM","toque para abrir":"tap to open","CALIBRAGEM":"CALIBRATION",
+  "Velocidade das notas e atraso do toque, do seu jeito":"Note speed and touch delay, your way",
+  "LOJA":"SHOP","AJUDA":"HELP","COMO JOGAR":"HOW TO PLAY","Notas, modos, temas e ranks":"Notes, modes, themes and ranks",
+  "MEMÓRIA":"MEMORY","APAGAR MEMÓRIA":"ERASE MEMORY","CONFIRMAR?":"CONFIRM?","TEM CERTEZA? TOQUE DE NOVO":"ARE YOU SURE? TAP AGAIN",
+  "Recordes, fitas desbloqueadas, calibragem, ajustes e as":"Records, unlocked cassettes, calibration, settings and the",
+  "músicas da fila":"queue songs","ficam salvos neste aparelho — pode fechar e voltar depois.":"stay saved on this device — you can close and come back later.",
+  "· Notificação de mídia e segundo plano nas configurações.":"· Media notification and background in settings.",
+  "Abrir a página de configurações":"Open the settings page","Página de configurações do SONORA":"SONORA settings page",
+  "Páginas do SONORA":"SONORA pages","Abrir como jogar":"Open how to play","Ajuda":"Help",
+  "Abrir a loja de temas":"Open the theme shop","Loja de temas":"Theme shop",
+  "Abrir a página de calibragem e velocidade das notas":"Open the calibration and note speed page",
+  "Página de calibragem e velocidade das notas":"Calibration and note speed page",
+  "Preparar a partida: dificuldade e modo de jogo":"Set up the match: difficulty and game mode",
+  "Dificuldade":"Difficulty","Modo de jogo":"Game mode","Voltar ao menu":"Back to menu","Voltar":"Back",
+  "Instalar":"Install","Instalar o SONORA?":"Install SONORA?",
+  /* calibração / velocidade */
+  "CALIBRAÇÃO":"CALIBRATION","CALIBRAÇÃO DE ATRASO":"DELAY CALIBRATION","Calibração de atraso":"Delay calibration",
+  "VELOCIDADE DAS NOTAS":"NOTE SPEED","Velocidade das notas":"Note speed","PRÉVIA DA QUEDA":"FALL PREVIEW",
+  "CALIBRAR TOCANDO NO RITMO":"CALIBRATE BY TAPPING THE BEAT","CALMA":"CALM","PADRÃO":"STANDARD",
+  "RÁPIDA":"FAST","TURBO":"TURBO","queda bem calma":"very calm fall","queda calma":"calm fall",
+  "queda padrão":"standard fall","queda rápida":"fast fall","queda bem rápida":"very fast fall","queda turbo":"turbo fall",
+  "A velocidade é":"The speed is","separada da dificuldade":"separate from difficulty",
+  ": muda só o tempo que a nota leva até o anel. A janela de acerto e o recorde não mudam — e dá para ajustar no pause, no meio da música.":": it only changes how long the note takes to reach the ring. The hit window and record don't change — and you can adjust it while paused, mid-song.",
+  "Velocidade e calibração ficam salvas neste aparelho":"Speed and calibration stay saved on this device",
+  "Notas mais lentas":"Slower notes","Notas mais rápidas":"Faster notes","Velocidades prontas":"Preset speeds",
+  "Ajuste atual":"Current adjustment","Ajuste fino manual":"Manual fine adjustment",
+  "manual, de 10 em 10 ms":"manual, in 10 ms steps","de 10 em 10 ms · − notas mais tarde · + notas mais cedo":"in 10 ms steps · − notes later · + notes earlier",
+  "− notas mais tarde · + notas mais cedo ·":"− notes later · + notes earlier ·",
+  "Notas um pouco mais cedo":"Notes a bit earlier","Notas um pouco mais tarde":"Notes a bit later",
+  "ZERAR":"RESET","ZERAR AJUSTE":"RESET ADJUSTMENT","Ajuste de atraso zerado":"Delay adjustment reset",
+  "Ajuste zerado — sem calibração.":"Adjustment reset — no calibration.",
+  "sem ajuste · sincronize com o seu celular/fone":"no adjustment · sync with your phone/headphones",
+  "Use o som que você usa para jogar.":"Use the sound setup you play with.",
+  "Se os acertos saem sempre":"If your hits always land","cedo ou tarde":"early or late",
+  ", faça o teste guiado: 4 bipes de aquecimento + 10 valendo, e o jogo sugere o ajuste. Recalibre ao trocar de fone —":", do the guided test: 4 warm-up beeps + 10 that count, and the game suggests the adjustment. Recalibrate when you switch headphones —",
+  "Bluetooth":"Bluetooth","costuma atrasar mais.":"usually adds more delay.",
+  "Você vai ouvir":"You'll hear","bipes":"beeps","num ritmo constante. Toque no círculo":"at a steady pace. Tap the circle",
+  "bem na hora de cada bipe": "right on each beep",", guiando-se pelo som — o jogo mede o atraso do seu aparelho e sugere o ajuste.":", following the sound — the game measures your device's delay and suggests the adjustment.",
+  "4 bipes de aquecimento + 10 valendo":"4 warm-up beeps + 10 that count",
+  "Começar a calibração e tocar no ritmo dos bipes":"Start calibration and tap to the beeps",
+  "Aquecimento — continue no ritmo…":"Warm-up — keep the rhythm…","aquecimento… sinta o ritmo":"warm-up… feel the rhythm",
+  "Toque bem na hora do bipe…":"Tap right on the beep…","toque no círculo bem na hora de cada bipe":"tap the circle right on each beep",
+  "· toque no bipe":"· tap on the beep","AJUSTE SUGERIDO":"SUGGESTED ADJUSTMENT",
+  "APLICAR AJUSTE":"APPLY ADJUSTMENT","REPETIR TESTE":"REPEAT TEST","TENTAR DE NOVO":"TRY AGAIN",
+  "Consistência boa dos toques.":"Good tap consistency.","Toques bem consistentes — ajuste confiável.":"Very consistent taps — reliable adjustment.",
+  "Os toques variaram bastante; repetir o teste pode deixar o ajuste mais fino.":"Your taps varied a lot; repeating the test can fine-tune the adjustment.",
+  "Guie-se pelo bipe — o anel é só uma ajuda visual.":"Follow the beep — the ring is just a visual aid.",
+  "um pouco cedo":"a bit early","um pouco tarde":"a bit late","Na mosca!":"Right on!",
+  "Pronto!":"Done!","Teste concluído com":"Test finished with","toques.":"taps.",
+  /* como jogar */
+  "Escolha um mp3 ou mp4 e aperte JOGAR.":"Choose an mp3 or mp4 and press PLAY.",
+  "As notas seguem a":"The notes follow the","melodia":"melody",": grave à esquerda, aguda à direita.":": low on the left, high on the right.",
+  ". As notas seguem a melodia: grave à esquerda, aguda à direita.":". The notes follow the melody: low on the left, high on the right.",
+  "Nota comum":"Normal note","— toque na coluna ao chegar no anel. Teclado:":"— tap the lane when it reaches the ring. Keyboard:",
+  "Nota longa":"Long note","— aperte e":"— press and","segure":"hold","até a cauda acabar.":"until the tail ends.",
+  "Nota dourada":"Golden note","— rara, vale o":"— rare, worth","triplo":"triple",
+  "Combo + FEVER":"Combo + FEVER","— acerte sem errar pra multiplicar os pontos.":"— hit without missing to multiply your score.",
+  "Rank S/A/B/C/D":"Rank S/A/B/C/D","pela precisão, recorde por música":"by accuracy, record per song",
+  "e jogue aqui — o vídeo ainda passa no fundo da partida.":"and play here — the video still plays behind the match.",
+  "ou":"or","ou um":"or an","abaixo":"below","No":"In","abaixo.":"below.",
+  /* baixar músicas */
+  "Sem música no celular? Baixe o":"No songs on your phone? Download the","mp4":"mp4","do YouTube pelo site":"from YouTube through the site",
+  "VidsSave":"VidsSave","Abra o":"Open","YouTube":"YouTube",", ache a música e toque em":", find the song and tap",
+  "Compartilhar → Copiar link":"Share → Copy link","Volte aqui e toque em":"Come back here and tap",
+  "ABRIR O VIDSSAVE":"OPEN VIDSSAVE","⬇ ABRIR O VIDSSAVE ↗":"⬇ OPEN VIDSSAVE ↗",
+  "aqui embaixo. No site,":"below. On the site,","cole o link":"paste the link",
+  "no campo e toque pra converter.":"in the field and tap to convert.",
+  "Escolha":"Choose","e a qualidade —":"and the quality —","720p":"720p","já fica ótimo e leve. Toque em":"already looks great and stays light. Tap",
+  "Download":"Download","e espere terminar, sem fechar a página.":"and wait for it to finish, without closing the page.",
+  "O arquivo cai na pasta":"The file lands in the","Downloads":"Downloads","do celular. Volte pro SONORA, toque em":"folder on your phone. Go back to SONORA, tap",
+  "e pegue ele lá.":"and grab it there.","Quer várias? Baixe uma por uma e monte a fila no":"Want several? Download them one by one and build the queue in the",
+  "PLAYER":"PLAYER","(mp3 ou mp4)":"(mp3 or mp4)","Ative o":"Turn on","Segundo plano":"Background",
+  "no botão":"with the button","e jogue a que estiver tocando.":"and play the one that's playing.",
+  "Abrir o tutorial para baixar músicas do YouTube em mp4":"Open the tutorial to download YouTube songs as mp4",
+  "Tutorial para baixar músicas do YouTube em mp4":"Tutorial to download YouTube songs as mp4",
+  /* loja */
+  "COMPRAR":"BUY","MISSÕES":"MISSIONS","FITAS":"CASSETTES","TVS":"TVS","MEUS TEMAS":"MY THEMES",
+  "✓ MEUS TEMAS":"✓ MY THEMES","COMUM":"COMMON","RARO":"RARE","ÉPICO":"EPIC","LENDÁRIO":"LEGENDARY","LENDARIO":"LEGENDARY",
+  "USAR":"USE","EM USO":"IN USE","BLOQUEADA":"LOCKED","FITA ATUAL":"CURRENT CASSETTE",
+  "COLEÇÃO DE FITAS":"CASSETTE COLLECTION","FITAS DE MISSÃO":"MISSION CASSETTES","FITAS PARA COMPRAR":"CASSETTES TO BUY",
+  "TVS DE MISSÃO":"MISSION TVS","TVS PARA COMPRAR":"TVS TO BUY","MEUS TEMAS · FITAS":"MY THEMES · CASSETTES",
+  "MEUS TEMAS · TVS":"MY THEMES · TVS","TEMAS":"THEMES","Raridades":"Rarities","Filtrar a loja":"Filter the shop",
+  "Fitas de missão":"Mission cassettes","Fitas exclusivas da loja":"Shop-exclusive cassettes",
+  "TVs de missão":"Mission TVs","TVs exclusivas da loja":"Shop-exclusive TVs",
+  "Minhas fitas":"My cassettes","Minhas TVs":"My TVs","Tema da fita cassete":"Cassette tape theme",
+  "Tema da TV de tubo":"CRT TV theme","Página de temas da fita cassete":"Cassette tape themes page",
+  "Pague com 🎵 notas que você ganha jogando":"Pay with 🎵 notes you earn by playing",
+  "ganhe jogando ♪":"earn by playing ♪","pague com notas":"pay with notes","missão ou notas":"mission or notes",
+  "pra colecionar jogando.":"to collect by playing.","Só na loja.":"Shop only.","loja":"shop",
+  "Notas e temas comprados ficam salvos neste aparelho":"Notes and bought themes stay saved on this device",
+  "O tema da fita muda as cores do menu, do player e do palco · o tema da TV muda a moldura do CRT · tudo fica salvo neste aparelho":"The cassette theme changes the menu, player and stage colors · the TV theme changes the CRT frame · everything stays saved on this device",
+  "Muda a moldura do player com o CRT ligado — e a tela cheia junto.":"Changes the player frame with CRT on — and fullscreen too.",
+  "o tema muda o tocador todo":"the theme changes the whole player","toque pra usar":"tap to use",
+  "16 fitas para colecionar e 15 TVs de tubo — os exclusivos ficam na LOJA":"16 cassettes to collect and 15 CRT TVs — the exclusives live in the SHOP",
+  "Notas insuficientes 🎵":"Not enough notes 🎵","comprado 🏷️":"bought 🏷️",
+  "comprado! Já tá em uso.":"bought! It's already in use.",
+  "Já tá em uso e liberada na página de Temas ♪":"Already in use and unlocked on the Themes page ♪",
+  "Já tá em uso no player e liberada na página de Temas ♪":"Already in use in the player and unlocked on the Themes page ♪",
+  "Tema desbloqueado":"Theme unlocked","· LOJA":"· SHOP","Exclusiva da":"Exclusive to the",
+  "para desbloquear.":"to unlock.","Termine uma música para desbloquear.":"Finish a song to unlock.",
+  "Desbloqueie":"Unlock","todas as outras fitas":"all the other cassettes","da coleção para liberar a":"in the collection to unlock the",
+  "da coleção.":"of the collection.","Termine":"Finish","Termine uma música no":"Finish a song on",
+  "Termine uma música no modo":"Finish a song in","Conquiste rank":"Earn rank","Pegue rank":"Get rank",
+  "ou melhor (Normal ou Desafio) para desbloquear a fita":"or better (Normal or Challenge) to unlock the cassette",
+  "(Normal ou Desafio) para desbloquear a fita":"(Normal or Challenge) to unlock the cassette",
+  "E um":"AND a","combo completo":"full combo","E faça":"AND get a",
+  "Faça um":"Get a","numa música para desbloquear a fita":"in one song to unlock the cassette",
+  "para desbloquear a fita":"to unlock the cassette","para desbloquear a TV":"to unlock the TV",
+  "no total para desbloquear a fita":"in total to unlock the cassette",
+  "FEVER 3 vezes":"FEVER 3 times","FEVER 5 vezes":"FEVER 5 times",
+  "FEVER 6 vezes":"FEVER 6 times","FEVER 10 vezes":"FEVER 10 times","FEVER 15 vezes":"FEVER 15 times",
+  "combo de 30":"30 combo","combo de 50":"50 combo","combo de 75":"75 combo","combo de 100":"100 combo",
+  "3 músicas":"3 songs","5 músicas":"5 songs","6 músicas":"6 songs","7 músicas":"7 songs","8 músicas":"8 songs",
+  "10 músicas":"10 songs","12 músicas":"12 songs","15 músicas":"15 songs","18 músicas":"18 songs",
+  "25 músicas":"25 songs","40 músicas":"40 songs","3 músicas no Zen":"3 songs in Zen","2 músicas no Zen":"2 songs in Zen",
+  "6 músicas no Zen":"6 songs in Zen","8 músicas no Zen":"8 songs in Zen",
+  "3 músicas no Desafio":"3 songs in Challenge","8 músicas no Desafio":"8 songs in Challenge",
+  "3 músicas no DIFÍCIL":"3 songs on HARD","10 fitas":"10 cassettes","15 temas":"15 themes",
+  "Faltam":"Still need","Faltaram":"You were short","Precisão de":"Accuracy of",
+  "de precisão para o rank":"accuracy for rank","e combo máximo de":"and a max combo of",
+  "— sem perder nada por errar.":"— without losing anything for missing.",
+  "Joga mais um pouco ♪":". Play a little more ♪",". Joga mais um pouco ♪":". Play a little more ♪",
+  /* nomes de temas (descritivos traduzidos) */
+  "CLÁSSICA":"CLASSIC","Clássica":"Classic","Clássica ♪":"Classic ♪","A fita original do SONORA.":"The original SONORA cassette.",
+  "MENTA":"MINT","Menta":"Mint","LAVANDA":"LAVENDER","Lavanda":"Lavender","CEREJA":"CHERRY","Cereja":"Cherry",
+  "OCEANO":"OCEAN","Oceano":"Ocean","PÔR-DO-SOL":"SUNSET","Pôr-do-sol":"Sunset","FLORESTA":"FOREST","Floresta":"Forest",
+  "MARACUJÁ":"PASSION FRUIT","Maracujá":"Passion Fruit","VULCÃO":"VOLCANO","Vulcão":"Volcano",
+  "GALÁXIA":"GALAXY","Galáxia":"Galaxy","CRISTAL":"CRYSTAL","Cristal":"Crystal","CARBONO":"CARBON","Carbono":"Carbon",
+  "DOURADA":"GOLDEN","Dourada":"Golden","NOITE NEON":"NEON NIGHT","Noite Neon":"Neon Night",
+  "ARCO-ÍRIS":"RAINBOW","Arco-Íris":"Rainbow","RETRÔ 84":"RETRO 84","Retrô 84":"Retro 84",
+  "INVERNO":"WINTER","Inverno":"Winter","ALGODÃO DOCE":"COTTON CANDY","Algodão Doce":"Cotton Candy",
+  "CIBERNÉTICA":"CYBER","Cibernética":"Cyber","OURO PRETO":"BLACK GOLD","Ouro Preto":"Black Gold",
+  "JORNAL":"NEWSPAPER","Jornal":"Newspaper","CAFÉ":"COFFEE","Café":"Coffee","DESERTO":"DESERT","Deserto":"Desert",
+  "BIBLIOTECA":"LIBRARY","Biblioteca":"Library","ABISMO":"ABYSS","Abismo":"Abyss",
+  "FESTA JUNINA":"JUNE FESTIVAL","Festa Junina":"June Festival","COURO":"LEATHER","Couro":"Leather",
+  "JEANS":"JEANS","Jeans":"Jeans","TIJOLO":"BRICK","Tijolo":"Brick","MÁRMORE":"MARBLE","Mármore":"Marble",
+  "CAMUFLAGEM":"CAMO","Camuflagem":"Camo","ONCINHA":"LEOPARD","Oncinha":"Leopard",
+  "BEGE RETRÔ":"RETRO BEIGE","Bege retrô":"Retro beige","AZUL PISCINA":"POOL BLUE","Azul piscina":"Pool blue",
+  "ROSA CHICLETE":"BUBBLEGUM PINK","Rosa chiclete":"Bubblegum pink","FÓSFORO":"PHOSPHOR","Fósforo":"Phosphor",
+  "MADEIRA 70":"70S WOOD","Madeira 70":"70s Wood","VERMELHA 80":"80S RED","Vermelha 80":"80s Red",
+  "PRETA 90":"90S BLACK","Preta 90":"90s Black","ÂMBAR":"AMBER","Âmbar":"Amber","TURQUESA":"TURQUOISE","Turquesa":"Turquoise",
+  "LARANJA 70":"70S ORANGE","Laranja 70":"70s Orange","ROXA NEON":"NEON PURPLE","Roxa Neon":"Neon Purple",
+  "BRANCA PÉROLA":"PEARL WHITE","Branca Pérola":"Pearl White",
+  "PRETO E BRANCO":"BLACK & WHITE","Preto e Branco":"Black & White","VHS DESBOTADO":"FADED VHS","VHS Desbotado":"Faded VHS",
+  "ALTO CONTRASTE":"HIGH CONTRAST","Alto Contraste":"High Contrast","SONHO":"DREAM","Sonho":"Dream",
+  "NEGATIVO":"NEGATIVE","Negativo":"Negative","ULTRAVIOLETA":"ULTRAVIOLET","Ultravioleta":"Ultraviolet",
+  "RAIO-X":"X-RAY","Raio-X":"X-Ray","SOLARIZADO":"SOLARIZED","Solarizado":"Solarized",
+  "TÉRMICA":"THERMAL","Térmica":"Thermal","INFRAVERMELHO":"INFRARED","Infravermelho":"Infrared",
+  "Fita":"Cassette","TV":"TV","Tema":"Theme",
+  /* descrições de temas */
+  "Couro verde e dourado.":"Green and gold leather.","Areia quente e oásis.":"Warm sand and an oasis.",
+  "Bandeirinha e fogueira.":"Bunting flags and a bonfire.","Papel de jornal.":"Newspaper print.",
+  "Marrom torrado com creme.":"Roasted brown with cream.","Fundo do mar brilhante.":"Glowing ocean floor.",
+  "Couro costurado.":"Stitched leather.","Denim com costura.":"Denim with stitching.",
+  "Parede aparente.":"Exposed brick wall.","Pedra com veios dourados.":"Stone with golden veins.",
+  "Verde militar manchado.":"Mottled military green.","Estampa de onça.":"Leopard print.",
+  "Azul clarinho de TV de quarto.":"Light blue of a bedroom TV.","Grafite original da TV de tubo.":"Original CRT graphite.",
+  "Carvalho de sala, anos 70.":"Living-room oak, 70s style.","Plástico clarinho, combina com a fita.":"Light plastic, matches the cassette.",
+  "Plástico vermelho de cozinha antiga.":"Red plastic from an old kitchen.","Preto brilhante com LED vermelho.":"Glossy black with a red LED.",
+  "Rosa doce, cara de TV de menina dos 90.":"Sweet pink, 90s girls' TV vibes.","Tudo laranja, monitor antigo.":"All orange, old monitor.",
+  "Tudo verde, terminal antigo.":"All green, old terminal.","Moldura dourada de sala de luxo.":"Golden frame from a luxury living room.",
+  "Filtro de cinema antigo.":"Old cinema filter.","Fita velha, cor lavada.":"Old tape, washed-out color.",
+  "Preto e branco de jornal.":"Newspaper black and white.","Imagem macia de lembrança.":"Soft image, like a memory.",
+  "Cores invertidas de filme.":"Inverted film colors.","Luz negra fluorescente.":"Fluorescent black light.",
+  "Invertido em preto e branco.":"Inverted in black and white.","Foto queimada de sol.":"Sun-burned photo.",
+  "Câmera de calor estourada.":"Blown-out heat camera.","Visão noturna de espionagem.":"Spy night vision.",
+  ": areia quente com turquesa de oásis.":": warm sand with oasis turquoise.",
+  ": azul clarinho de TV de quarto.":": light blue of a bedroom TV.",
+  ": azul de neve e céu frio.":": snow blue and cold sky.",": bandeirinha, xadrez e fogueira.":": bunting, plaid and bonfire.",
+  ": branca e azul de neve.":": white and snow blue.",": carvalho de sala, clima anos 70.":": living-room oak, 70s vibes.",
+  ": ciano neon de futuro.":": futuristic neon cyan.",": cores invertidas, igual filme fotográfico.":": inverted colors, like photographic film.",
+  ": couro costurado de jaqueta.":": stitched jacket leather.",": couro verde-escuro e lombada dourada.":": dark green leather and golden spine.",
+  ": câmera de calor, cores quentes estouradas.":": heat camera, blown-out warm colors.",
+  ": denim azul com costura laranja.":": blue denim with orange stitching.",
+  ": estampa de onça dourada.":": golden leopard print.",": filtro de cinema antigo, sem cor nenhuma.":": old cinema filter, no color at all.",
+  ": fita velha, cor lavada e imagem macia.":": old tape, washed-out color and soft image.",
+  ": foto queimada de sol, cores derretidas.":": sun-burned photo, melted colors.",
+  ": fundo do mar, brilho bioluminescente.":": ocean floor, bioluminescent glow.",
+  ": grafite original da TV de tubo.":": original CRT graphite.",": grave à esquerda, aguda à direita.":": low on the left, high on the right.",
+  ": imagem macia e brilhante, igual lembrança.":": soft, bright image, like a memory.",
+  ": luz negra de balada, tudo fluorescente.":": club black light, everything fluorescent.",
+  ": marrom torrado com creme.":": roasted brown with cream.",": moldura de sala de luxo.":": luxury living-room frame.",
+  ": moldura preta com filete de ouro.":": black frame with a gold trim.",
+  ": papel de jornal, preto no branco.":": newspaper print, black on white.",
+  ": parede de tijolo aparente.":": exposed brick wall.",": pedra branca com veios dourados.":": white stone with golden veins.",
+  ": plástico clarinho combinando com a fita.":": light plastic matching the cassette.",
+  ": plástico vermelho de cozinha antiga.":": red plastic from an old kitchen.",
+  ": preto brilhante com LED vermelho no canto.":": glossy black with a red LED in the corner.",
+  ": preto e branco de jornal, tudo no talo.":": newspaper black and white, cranked to the max.",
+  ": preto luxo com dourado.":": luxury black with gold.",": rosa de parque de diversões.":": amusement park pink.",
+  ": rosa doce dos anos 90.":": sweet 90s pink.",": rosa fofinha de parque.":": cute park pink.",
+  ": tudo invertido em preto e branco, clima de hospital.":": everything inverted in black and white, hospital vibes.",
+  ": tudo laranja, monitor antigo.":": all orange, old monitor.",": tudo verde, igual terminal antigo.":": all green, like an old terminal.",
+  ": verde militar manchado.":": mottled military green.",": visão noturna de filme de espionagem.":": spy-movie night vision.",
+  "desbloqueada: amarelo azedinho com roxo.":"unlocked: tangy yellow with purple.",
+  "desbloqueada: azul de espaço profundo.":"unlocked: deep-space blue.",
+  "desbloqueada: azul fundo, maré boa no tocador.":"unlocked: deep blue, good tide on the player.",
+  "desbloqueada: branco limpo e chique.":"unlocked: clean, classy white.",
+  "desbloqueada: gelo clarinho e limpo.":"unlocked: light, clean ice.",
+  "desbloqueada: laranja de sala anos 70.":"unlocked: 70s living-room orange.",
+  "desbloqueada: lava laranja no escuro.":"unlocked: orange lava in the dark.",
+  "desbloqueada: lilás calmo de campo florido.":"unlocked: calm lilac from a flower field.",
+  "desbloqueada: moldura de todas as cores.":"unlocked: frame in every color.",
+  "desbloqueada: neon rosa de fliperama, coleção completa!":"unlocked: arcade pink neon, collection complete!",
+  "desbloqueada: o fim de tarde na sua mão.":"unlocked: late afternoon in your hand.",
+  "desbloqueada: preto fosco com verde-limão.":"unlocked: matte black with lime green.",
+  "desbloqueada: rosa docinho, clima de tarde tranquila.":"unlocked: sweet pink, calm afternoon vibes.",
+  "desbloqueada: roxo brilhante de fliperama.":"unlocked: bright arcade purple.",
+  "desbloqueada: roxo escuro, clima de madrugada.":"unlocked: dark purple, late-night vibes.",
+  "desbloqueada: só para quem domina a melodia.":"unlocked: only for those who master the melody.",
+  "desbloqueada: todas as cores de uma vez.":"unlocked: every color at once.",
+  "desbloqueada: verde de mata fechada.":"unlocked: dense forest green.",
+  "desbloqueada: verde fresquinho no tocador todo.":"unlocked: fresh green all over the player.",
+  "desbloqueada: verde-água de TV de praia.":"unlocked: beach-TV aqua green.",
+  "ainda bloqueada":"still locked","ainda bloqueado":"still locked",
+  ", bloqueada":", locked",", bloqueado":", locked",
+  "atrás das notas, no jogo":"behind the notes, in the game","segue o fluxo":"follow the flow",
+  "combo mantido":"combo kept","sem perder":"without losing","segurar até o fim":"hold to the end",
+  "Escolha uma música primeiro":"Choose a song first",
+  "pra notas rápidas valendo":"for fast notes that count",
+  "você monta a fila (fica":"you build the queue (it stays",
+  ", no botão":", with the button","notas":"notes","salva no aparelho":"saved on this device",
+  "ficam salvas neste aparelho":"stay saved on this device","ficam salvos neste aparelho":"stay saved on this device",
+  "Escolha a":"Choose the","Escolha":"Choose",
+  };
+
+  function themeName(s) { return DICT[s] || s; }
+  var PATTERNS = [
+    [/^🎵 (\d+) · LOJA$/, "🎵 $1 · SHOP"],
+    [/^Fita (.+) · TV (.+)$/, function (m, a, b) { return "Cassette " + themeName(a) + " · TV " + themeName(b); }],
+    [/^(queda [^·]+) · ~([\d,]+)s até o anel$/, function (m, q, v) { return (DICT[q.trim()] || q.trim()) + " · ~" + v.replace(",", ".") + "s to the ring"; }],
+    [/^~([\d,]+)s até o anel$/, function (m, v) { return "~" + v.replace(",", ".") + "s to the ring"; }],
+    [/^🎵 \+(\d+) NOTAS$/, "🎵 +$1 NOTES"],
+    [/^\+(\d+) NOTAS$/, "+$1 NOTES"],
+    [/^(\d+) notas$/, "$1 notes"],
+    [/^: 🎵 (\d+) notas\.$/, ": 🎵 $1 notes."],
+    [/^— ou compre na loja por 🎵 (\d+)\.$/, "— or buy it in the shop for 🎵 $1."],
+    [/^(\d+) músicas$/, "$1 songs"],
+    [/^(\d+) músicas na fila$/, "$1 songs in the queue"],
+    [/^(\d+) músicas salvas voltaram ♪$/, "$1 saved songs are back ♪"],
+    [/^Adicionada à fila \((\d+)\)$/, "Added to the queue ($1)"],
+    [/^(\d+) adicionadas à fila \((\d+) no total\)$/, "$1 added to the queue ($2 total)"],
+    [/^Removida da fila: (.+)$/, "Removed from the queue: $1"],
+    [/^Remover da fila: (.+)$/, "Remove from queue: $1"],
+    [/^Mover para cima: (.+)$/, "Move up: $1"],
+    [/^Mover para baixo: (.+)$/, "Move down: $1"],
+    [/^Ouvir (.+)$/, function (m, n) { return DICT["Ouvir " + n] || ("Play " + n); }],
+    [/^Pausar (.+)$/, function (m, n) { return DICT["Pausar " + n] || ("Pause " + n); }],
+    [/^Não leu: (.+)$/, "Couldn't read: $1"],
+    [/^Tema desbloqueado: (.+) ♪$/, function (m, n) { return "Theme unlocked: " + n.split(", ").map(function (x) { return x.replace(/^TV /, "TV ").replace(/^(.+)$/, function (y) { return themeName(y); }); }).join(", ") + " ♪"; }],
+    [/^★ NOVO RECORDE \+(.+)$/, "★ NEW RECORD +$1"],
+    [/^★ TEMA NOVO: (.+)$/, function (m, n) { return "★ NEW THEME: " + themeName(n); }],
+    [/^RANK ([SABCD])$/, "RANK $1"],
+    [/^Rank ([SABCD])$/, "Rank $1"],
+    [/^SEM RECORDE NO DESAFIO \((.*)\)$/, "NO CHALLENGE RECORD ($1)"],
+    [/^SEM RECORDE NO (.*)$/, "NO RECORD ON $1"],
+    [/^Escutando a melodia… (\d+)%$/, "Listening to the melody… $1%"],
+    [/^OUVINDO A MELODIA… (\d+)%$/, "LISTENING TO THE MELODY… $1%"],
+    [/^LENDO A PRÓXIMA… (\d+)%$/, "READING THE NEXT ONE… $1%"],
+    [/^LENDO… (\d+)%$/, "READING… $1%"],
+    [/^Velocidade ([\d,]+)× · atraso (-?\d+) ms$/, function (m, v, a) { return "Speed " + v.replace(",", ".") + "× · delay " + a + " ms"; }],
+    [/^Velocidade ([\d,]+)×$/, function (m, v) { return "Speed " + v.replace(",", ".") + "×"; }],
+    [/^(.+) · (\d+) de (\d+) liberados$/, function (m, n, a, b) { return themeName(n) + " · " + a + " of " + b + " unlocked"; }],
+    [/^Temas exclusivos · 🎵 (\d+)$/, "Exclusive themes · 🎵 $1"],
+    [/^Fita (.+), (\d+) notas$/, function (m, n, p) { return "Cassette " + themeName(n) + ", " + p + " notes"; }],
+    [/^TV (.+), (\d+) notas$/, function (m, n, p) { return "TV " + themeName(n) + ", " + p + " notes"; }],
+    [/^Tema (.+), bloqueado$/, function (m, n) { return "Theme " + themeName(n) + ", locked"; }],
+    [/^TV (.+), bloqueada$/, function (m, n) { return "TV " + themeName(n) + ", locked"; }],
+    [/^Tema (.+)$/, function (m, n) { return "Theme " + themeName(n); }],
+    [/^TV (.+)$/, function (m, n) { return "TV " + themeName(n); }],
+    [/^Calibração aplicada: (.+)$/, "Calibration applied: $1"],
+    [/^APLICAR (.+)$/, "APPLY $1"],
+    [/^(\d+) notas seguindo a melodia$/, "$1 notes following the melody"],
+    [/^(\d+) notas\/min$/, "$1 notes/min"],
+    [/^(\d+) PTS$/, "$1 PTS"],
+    [/^FEVER ×(\d+)!$/, "FEVER ×$1!"],
+    [/^COMBO ×(\d+)$/, "COMBO ×$1"],
+    [/^PONTOS ×([\d,]+)$/, function (m, v) { return "SCORE ×" + v.replace(",", "."); }],
+    [/^×([\d,]+)$/, function (m, v) { return "×" + v.replace(",", "."); }],
+    [/^([\d,]+)×$/, function (m, v) { return v.replace(",", ".") + "×"; }],
+    [/^(\d+),(\d+)$/, "$1.$2"]
+  ];
+
+  function translateCore(core) {
+    if (!core) return null;
+    if (Object.prototype.hasOwnProperty.call(DICT, core)) return DICT[core];
+    for (var i = 0; i < PATTERNS.length; i++) {
+      var re = PATTERNS[i][0], rep = PATTERNS[i][1];
+      if (re.test(core)) return core.replace(re, rep);
+    }
+    return null;
+  }
+  function translate(s) {
+    var m = s.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    if (!m || !m[2]) return null;
+    var t = translateCore(m[2]);
+    return t === null ? null : m[1] + t + m[3];
+  }
+
+  /* conteúdo do usuário: só traduz defaults conhecidos da interface */
+  var SKIP_SEL = ".pl-name,#playerTitle,#setupTrack,#pauseTrack,#resultTrack,#tapTrack,#pfuTitle,[data-no-i18n]";
+  var DEFAULTS = { "Nenhuma música escolhida":1, "Escolha a dificuldade e o modo":1,
+                   "SEM MÚSICA":1, "SEM FITA":1, "SEM SINAL":1 };
+  function inSkip(node) {
+    var el = node.nodeType === 1 ? node : node.parentElement;
+    return !!(el && el.closest && el.closest(SKIP_SEL));
+  }
+
+  var origText = new WeakMap(), origAttr = new WeakMap();
+  var ATTRS = ["title", "placeholder", "aria-label", "alt"];
+  var applying = false;
+
+  function doText(node) {
+    if (!origText.has(node)) origText.set(node, node.nodeValue);
+    var orig = origText.get(node);
+    if (lang === "pt") { if (node.nodeValue !== orig) node.nodeValue = orig; return; }
+    if (inSkip(node)) {
+      var core = orig.trim();
+      if (!DEFAULTS[core]) { if (node.nodeValue !== orig) node.nodeValue = orig; return; }
+    }
+    var t = translate(orig);
+    if (orig.trim() === "Ative o" && node.parentElement && /FEVER/.test(node.parentElement.textContent))
+      t = orig.replace("Ative o", "Trigger");
+    var next = t === null ? orig : t;
+    if (node.nodeValue !== next) node.nodeValue = next;
+  }
+  function doAttrs(el) {
+    ATTRS.forEach(function (a) {
+      if (!el.hasAttribute || !el.hasAttribute(a)) return;
+      var store = origAttr.get(el);
+      if (!store) { store = {}; origAttr.set(el, store); }
+      var cur = el.getAttribute(a);
+      if (!(a in store) || (cur !== store[a] && cur !== translate(store[a]))) store[a] = cur;
+      if (lang === "pt") { if (cur !== store[a]) el.setAttribute(a, store[a]); return; }
+      var t = translate(store[a]);
+      var next = t === null ? store[a] : t;
+      if (cur !== next) el.setAttribute(a, next);
+    });
+  }
+  function walk(root) {
+    if (root.nodeType === 3) { doText(root); return; }
+    if (root.nodeType !== 1) return;
+    if (root.tagName === "SCRIPT" || root.tagName === "STYLE") return;
+    doAttrs(root);
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+      acceptNode: function (n) {
+        if (n.nodeType === 1 && (n.tagName === "SCRIPT" || n.tagName === "STYLE"))
+          return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var n;
+    while ((n = w.nextNode())) { if (n.nodeType === 3) doText(n); else doAttrs(n); }
+  }
+  function applyAll() {
+    applying = true;
+    try {
+      walk(document.body);
+      document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
+      var title = document.querySelector("title");
+      if (title) doText(title.firstChild || title);
+      syncButtons();
+    } finally { applying = false; }
+  }
+
+  var obs = new MutationObserver(function (muts) {
+    if (applying) return;
+    applying = true;
+    try {
+      muts.forEach(function (mu) {
+        if (mu.type === "characterData") {
+          var prev = origText.get(mu.target);
+          var cur = mu.target.nodeValue;
+          if (prev !== undefined && (cur === prev || cur === translate(prev))) return; /* foi a própria tradução */
+          origText.set(mu.target, cur); /* texto novo do jogo = original PT */
+          doText(mu.target);
+        } else if (mu.type === "attributes") {
+          var store = origAttr.get(mu.target);
+          if (store) delete store[mu.attributeName];
+          doAttrs(mu.target);
+        } else {
+          mu.addedNodes.forEach(function (n) { walk(n); });
+        }
+      });
+    } finally { applying = false; }
+  });
+
+  function setLang(l) {
+    lang = l;
+    try { localStorage.setItem(KEY, l); } catch (e) {}
+    applyAll();
+  }
+  function syncButtons() {
+    var pt = document.getElementById("langPtBtn"), en = document.getElementById("langEnBtn");
+    if (pt) { pt.classList.toggle("on", lang === "pt"); pt.setAttribute("aria-pressed", String(lang === "pt")); }
+    if (en) { en.classList.toggle("on", lang === "en"); en.setAttribute("aria-pressed", String(lang === "en")); }
+  }
+
+  function init() {
+    var style = document.createElement("style");
+    /* mesmo visual do seletor de dificuldade (.diff): trilho rebaixado,
+       botão inativo transparente e ativo escuro com relevo */
+    style.textContent =
+      ".lang-switch{display:inline-flex;flex:none;background:var(--panel);border-radius:12px;padding:4px;gap:4px;box-shadow:inset 0 1px 4px rgba(60,55,40,.35)}" +
+      ".lang-switch button{border:none;background:transparent;border-radius:9px;min-height:38px;padding:6px 14px;color:var(--muted);font:inherit;font-size:14px;font-weight:700;letter-spacing:.4px;cursor:pointer;transition:transform .07s ease,box-shadow .07s ease}" +
+      ".lang-switch button:active{transform:translateY(2px)}" +
+      ".lang-switch button.on{background:linear-gradient(#5b5e62,#3c3f43);color:#f4f2ea;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.3),0 3px 0 #26282b,0 6px 12px rgba(0,0,0,.25)}" +
+      ".lang-switch button.on:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 #26282b}";
+    document.head.appendChild(style);
+    var pt = document.getElementById("langPtBtn"), en = document.getElementById("langEnBtn");
+    if (pt) pt.addEventListener("click", function () { setLang("pt"); });
+    if (en) en.addEventListener("click", function () { setLang("en"); });
+    applyAll();
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true,
+      attributes: true, attributeFilter: ATTRS });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  window.__sonoraSetLang = setLang;
+})();
 </script>
 </body>
 </html>
